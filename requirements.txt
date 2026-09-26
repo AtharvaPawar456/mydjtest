@@ -4,6 +4,3 @@ whitenoise
 psycopg2-binary
 dj-database-url
 Pillow
-python-dotenv
-libsql-client
-django-libsql-backend==0.1.3

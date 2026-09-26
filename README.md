@@ -38,36 +38,8 @@ oldCodes/           legacy, not wired into the live app (see below)
 - Django 5.0.3
 - gunicorn (WSGI server)
 - whitenoise (static files)
-- Turso / libSQL (cloud SQLite) via `django-libsql-backend` when `TURSO_DATABASE_URL` + `TURSO_AUTH_TOKEN` are set
-- Local SQLite fallback (`db.sqlite3`) when those env vars are missing or `USE_TURSO=0`
-- dj-database-url (SQLite fallback / optional `DATABASE_URL`)
+- psycopg2-binary + dj-database-url (Postgres in production, SQLite locally via `DATABASE_URL` env var, default `sqlite:///db.sqlite3`)
 - Pillow
-
-## Database
-
-Copy `.env.example` to `.env` and fill in Turso credentials from https://app.turso.tech. AWS Turso endpoints are used over HTTP (`libsql://` is converted to `https://`).
-
-```
-pip install -r requirements.txt
-python test/migrate_sqlite_to_turso.py --dry-run
-python test/migrate_sqlite_to_turso.py
-python manage.py runserver
-```
-
-Rollback to the local file without touching Turso:
-
-```
-$env:USE_TURSO = "0"
-python manage.py runserver
-```
-
-Tests always use SQLite and never the cloud database:
-
-```
-python manage.py test mainapp --settings=handmadeprojects.settings_test
-```
-
-See [ai-space/tasks/task-11.md](ai-space/tasks/task-11.md) for the migration plan and notes. Do **not** run `test/db-con-guide.py`'s CRUD walkthrough against the app database — it drops a `users` table.
 
 ## Running locally
 
@@ -79,7 +51,7 @@ python manage.py runserver
 
 ## Deployment
 
-Deployed to Render.com (`mydjtest.onrender.com`) using gunicorn; hostname is picked up from the `RENDER_EXTERNAL_HOSTNAME` environment variable. Set `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` on the host (do not commit `.env`).
+Deployed to Render.com (`mydjtest.onrender.com`) using gunicorn; hostname is picked up from the `RENDER_EXTERNAL_HOSTNAME` environment variable.
 
 ## Known issues
 
