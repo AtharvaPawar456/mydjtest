@@ -13,6 +13,7 @@ https://docs.djangoproject.com/en/5.0/ref/settings/
 
 from pathlib import Path
 import os
+import sys
 import dj_database_url
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -53,7 +54,11 @@ RENDER_EXTERNAL_HOSTNAME = os.environ.get("RENDER_EXTERNAL_HOSTNAME")
 
 # Explicit host list (no '*' wildcard): extra hosts can be added with
 # ALLOWED_HOSTS="a.com,b.com" in the environment.
-ALLOWED_HOSTS = ["localhost", "127.0.0.1", "mydjtest.onrender.com"] + _env_list("ALLOWED_HOSTS")
+# The public custom domains are listed here (not only in the Render dashboard)
+# so a deploy can never start answering "Bad Request (400)" on the live site.
+PUBLIC_DOMAINS = ["handmadeprojects.in", "www.handmadeprojects.in"]
+ALLOWED_HOSTS = (["localhost", "127.0.0.1", "mydjtest.onrender.com"] + PUBLIC_DOMAINS
+                 + _env_list("ALLOWED_HOSTS"))
 if RENDER_EXTERNAL_HOSTNAME:
     ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
 if DEBUG:
@@ -218,6 +223,21 @@ STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 # STATICFILES_DIRS too caused ~250 duplicate-file warnings on collectstatic.
 STATICFILES_DIRS = []
 STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
+# Safety net: the hashed-manifest storage needs `collectstatic` to have run in
+# the build. If it hasn't (e.g. the Render dashboard build command is only
+# `pip install`), every {% static %} would raise and every page would be a 500.
+# Fall back to plain URLs served straight from the app's static folders.
+# (Never while collectstatic itself runs — that is what creates the manifest.)
+STATIC_MANIFEST_MISSING = not os.path.exists(os.path.join(STATIC_ROOT, "staticfiles.json"))
+if STATIC_MANIFEST_MISSING and not DEBUG and "collectstatic" not in sys.argv:
+    STATICFILES_STORAGE = "django.contrib.staticfiles.storage.StaticFilesStorage"
+    WHITENOISE_USE_FINDERS = True
+    if ON_RENDER:
+        logging.getLogger(__name__).warning(
+            "staticfiles/staticfiles.json not found — collectstatic did not run in the "
+            "build. Serving unhashed static files. Set the Render build command to "
+            "include `python manage.py collectstatic --noinput`."
+        )
 # Hashed filenames (site.css -> site.<hash>.css) are cached for a year by
 # WhiteNoise automatically; unhashed files get this max-age.
 WHITENOISE_MAX_AGE = 60 * 60 * 24 * 7 if not DEBUG else 0
