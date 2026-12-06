@@ -17,7 +17,10 @@
   <div class="card">
     <p class="code">500</p>
     <h1>Something went wrong</h1>
-    <p>We hit an unexpected error. Please try again in a moment, or reach us directly at +91 81692 39027 / +91 93206 68111.</p>
+    <p>We hit an unexpected error. Please try again in a moment, or reach us directly at
+      {# handler500 renders without context processors, so the settings-based contact_info values are usually absent; the defaults mirror settings.CONTACT_PHONE_*. #}
+      <a href="tel:{{ contact_phone_tel|default:'+918169239027' }}">{{ contact_phone_display|default:"+91 81692 39027" }}</a> /
+      <a href="tel:{{ contact_phone_alt_tel|default:'+919320668111' }}">{{ contact_phone_alt_display|default:"+91 93206 68111" }}</a>.</p>
     <a class="btn" href="/">Back to home</a>
   </div>
 </body>

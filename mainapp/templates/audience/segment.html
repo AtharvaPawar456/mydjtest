@@ -1,0 +1,62 @@
+{% extends "systemsetup/base.html" %}
+{% load schema_tags %}
+
+{% block title %}{{ page_title }} | HandMadeProjects{% endblock %}
+{% block metaDescription %}{{ heading }} — step-by-step guides with source code, components and demos. {{ result_count }} project{{ result_count|pluralize }} on HandMadeProjects.{% endblock %}
+{% block ogTitle %}{{ page_title }} | HandMadeProjects{% endblock %}
+{% block ogDescription %}{{ heading }} — {{ result_count }} project guide{{ result_count|pluralize }} on HandMadeProjects.{% endblock %}
+{% block canonical %}{{ request.scheme }}://{{ request.get_host }}{{ request.path }}{% endblock %}
+{% block robots %}{% if result_count %}index, follow, max-image-preview:large{% else %}noindex, follow{% endif %}{% endblock %}
+
+{% block content %}
+{% if error %}
+<div class="mb-6 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800 dark:border-red-800 dark:bg-red-900/30 dark:text-red-300">{{ error }}</div>
+{% else %}
+{% itemlist_schema productList "product" page_title %}
+
+<nav class="mb-4 text-sm text-slate-500 dark:text-slate-400" aria-label="Breadcrumb">
+  <a href="{% url 'welcome' %}" class="hover:text-brand-700 dark:hover:text-brand-300">Home</a>
+  <span class="mx-1.5">/</span>
+  <a href="/{{ audience }}/" class="hover:text-brand-700 dark:hover:text-brand-300">{{ audience_info.short }}</a>
+  <span class="mx-1.5">/</span>
+  <span class="text-slate-900 dark:text-white">{{ segment.label }}</span>
+</nav>
+
+<header class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+  <div class="flex items-start gap-4">
+    <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-xl text-brand-700 dark:bg-brand-900/40 dark:text-brand-300">
+      <i class="{{ segment.icon }}" aria-hidden="true"></i>
+    </span>
+    <div>
+      <h1 class="text-2xl font-extrabold tracking-tight text-slate-900 md:text-3xl dark:text-white">{{ heading }}</h1>
+      <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">{{ result_count }} project{{ result_count|pluralize }} · {{ audience_info.label }}</p>
+    </div>
+  </div>
+  <a href="/{{ audience }}/" class="inline-flex min-h-[44px] items-center gap-2 self-start rounded-full border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 hover:border-brand-300 hover:text-brand-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:text-brand-300 sm:self-auto">
+    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All {{ audience }} projects
+  </a>
+</header>
+
+{% include "systemsetup/_audience_filter_bar.html" %}
+<div id="productResults">
+  {% if productList %}
+    {% include "ProductSection/_product_results.html" %}
+  {% else %}
+    {% include "audience/_empty_state.html" %}
+  {% endif %}
+</div>
+
+{% if sibling_segments and productList %}
+<section class="mt-10">
+  <h2 class="mb-3 text-base font-bold text-slate-900 dark:text-white">Related</h2>
+  <div class="flex flex-wrap gap-2">
+    {% for s in sibling_segments %}
+    <a href="{{ s.url }}" class="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-slate-200 px-4 text-sm font-semibold text-slate-700 hover:border-brand-300 hover:text-brand-700 dark:border-slate-700 dark:text-slate-200 dark:hover:text-brand-300">
+      <i class="{{ s.icon }}" aria-hidden="true"></i> {{ s.label }} <span class="text-xs text-slate-400">({{ s.count }})</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endif %}
+{% endblock %}

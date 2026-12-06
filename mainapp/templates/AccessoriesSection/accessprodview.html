@@ -1,10 +1,12 @@
 {% extends 'systemsetup/base.html' %}
+{% load seo_tags %}
+{% load image_tags %}
 {% load price_filters %}
 
-{% block title %}{% if accessProd %}{{ accessProd.aptitle|title }} | Accessories | HandMadeProjects{% else %}Accessory not found | HandMadeProjects{% endif %}{% endblock %}
+{% block title %}{% if accessProd %}{{ accessProd.aptitle|smart_title }} | Accessories | HandMadeProjects{% else %}Accessory not found | HandMadeProjects{% endif %}{% endblock %}
 {% block metaDescription %}{% if accessProd %}{{ accessProd.apheader|default:accessProd.aptitle }}{% else %}This accessory could not be found.{% endif %}{% endblock %}
 
-{% block ogTitle %}{% if accessProd %}{{ accessProd.aptitle|title }}{% else %}Accessory not found{% endif %}{% endblock %}
+{% block ogTitle %}{% if accessProd %}{{ accessProd.aptitle|smart_title }}{% else %}Accessory not found{% endif %}{% endblock %}
 {% block ogDescription %}{% if accessProd %}{{ accessProd.apheader|default:accessProd.aptitle }}{% else %}This accessory could not be found.{% endif %}{% endblock %}
 {% block ogImage %}{% if accessProd %}{{ accessProd.apimglink }}{% else %}{{ block.super }}{% endif %}{% endblock %}
 {% block ogType %}product{% endblock %}
@@ -22,7 +24,7 @@
   "brand": { "@type": "Brand", "name": "HandMadeProjects" },
   "offers": {
     "@type": "Offer",
-    "url": "{{ request.scheme }}://{{ request.get_host }}{% url 'accessories_view' accessProd.apid %}",
+    "url": "{{ request.scheme }}://{{ request.get_host }}{{ accessProd.get_absolute_url }}",
     "priceCurrency": "INR",
     "availability": "https://schema.org/InStock"
     {% if accessProd.apsale and accessProd.apsale != '*' %},"price": "{{ accessProd.apsale|escapejs }}"{% endif %}
@@ -38,7 +40,7 @@
   <span>/</span>
   <a href="{% url 'accessories_projects' %}" class="hover:text-brand-600">Accessories</a>
   <span>/</span>
-  <span class="text-slate-900 dark:text-white dark:text-slate-100 font-medium">{% if accessProd %}{{ accessProd.aptitle|title }}{% else %}Not found{% endif %}</span>
+  <span class="text-slate-900 dark:text-white dark:text-slate-100 font-medium">{% if accessProd %}{{ accessProd.aptitle|smart_title }}{% else %}Not found{% endif %}</span>
 </nav>
 
 {% if error %}
@@ -46,12 +48,12 @@
 {% elif accessProd %}
 <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
   <div class="rounded-2xl border border-slate-200 dark:border-slate-700 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
-    <img src="{{ accessProd.apimglink }}" alt="{{ accessProd.aptitle }}" class="w-full h-auto max-h-[70vh] object-contain bg-slate-50 dark:bg-slate-900/60 dark:bg-slate-800">
+    <img src="{{ accessProd.apimglink|img:960 }}" srcset="{{ accessProd.apimglink|img_srcset:"480,960,1440" }}" sizes="(min-width: 768px) 50vw, 100vw" loading="eager" decoding="async" fetchpriority="high" onerror="{{ accessProd.apimglink|img_fallback }}" alt="{{ accessProd.aptitle }}" class="w-full h-auto max-h-[70vh] object-contain bg-slate-50 dark:bg-slate-900/60 dark:bg-slate-800">
   </div>
 
   <div class="rounded-2xl border border-slate-200 dark:border-slate-700 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 md:p-8 shadow-sm">
-    <h1 class="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">{{ accessProd.aptitle|title }}</h1>
-    <p class="mt-2 text-slate-500 dark:text-slate-400">{{ accessProd.apheader|title }}</p>
+    <h1 class="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">{{ accessProd.aptitle|smart_title }}</h1>
+    <p class="mt-2 text-slate-500 dark:text-slate-400">{{ accessProd.apheader|smart_title }}</p>
 
     <div class="mt-6 flex items-center gap-4">
       <span class="text-2xl font-bold text-slate-900 dark:text-white">₹{{ accessProd.apsale|price }}</span>

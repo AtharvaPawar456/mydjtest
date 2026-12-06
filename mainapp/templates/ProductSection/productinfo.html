@@ -1,25 +1,26 @@
 {% extends "systemsetup/base.html" %}
+{% load seo_tags %}
+{% load image_tags %}
+{% load cover_tags %}
 {% load price_filters %}
 
 {% block title %}
-{{ product.productname|title }} | Engineering & IoT Project | HandMadeProjects
+{{ product.productname|smart_title }} – {{ product.category_label }} Project | HandMadeProjects
 {% endblock %}
 
 {% block metaDescription %}
-{{ product.highlighttitle|default:"Engineering and IoT project with complete documentation, benefits, usage and real-world implementation." }}
+{% product_meta_description product %}
 {% endblock %}
 
 {% block ogTitle %}
-{{ product.productname|title }} | HandMadeProjects
+{{ product.productname|smart_title }} – {{ product.category_label }} Project | HandMadeProjects
 {% endblock %}
 
 {% block ogDescription %}
-{{ product.highlighttitle|default:"Explore this engineering project with full details, applications and learning outcomes." }}
+{% product_meta_description product %}
 {% endblock %}
 
-{% block ogImage %}
-{{ product.mainimgbasetxt }}
-{% endblock %}
+{% block ogImage %}{% absolute_url product.display_image %}{% endblock %}
 
 {% block metakeywords %}
 {{ seoKeywords }}
@@ -32,23 +33,24 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Product",
-  "name": "{{ product.productname|escapejs }}",
+  "@type": "TechArticle",
+  "headline": "{{ product.productname|escapejs }}",
   "description": "{{ product.highlighttitle|default:product.productname|escapejs }}",
-  "image": "{{ product.mainimgbasetxt|escapejs }}",
-  "sku": "PROD-{{ product.prodid }}",
-  "brand": { "@type": "Brand", "name": "HandMadeProjects" },
-  "category": "{{ product.category_label|default:'Engineering project'|escapejs }}",
-  "offers": {
+  {% absolute_url product.display_image as abs_image %}"image": "{{ abs_image|escapejs }}",
+  "author": { "@type": "Organization", "name": "HandMadeProjects" },
+  "publisher": { "@type": "Organization", "name": "HandMadeProjects" },
+  "mainEntityOfPage": "{{ request.scheme }}://{{ request.get_host }}{{ product.get_absolute_url }}",
+  "about": "{{ product.category_label|default:'Engineering guide'|escapejs }}"
+  {% if product.is_premium and product.prodcost and product.prodcost != '*' %}
+  ,"offers": {
     "@type": "Offer",
-    "url": "{{ request.scheme }}://{{ request.get_host }}{% url 'productinfo' product.category_slug product.prodid %}",
+    "url": "{{ request.scheme }}://{{ request.get_host }}{{ product.get_absolute_url }}",
     "priceCurrency": "INR",
     "availability": "https://schema.org/InStock",
-    "seller": { "@type": "Organization", "name": "HandMadeProjects" }
-    {% if product.prodcost and product.prodcost != '*' %}
-    ,"price": "{{ product.prodcost|escapejs }}"
-    {% endif %}
+    "seller": { "@type": "Organization", "name": "HandMadeProjects" },
+    "price": "{{ product.prodcost|escapejs }}"
   }
+  {% endif %}
 }
 </script>
 <script type="application/ld+json">
@@ -135,7 +137,7 @@
     <span>/</span>
     <a href="{% url 'productlist' %}" class="hover:text-brand-600">Projects</a>
     <span>/</span>
-    <span class="text-slate-900 dark:text-white font-medium">{{ product.productname|title }}</span>
+    <span class="text-slate-900 dark:text-white font-medium">{{ product.productname|smart_title }}</span>
   </nav>
 
   <!-- HEADER -->
@@ -156,7 +158,9 @@
         {% for slide in carouselImages %}
         <div class="hero-slide{% if forloop.first %} is-active{% endif %}" data-index="{{ forloop.counter0 }}" {% if not forloop.first %}aria-hidden="true"{% endif %}>
           <img
-            src="{{ slide.display_src }}"
+            src="{{ slide.display_src|img:960 }}" srcset="{{ slide.display_src|img_srcset:"480,960,1440" }}" sizes="(min-width: 768px) 50vw, 100vw"
+            data-full="{{ slide.display_src }}"
+            onerror="{{ slide.display_src|img_fallback }}"
             alt="{{ product.productname }} — {{ slide.label }}"
             class="rounded-xl lightbox-trigger cursor-zoom-in"
             {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy" decoding="async"{% endif %}
@@ -183,7 +187,9 @@
       </div>
       {% else %}
       <img
-        src="{{ product.mainimgbasetxt }}"
+        src="{{ product.display_image|img:960 }}" srcset="{{ product.display_image|img_srcset:"480,960,1440" }}" sizes="(min-width: 768px) 50vw, 100vw"
+        loading="eager" decoding="async" fetchpriority="high"
+        onerror="{{ product.display_image|img_fallback }}"
         alt="{{ product.productname }}"
         class="w-full rounded-xl border border-slate-100 dark:border-slate-800 object-contain max-h-[70vh]"
       />
@@ -211,25 +217,62 @@
         <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 px-2.5 py-1 rounded-full mb-3">{{ product.category_label }}</span>
         {% endif %}
         <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-          {{ product.productname|title }}
+          {{ product.productname|smart_title }}
         </h1>
 
         {% if product.highlighttitle %}
         <p class="mt-3 text-lg text-brand-700 dark:text-brand-300 font-medium">
-          {{ product.highlighttitle|title }}
+          {{ product.highlighttitle|smart_title }}
         </p>
         {% endif %}
+
+        {% load audience_tags %}
+        {% if product.level_list or product.branch_list or product.project_type_list %}
+        <p class="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm text-slate-600 dark:text-slate-300" data-suitable-for>
+          <span class="font-semibold text-slate-900 dark:text-white"><i class="fa-solid {% if product.is_school %}fa-school{% else %}fa-user-graduate{% endif %} mr-1 text-brand-600 dark:text-brand-400" aria-hidden="true"></i>Suitable for:</span>
+          <span>
+            {% for lv in product.level_list %}<a href="{% landing_url product.audience_list.0 lv %}" class="hover:text-brand-700 hover:underline dark:hover:text-brand-300">{{ lv|short_level_label }}</a>{% if not forloop.last %} · {% endif %}{% endfor %}
+            {% if product.is_school %}
+              {% if product.project_type_list %}{% if product.level_list %} — {% endif %}{% for pt in product.project_type_list %}<a href="{% landing_url 'school' pt %}" class="hover:text-brand-700 hover:underline dark:hover:text-brand-300">{{ pt|slug_label }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}{% endif %}
+            {% else %}
+              {% if product.branch_list %}{% if product.level_list %} — {% endif %}{% for br in product.branch_list %}<a href="{% landing_url 'college' br %}" class="hover:text-brand-700 hover:underline dark:hover:text-brand-300">{{ br|short_branch_label }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}{% endif %}
+            {% endif %}
+          </span>
+        </p>
+        {% endif %}
+
+        <div class="mt-4 flex flex-wrap gap-2">
+          {% if product.get_difficulty_display %}
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+            <i class="fa-solid fa-signal"></i> {{ product.get_difficulty_display }}
+          </span>
+          {% endif %}
+          {% if product.est_time_hours and product.est_time_hours != '*' %}
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+            <i class="fa-regular fa-clock"></i> {{ product.est_time_hours }}
+          </span>
+          {% endif %}
+          {% if product.is_premium %}
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300">
+            <i class="fa-solid fa-star"></i> Premium guide
+          </span>
+          {% else %}
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300">
+            <i class="fa-solid fa-lock-open"></i> Free guide
+          </span>
+          {% endif %}
+        </div>
       </div>
 
       <div class="flex flex-wrap gap-3">
-        {% if product.prodcost != '*' %}
+        {% if product.is_premium and product.prodcost != '*' %}
           <p class="px-6 py-3 bg-brand-600 text-white font-semibold rounded-full shadow-sm">
             Rs. {{ product.prodcost|price }} /-
           </p>
         {% endif %}
 
         <a href="#contactus" class="px-6 py-3 border-2 border-brand-600 text-brand-700 dark:text-brand-300 font-semibold rounded-full hover:bg-brand-50 dark:hover:bg-brand-900/40 transition">
-          Contact for Access
+          {% if product.is_premium %}Get This Guide{% else %}Get Mentorship{% endif %}
         </a>
 
         <button
@@ -255,7 +298,7 @@
         </a>
         {% endif %}
 
-        {% if user.username == 'atharva' %}
+        {% if is_site_admin %}
         <a href="{% url 'edit_product' product.category_slug product.prodid %}" class="px-6 py-3 bg-gray-700 text-white font-semibold rounded-lg hover:bg-gray-800 transition">
           Edit
         </a>
@@ -319,7 +362,9 @@
             </video>
           {% else %}
             <img
-              src="{{ item.display_src }}"
+              src="{{ item.display_src|img:640 }}" srcset="{{ item.display_src|img_srcset }}" sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+              data-full="{{ item.display_src }}"
+              onerror="{{ item.display_src|img_fallback }}"
               alt="{{ product.productname }} — {{ item.label }}"
               class="lightbox-trigger cursor-zoom-in"
               loading="lazy"
@@ -361,7 +406,9 @@
             </video>
           {% else %}
             <img
-              src="{{ item.display_src }}"
+              src="{{ item.display_src|img:640 }}" srcset="{{ item.display_src|img_srcset }}" sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+              data-full="{{ item.display_src }}"
+              onerror="{{ item.display_src|img_fallback }}"
               alt="{{ item.label }}"
               class="lightbox-trigger cursor-zoom-in"
               loading="lazy"
@@ -422,16 +469,16 @@
       </div>
     </div>
     <div id="aboutContent" class="text-gray-700 dark:text-slate-200 leading-relaxed prose-content">
-      {{ product.prodinfo|safe }}
+      {{ product.prodinfo|demote_h1|html_imgs|safe }}
     </div>
   </div>
   {% endif %}
 
   <!-- CTA FOOTER -->
   <div id="contactus" class="mt-14 bg-gradient-to-r from-indigo-600 to-blue-600 text-white rounded-2xl p-8 md:p-10 text-center scroll-mt-24 shadow-lg shadow-indigo-600/20">
-    <h3 class="text-2xl md:text-3xl font-bold mb-3 tracking-tight">Want this project or a custom version?</h3>
+    <h3 class="text-2xl md:text-3xl font-bold mb-3 tracking-tight">Stuck somewhere? Get guided help.</h3>
     <p class="text-base md:text-lg mb-8 text-indigo-100 max-w-2xl mx-auto leading-relaxed">
-      Contact us for complete project, documentation, source code, customization or deployment help.
+      This guide is free to follow end to end. If you get stuck on a step or want a code review, reach out for 1:1 mentoring.
     </p>
     <div class="flex flex-wrap justify-center gap-6 md:gap-10">
       {% include "systemsetup/_call_whatsapp_buttons.html" with variant="on-dark" contact_numbers=productCtaContactNumbers %}
@@ -445,35 +492,31 @@
         data-text="{{ product.highlighttitle|default:product.productname|escapejs }}"
       >
         <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
-        Share this project
+        Share this guide
       </button>
     </div>
   </div>
 
-  <!-- PAYMENT POLICY -->
-  <div class="mt-8 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
-    <div class="px-6 md:px-8 py-5 border-b border-slate-100 dark:border-slate-800 flex items-center gap-3">
-      <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300">
-        <i class="fa-solid fa-handshake"></i>
+  {% if product.is_premium %}
+  <!-- PREMIUM GUIDE -->
+  <div class="mt-8 rounded-2xl border border-amber-200 dark:border-amber-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
+    <div class="px-6 md:px-8 py-5 border-b border-amber-100 dark:border-amber-900 flex items-center gap-3">
+      <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">
+        <i class="fa-solid fa-star"></i>
       </span>
       <div>
-        <h2 class="text-xl font-semibold text-gray-900 dark:text-white">Payment Policy</h2>
-        <p class="text-sm text-slate-500 dark:text-slate-400">Simple two-step payment for every project</p>
+        <h2 class="text-xl font-semibold text-gray-900 dark:text-white">Premium guide</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400">One-time price, includes source code &amp; doubt support</p>
       </div>
     </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-slate-100 dark:divide-slate-800">
-      <div class="p-6 md:p-8">
-        <p class="text-[10px] font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400 mb-2">Step 1 · Advance</p>
-        <p class="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">50%</p>
-        <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">of project cost at confirmation to reserve your slot and start work.</p>
-      </div>
-      <div class="p-6 md:p-8">
-        <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-2">Step 2 · Handover</p>
-        <p class="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">50%</p>
-        <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">of project cost on delivery of the complete project package.</p>
-      </div>
+    <div class="p-6 md:p-8">
+      {% if product.prodcost and product.prodcost != '*' %}
+      <p class="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">Rs. {{ product.prodcost|price }} /-</p>
+      {% endif %}
+      <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Includes full source code, documentation, and direct access to a mentor if you get stuck while building.</p>
     </div>
   </div>
+  {% endif %}
 
   {% endif %}
 </section>
@@ -697,7 +740,7 @@
     }
     document.querySelectorAll('.lightbox-trigger').forEach(function (img) {
       img.addEventListener('click', function () {
-        openLightbox(img.getAttribute('src'), img.getAttribute('alt'));
+        openLightbox(img.getAttribute('data-full') || img.getAttribute('src'), img.getAttribute('alt'));
       });
     });
     if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
@@ -716,8 +759,8 @@
     aboutBtn.addEventListener('click', function () {
       var url = aboutBtn.getAttribute('data-url') || window.location.href;
       var title = aboutBtn.getAttribute('data-title') || productName || 'Project';
-      var phonePrimary = aboutBtn.getAttribute('data-phone-primary') || '+91 81692 39027';
-      var phoneAlt = aboutBtn.getAttribute('data-phone-alt') || '+91 93206 68111';
+      var phonePrimary = aboutBtn.getAttribute('data-phone-primary') || '';
+      var phoneAlt = aboutBtn.getAttribute('data-phone-alt') || '';
       var plain = aboutEl.innerText || aboutEl.textContent || '';
       plain = plain.replace(/\n{3,}/g, '\n\n').trim();
       var brand = 'HandMadeProjects';

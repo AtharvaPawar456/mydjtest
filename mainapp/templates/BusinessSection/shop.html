@@ -1,7 +1,9 @@
 {% extends "systemsetup/base.html" %}
+{% load seo_tags %}
+{% load image_tags %}
 
 {% block title %}
-{% if shop %}{{ shop.bname|title }} | Business Profile | HandMadeProjects{% else %}Shop | HandMadeProjects{% endif %}
+{% if shop %}{{ shop.bname|smart_title }} | Business Profile | HandMadeProjects{% else %}Shop | HandMadeProjects{% endif %}
 {% endblock %}
 
 {% block metaDescription %}
@@ -9,7 +11,7 @@
 {% endblock %}
 
 {% block ogTitle %}
-{% if shop %}{{ shop.bname|title }}{% else %}Shop{% endif %}
+{% if shop %}{{ shop.bname|smart_title }}{% else %}Shop{% endif %}
 {% endblock %}
 
 {% block ogDescription %}
@@ -93,7 +95,7 @@
   <span>/</span>
   <a href="{% url 'viewallshop' %}" class="hover:text-brand-600">Shops</a>
   <span>/</span>
-  <span class="text-slate-900 dark:text-white font-medium">{% if shop %}{{ shop.bname|title }}{% else %}Not found{% endif %}</span>
+  <span class="text-slate-900 dark:text-white font-medium">{% if shop %}{{ shop.bname|smart_title }}{% else %}Not found{% endif %}</span>
 </nav>
 
 {% if error %}
@@ -105,25 +107,26 @@
 <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
   <div class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
     <img
-      src="{{ shop.bmainimg }}"
+      src="{{ shop.bmainimg|img:960 }}" srcset="{{ shop.bmainimg|img_srcset:"480,960,1440" }}" sizes="(min-width: 768px) 50vw, 100vw"
+      loading="eager" decoding="async" fetchpriority="high"
       alt="{{ shop.bname }}"
       class="w-full h-auto max-h-[70vh] object-contain bg-slate-50 dark:bg-slate-900/60"
-      onerror="this.onerror=null;this.src='https://placehold.co/960x600/e2e8f0/475569?text=Shop+image';"
+      onerror="{{ shop.bmainimg|img_onerror:'https://placehold.co/960x600/e2e8f0/475569?text=Shop+image' }}"
     />
   </div>
 
   <div class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 md:p-8 shadow-sm">
     {% if shop.bcat and shop.bcat != '*' %}
     <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 px-2.5 py-1 rounded-full mb-3">
-      {{ shop.bcat|title }}
+      {{ shop.bcat|smart_title }}
     </span>
     {% endif %}
     <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-      {{ shop.bname|title }}
+      {{ shop.bname|smart_title }}
     </h1>
     {% if shop.bhighlight and shop.bhighlight != '*' %}
     <p class="mt-4 text-slate-600 dark:text-slate-300 leading-relaxed">
-      {{ shop.bhighlight|safe }}
+      {{ shop.bhighlight|html_imgs|safe }}
     </p>
     {% endif %}
     {% if shop.btags and shop.btags != '*' %}
@@ -142,7 +145,7 @@
 <div class="mt-8 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 md:p-8 shadow-sm">
   <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">About</h2>
   <div class="text-slate-600 dark:text-slate-300 leading-relaxed prose prose-slate dark:prose-invert max-w-none prose-shop">
-    {{ shop.binfo|safe }}
+    {{ shop.binfo|html_imgs|safe }}
   </div>
 </div>
 {% endif %}
@@ -152,7 +155,7 @@
   <h2 class="text-xl font-bold text-slate-900 dark:text-white text-center mb-6">Owner</h2>
   <div class="flex justify-center gap-6 flex-wrap">
     {% for img in ownerImages %}
-    <img src="{{ img }}" alt="{{ shop.bname }} owner {{ forloop.counter }}" class="w-40 h-40 object-cover rounded-full border border-slate-200 dark:border-slate-700 shadow-sm bg-slate-100 dark:bg-slate-800">
+    <img src="{{ img|img:320 }}" loading="lazy" decoding="async" onerror="{{ img|img_fallback }}" alt="{{ shop.bname }} owner {{ forloop.counter }}" class="w-40 h-40 object-cover rounded-full border border-slate-200 dark:border-slate-700 shadow-sm bg-slate-100 dark:bg-slate-800">
     {% endfor %}
   </div>
 </div>
@@ -203,14 +206,14 @@
           class="shop-masonry-item break-inside-avoid mb-4 block group rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden bg-slate-50 dark:bg-slate-900/60 shadow-sm hover:shadow-lg hover:border-brand-200 transition"
         >
           <img
-            src="{{ img }}"
+            src="{{ img|img:640 }}" srcset="{{ img|img_srcset }}" sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
             alt="{{ shop.bname }} gallery {{ forloop.counter }}"
             class="block w-full h-auto max-w-full align-middle group-hover:brightness-[1.02] transition duration-300"
             loading="lazy"
             decoding="async"
             fetchpriority="low"
             referrerpolicy="no-referrer"
-            onerror="this.onerror=null;this.src='https://placehold.co/640x360/e2e8f0/64748b?text=Image+unavailable';"
+            onerror="{{ img|img_onerror:'https://placehold.co/640x360/e2e8f0/64748b?text=Image+unavailable' }}"
           >
         </a>
       {% endif %}

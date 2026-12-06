@@ -1,9 +1,12 @@
 import logging
+import re
+from html import unescape
 from urllib.parse import quote
 
 from django.conf import settings
 from django.db import Error as DjangoDbError
-from django.shortcuts import render, redirect
+from django.shortcuts import render
+from django.utils.html import strip_tags
 from django.http import Http404
 from ..models import ProductCategory
 from ..product_categories_data import canonical_slug
@@ -19,7 +22,8 @@ from ..product_media import (
     find_block_diagram_url,
     parse_media_list,
 )
-from ._shared import isAjaxRequest, paginate
+from ..audience_query import filter_context
+from ._shared import isAjaxRequest, paginate, redirect_to_canonical
 
 logger = logging.getLogger(__name__)
 
@@ -28,10 +32,10 @@ PRODUCTS_PER_PAGE = 24
 # Option A — accepted WhatsApp prefill for project detail CTAs
 PRODUCT_WHATSAPP_MSG_TEMPLATE = (
     "Hi HandMadeProjects,\n\n"
-    "I'm interested in this project:\n\n"
+    "I'm following this guide:\n\n"
     "{project_name}\n"
     "{project_url}\n\n"
-    "Please share details on complete package, documentation, cost, and timeline."
+    "I'd like some mentoring help / have a doubt while building it."
 )
 
 
@@ -79,16 +83,16 @@ def resolve_category(value: str):
 
 def getQuickFilters(category_slug_or_obj):
     """Hashtag sub-filters from ProductCategory.hashtags."""
-    try:
-        if not category_slug_or_obj:
-            return []
-        if isinstance(category_slug_or_obj, ProductCategory):
-            return category_slug_or_obj.hashtag_list
-        cat = resolve_category(str(category_slug_or_obj))
-        return cat.hashtag_list if cat else []
-    except Exception as error:
-        print("Quick filter error:", error)
+    if not category_slug_or_obj:
         return []
+    if isinstance(category_slug_or_obj, ProductCategory):
+        return category_slug_or_obj.hashtag_list
+    try:
+        cat = resolve_category(str(category_slug_or_obj))
+    except DjangoDbError as error:
+        logger.warning("Quick filter lookup failed: %s", error)
+        return []
+    return cat.hashtag_list if cat else []
 
 
 def productlist(request):
@@ -112,6 +116,10 @@ def productlist(request):
                 search_query=searchQuery,
             )
 
+        # College / School audience filter (Task 16): facets are computed on the
+        # category/search-scoped list, then the list is narrowed.
+        products, audience_ctx = filter_context(request, products)
+
         productListcount = len(products)
         page_obj, base_qs = paginate(request, products, PRODUCTS_PER_PAGE)
         quickFilters = getQuickFilters(active_category or category)
@@ -128,6 +136,7 @@ def productlist(request):
                 active_category.name if active_category else (category or "")
             ),
             "catalog_categories": ProductCategory.objects.filter(is_active=True),
+            **audience_ctx,
         }
 
         template = (
@@ -145,17 +154,9 @@ def productlist(request):
             {"error": "The catalog is temporarily unavailable. Please try again shortly."},
             status=500,
         )
-    except Exception:
-        logger.exception("Unexpected error in productlist")
-        return render(
-            request,
-            "ProductSection/productlist.html",
-            {"error": "Something went wrong loading the catalog."},
-            status=500,
-        )
 
 
-def productinfo(request, prod_id, category_slug=None):
+def productinfo(request, prod_id, category_slug=None, slug=None):
     try:
         if category_slug:
             product = get_product_or_404(category_slug, prod_id)
@@ -164,22 +165,24 @@ def productinfo(request, prod_id, category_slug=None):
             product = find_product_by_id(prod_id)
             if product is None:
                 raise Http404("Product not found")
-            # Canonical redirect to category-scoped URL
-            return redirect(
-                "productinfo",
-                category_slug=product.category_slug,
-                prod_id=product.prodid,
-                permanent=False,
-            )
+
+        # Old /<category>/<id>/ and /<id>/ forms, stale slugs and legacy
+        # category aliases all 301 to /productinfo/<category>/<id>-<slug>/.
+        canonical_redirect = redirect_to_canonical(request, product)
+        if canonical_redirect is not None:
+            return canonical_redirect
 
         seoKeywords = set()
 
         def extractKeywords(text):
             if not text:
                 return []
+            # prodinfo is stored HTML: strip tags/entities first so the meta
+            # keywords don't pick up fragments like "<li>" or "src=https://…".
+            plain = unescape(strip_tags(text))
             return [
                 word.lower()
-                for word in text.replace(",", " ").replace(".", " ").split()
+                for word in re.findall(r"[A-Za-z0-9][A-Za-z0-9+#-]*", plain)
                 if len(word) > 3
             ]
 
@@ -191,14 +194,12 @@ def productinfo(request, prod_id, category_slug=None):
             if link.strip() and link.strip() != "*"
         ]
         productDocuments = parse_documents(getattr(product, "documents", None))
-        carouselImages = build_carousel_images(product.mainimgbasetxt, galleryItems)
+        carouselImages = build_carousel_images(product.display_image, galleryItems)
         blockDiagramUrl = find_block_diagram_url(
             galleryItems, mainimg=product.mainimgbasetxt
         )
         # Absolute URL for About .txt branding, share, and WhatsApp CTA prefill
-        projectAbsoluteUrl = request.build_absolute_uri(
-            f"/productinfo/{product.category_slug}/{product.prodid}/"
-        )
+        projectAbsoluteUrl = request.build_absolute_uri(product.get_absolute_url())
         productCtaContactNumbers = build_product_cta_contact_numbers(
             product.productname or "this project",
             projectAbsoluteUrl,
@@ -212,12 +213,12 @@ def productinfo(request, prod_id, category_slug=None):
 
         seoKeywords.update(
             [
-                "engineering project",
-                "iot project",
-                "final year project",
-                "student project",
-                "diy project",
-                "real world project",
+                "engineering guide",
+                "iot guide",
+                "student project guide",
+                "diy tutorial",
+                "how to build",
+                "step by step guide",
                 "learning project",
                 "hands on project",
             ]
@@ -248,13 +249,5 @@ def productinfo(request, prod_id, category_slug=None):
             {
                 "error": "This project is temporarily unavailable. Please try again shortly."
             },
-            status=500,
-        )
-    except Exception:
-        logger.exception("Unexpected error in productinfo(%s)", prod_id)
-        return render(
-            request,
-            "ProductSection/productinfo.html",
-            {"error": "Something went wrong loading this project."},
             status=500,
         )

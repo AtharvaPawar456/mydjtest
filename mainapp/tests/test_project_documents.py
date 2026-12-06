@@ -48,9 +48,7 @@ class ParseDocumentsTests(TestCase):
             documents=f"Demo Deck|{url}",
             productname="Doc Test Product",
         )
-        response = self.client.get(
-            f"/productinfo/{product.category_slug}/{product.prodid}/"
-        )
+        response = self.client.get(product.get_absolute_url())
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Project Documents")
         self.assertContains(response, "Demo Deck")

@@ -1,4 +1,7 @@
 {% extends 'systemsetup/base.html' %}
+{% load seo_tags %}
+{% load image_tags %}
+{% load schema_tags %}
 {% load price_filters %}
 
 {% block title %}AI Content | Prompts, Tools & AI Resources | HandMadeProjects{% endblock %}
@@ -7,6 +10,7 @@
 {% block ogDescription %}Browse AI content, prompts and tools from HandMadeProjects.{% endblock %}
 
 {% block content %}
+{% itemlist_schema aiContent "aicontent" "AI content, prompts & tools" %}
 <nav class="flex flex-wrap items-center gap-2 text-sm text-slate-500 dark:text-slate-400 mb-6">
   <a href="{% url 'welcome' %}" class="hover:text-brand-600">Home</a>
   <span>/</span>
@@ -26,13 +30,13 @@
 {% if aiContent %}
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
   {% for item in aiContent %}
-  <a href="{% url 'aicontentview' item.aiid %}" class="group rounded-2xl border border-slate-200 dark:border-slate-700 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition">
+  <a href="{{ item.get_absolute_url }}" class="group rounded-2xl border border-slate-200 dark:border-slate-700 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition">
     <div class="relative h-48 bg-slate-100 dark:bg-slate-800">
-      <img src="{{ item.aiimglink }}" alt="{{ item.aititle }}" class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300">
+      <img src="{{ item.aiimglink|img:640 }}" srcset="{{ item.aiimglink|img_srcset }}" sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" loading="lazy" decoding="async" onerror="{{ item.aiimglink|img_fallback }}" alt="{{ item.aititle }}" class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300">
     </div>
     <div class="p-5">
-      <h2 class="text-lg font-semibold text-slate-900 dark:text-white group-hover:text-brand-600 truncate">{{ item.aititle|title }}</h2>
-      <p class="text-sm text-slate-500 dark:text-slate-400 truncate mt-1">{{ item.aiheader|title }}</p>
+      <h2 class="text-lg font-semibold text-slate-900 dark:text-white group-hover:text-brand-600 truncate">{{ item.aititle|smart_title }}</h2>
+      <p class="text-sm text-slate-500 dark:text-slate-400 truncate mt-1">{{ item.aiheader|smart_title }}</p>
       <div class="mt-4 flex items-center gap-3">
         <span class="text-sm font-bold text-slate-900 dark:text-white">₹{{ item.aisale|price }}</span>
         {% if item.aiprice and item.aiprice != '*' and item.aiprice != item.aisale %}

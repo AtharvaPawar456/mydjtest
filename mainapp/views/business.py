@@ -38,14 +38,6 @@ def viewAllShop(request):
             {"error": "The shop directory is temporarily unavailable. Please try again shortly."},
             status=500,
         )
-    except Exception:
-        logger.exception("Unexpected error in viewAllShop")
-        return render(
-            request,
-            "BusinessSection/allshops.html",
-            {"error": "Something went wrong loading the shop directory."},
-            status=500,
-        )
 
 
 def viewShop(request, shopname):
@@ -111,13 +103,5 @@ def viewShop(request, shopname):
             request,
             "BusinessSection/shop.html",
             {"error": "This shop page is temporarily unavailable. Please try again shortly.", "shop": None},
-            status=500,
-        )
-    except Exception:
-        logger.exception("Unexpected error in viewShop(%s)", shopname)
-        return render(
-            request,
-            "BusinessSection/shop.html",
-            {"error": "Something went wrong loading this shop.", "shop": None},
             status=500,
         )

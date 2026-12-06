@@ -1,0 +1,49 @@
+{% comment %}
+"I'm a… College student | School student" segmented switch (Task 16).
+
+Context:
+  switch_items  list of {slug, label, icon, url, active, count?}
+                (facets.aud on filter pages; `audience_switch_items` on the homepage)
+  switch_mode   "link"  — each option is a link that changes ?aud= (filter bar, landing pages)
+                "local" — options toggle panels on the page without navigation
+                          (homepage bento; panels carry data-audience-panel="<slug>")
+  switch_label  optional visible prefix, default "I'm a…"
+
+Works without JS: in "link" mode the options are plain links; in "local" mode
+both panels are server-rendered and the college one is shown by default.
+The sliding pill is positioned by audience-filter.js (CSS transform).
+{% endcomment %}
+{% with mode=switch_mode|default:"link" %}
+<div class="audience-switch flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2" data-audience-switch data-mode="{{ mode }}">
+  <span class="{% if mode == 'link' %}hidden sm:inline {% endif %}text-sm font-semibold text-slate-600 dark:text-slate-300">{{ switch_label|default:"I'm a…" }}</span>
+  <div class="relative inline-flex rounded-full border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 p-1"
+       role="radiogroup" aria-label="Show projects for">
+    <span class="audience-pill pointer-events-none absolute top-1 bottom-1 left-1 rounded-full bg-white dark:bg-slate-950 shadow-sm ring-1 ring-slate-200 dark:ring-slate-700 transition-transform duration-300 ease-out motion-reduce:transition-none"
+          aria-hidden="true" data-audience-pill></span>
+    {% for item in switch_items %}
+      {% if mode == "local" %}
+      <button type="button"
+              role="radio"
+              aria-checked="{% if item.active %}true{% else %}false{% endif %}"
+              tabindex="{% if item.active %}0{% else %}-1{% endif %}"
+              data-audience-option="{{ item.slug }}"
+              class="audience-option relative z-10 inline-flex min-h-[44px] items-center gap-2 rounded-full px-3.5 sm:px-5 text-sm font-semibold transition-colors text-slate-600 dark:text-slate-300 aria-checked:text-brand-700 dark:aria-checked:text-brand-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
+        <i class="{{ item.icon }}" aria-hidden="true"></i>
+        <span>{{ item.label }}</span>
+      </button>
+      {% else %}
+      <a href="{{ item.url }}"
+         role="radio"
+         aria-checked="{% if item.active %}true{% else %}false{% endif %}"
+         tabindex="{% if item.active %}0{% else %}-1{% endif %}"
+         data-audience-option="{{ item.slug }}"
+         class="audience-option relative z-10 inline-flex min-h-[44px] items-center gap-2 rounded-full px-3.5 sm:px-5 text-sm font-semibold transition-colors text-slate-600 dark:text-slate-300 aria-checked:text-brand-700 dark:aria-checked:text-brand-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
+        <i class="{{ item.icon }}" aria-hidden="true"></i>
+        <span>{{ item.label }}</span>
+        {% if item.count is not None %}<span class="hidden sm:inline text-xs font-medium text-slate-400 dark:text-slate-500">{{ item.count }}</span>{% endif %}
+      </a>
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>
+{% endwith %}

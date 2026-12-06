@@ -1,0 +1,3995 @@
+[
+ {
+  "slug": "how-to-make-your-first-iot-project",
+  "title": "How to Make Your First IoT Project",
+  "tagline": "Build an ESP32 gadget that shows live temperature and humidity on your phone.",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "computer-it",
+   "extc-ece",
+   "electrical",
+   "instrumentation",
+   "ai-ds"
+  ],
+  "topic_tags": [
+   "iot",
+   "esp32",
+   "embedded",
+   "electronics"
+  ],
+  "duration_minutes": 60,
+  "mode": [
+   "on-campus"
+  ],
+  "batch_size": {
+   "min": 20,
+   "max": 40
+  },
+  "prerequisites": [
+   "No prior experience needed",
+   "Laptop with Arduino IDE 2 installed (one per team)"
+  ],
+  "overview": "IoT (Internet of Things) means everyday objects that send data over the internet. Students wire a DHT11 sensor to an ESP32, program it in Arduino IDE, and open a small web page on their phone that shows the readings. They leave with a working IoT project and the code to build on.",
+  "modules": [
+   {
+    "title": "Step 1 — Understand IoT and the ESP32",
+    "duration_min": 8,
+    "topics": [
+     "IoT in one line: sensor + board + Wi-Fi + screen",
+     "ESP32 DevKit pins: 3.3V, GND, GPIO"
+    ]
+   },
+   {
+    "title": "Step 2 — Set up Arduino IDE",
+    "duration_min": 12,
+    "topics": [
+     "Add the ESP32 board package in Boards Manager",
+     "Select the board and COM port",
+     "Upload a test sketch"
+    ]
+   },
+   {
+    "title": "Step 3 — Wire the DHT11 sensor",
+    "duration_min": 10,
+    "topics": [
+     "VCC to 3.3V, GND to GND, DATA to GPIO 4",
+     "Install the DHT sensor library"
+    ]
+   },
+   {
+    "title": "Step 4 — Read values in Serial Monitor",
+    "duration_min": 10,
+    "topics": [
+     "Print temperature and humidity every 2 seconds",
+     "Fix 'nan' errors (loose wire or wrong pin)"
+    ]
+   },
+   {
+    "title": "Step 5 — Show readings on your phone",
+    "duration_min": 15,
+    "topics": [
+     "Connect the ESP32 to Wi-Fi and note its IP address",
+     "Run a simple web server page",
+     "Open the IP in the phone browser"
+    ]
+   },
+   {
+    "title": "Step 6 — Wrap-up and next steps",
+    "duration_min": 5,
+    "topics": [
+     "Recap: sensor → ESP32 → Wi-Fi → phone",
+     "Ideas: add an alert or a cloud dashboard next"
+    ]
+   }
+  ],
+  "hands_on_lab": {
+   "title": "Phone Weather Card",
+   "description": "Each team builds an ESP32 + DHT11 node that serves a live temperature and humidity page to any phone on the same Wi-Fi."
+  },
+  "what_students_build": [
+   "ESP32 + DHT11 sensor node",
+   "A web page showing live readings on a phone"
+  ],
+  "take_home": [
+   "Code on GitHub",
+   "One-page wiring and setup cheat-sheet PDF"
+  ],
+  "learning_outcomes": [
+   "Explain what makes a device an IoT device",
+   "Wire a DHT11 sensor to an ESP32 and read it",
+   "Serve sensor readings to a phone over Wi-Fi"
+  ],
+  "tools_software": [
+   "Arduino IDE 2",
+   "ESP32 board package (Espressif)",
+   "DHT sensor library (Adafruit)"
+  ],
+  "hardware_kit_per_team": [
+   "1 × ESP32 DevKit V1",
+   "1 × DHT11 sensor module",
+   "1 × breadboard",
+   "3 × jumper wires",
+   "1 × micro-USB data cable"
+  ],
+  "institution_requirements": [
+   "Lab with tables and power sockets for laptops",
+   "Projector",
+   "2.4 GHz Wi-Fi without login page, or a phone hotspot per team"
+  ],
+  "trainer_notes": {
+   "prep_checklist": [
+    "Pre-install ESP32 package and DHT library on spare laptops",
+    "Test every ESP32 and USB cable",
+    "Keep CP2102/CH340 drivers on a pen drive"
+   ],
+   "common_pitfalls": [
+    "Charge-only USB cables — board not detected",
+    "Campus Wi-Fi with login page or 5 GHz only — use a phone hotspot",
+    "Phone on a different network than the ESP32"
+   ]
+  },
+  "follow_on_projects": [
+   "Weather Station",
+   "IoT-Based Smart Greenhouse Monitoring and Climate Control System"
+  ],
+  "faq": [
+   {
+    "q": "Do students need to know coding?",
+    "a": "No. We give ready code and explain each line that they change."
+   },
+   {
+    "q": "Does the page work from anywhere on the internet?",
+    "a": "No, only on the same Wi-Fi network. Reaching it from anywhere needs a cloud service, which is a separate workshop."
+   }
+  ],
+  "image": ""
+ },
+ {
+  "slug": "control-an-led-from-your-phone-over-wi-fi",
+  "title": "Control an LED from Your Phone over Wi-Fi",
+  "tagline": "Switch an LED on and off from your phone's browser using an ESP32.",
+  "audience": [
+   "college",
+   "school"
+  ],
+  "levels": [
+   "diploma",
+   "be",
+   "class-8-10"
+  ],
+  "branches": [
+   "computer-it",
+   "extc-ece",
+   "electrical",
+   "instrumentation"
+  ],
+  "topic_tags": [
+   "esp32",
+   "iot",
+   "home-automation",
+   "electronics"
+  ],
+  "duration_minutes": 45,
+  "mode": [
+   "on-campus"
+  ],
+  "batch_size": {
+   "min": 20,
+   "max": 40
+  },
+  "prerequisites": [
+   "No prior experience needed",
+   "Laptop with Arduino IDE 2 installed (one per team)"
+  ],
+  "overview": "This is the first step of home automation. Students wire an LED to an ESP32, upload a small web server, and press ON/OFF buttons on their phone to control it. They leave knowing how a smart switch works.",
+  "modules": [
+   {
+    "title": "Step 1 — Meet the ESP32 and the LED",
+    "duration_min": 7,
+    "topics": [
+     "ESP32 = small computer with Wi-Fi",
+     "LED has + (long leg) and − (short leg)",
+     "Why a 220 Ω resistor protects the LED"
+    ]
+   },
+   {
+    "title": "Step 2 — Upload the Blink sketch",
+    "duration_min": 10,
+    "topics": [
+     "Select ESP32 board and COM port",
+     "Blink the LED on GPIO 26"
+    ]
+   },
+   {
+    "title": "Step 3 — Wire the LED on a breadboard",
+    "duration_min": 6,
+    "topics": [
+     "GPIO 26 → resistor → LED + leg",
+     "LED − leg to GND"
+    ]
+   },
+   {
+    "title": "Step 4 — Add a Wi-Fi web server",
+    "duration_min": 12,
+    "topics": [
+     "Enter Wi-Fi name and password in the code",
+     "Two links: /on and /off",
+     "Read the IP address in Serial Monitor"
+    ]
+   },
+   {
+    "title": "Step 5 — Test from your phone",
+    "duration_min": 5,
+    "topics": [
+     "Open the IP address in the phone browser",
+     "Press ON and OFF and watch the LED"
+    ]
+   },
+   {
+    "title": "Step 6 — Wrap-up and next steps",
+    "duration_min": 5,
+    "topics": [
+     "How a smart plug uses a relay instead of an LED",
+     "Safety: never touch 230 V mains wiring"
+    ]
+   }
+  ],
+  "hands_on_lab": {
+   "title": "Phone-Controlled LED",
+   "description": "Each team builds an ESP32 web page with ON/OFF buttons that switch a real LED from any phone on the same Wi-Fi."
+  },
+  "what_students_build": [
+   "An LED circuit on a breadboard",
+   "An ESP32 web page with ON/OFF buttons"
+  ],
+  "take_home": [
+   "Code on GitHub",
+   "Step-by-step cheat-sheet PDF"
+  ],
+  "learning_outcomes": [
+   "Wire an LED safely with a resistor",
+   "Upload a sketch to an ESP32 using Arduino IDE",
+   "Control a GPIO pin from a phone browser"
+  ],
+  "tools_software": [
+   "Arduino IDE 2",
+   "ESP32 board package (Espressif)"
+  ],
+  "hardware_kit_per_team": [
+   "1 × ESP32 DevKit V1",
+   "1 × 5 mm LED",
+   "1 × 220 Ω resistor",
+   "1 × breadboard",
+   "2 × jumper wires",
+   "1 × micro-USB data cable"
+  ],
+  "institution_requirements": [
+   "Lab or classroom with tables and power sockets",
+   "Projector",
+   "2.4 GHz Wi-Fi without login page, or a phone hotspot"
+  ],
+  "trainer_notes": {
+   "prep_checklist": [
+    "Pre-load the board package on spare laptops",
+    "Test each ESP32 with Blink before the session",
+    "Carry spare LEDs and resistors"
+   ],
+   "common_pitfalls": [
+    "LED inserted backwards",
+    "Wrong COM port or charge-only cable",
+    "Phone not on the same Wi-Fi as the ESP32"
+   ]
+  },
+  "follow_on_projects": [
+   "Smart Home Controlling System"
+  ],
+  "faq": [
+   {
+    "q": "Is this safe for Class 8 students?",
+    "a": "Yes. Everything runs on 5 V from USB and no mains wiring is used."
+   },
+   {
+    "q": "Can we control a fan or bulb the same way?",
+    "a": "Yes, by adding a relay module, but that needs mains wiring by a trained adult. We only show it as a demo."
+   }
+  ],
+  "image": ""
+ },
+ {
+  "slug": "send-sensor-data-to-a-free-cloud-dashboard",
+  "title": "Send Sensor Data to a Free Cloud Dashboard",
+  "tagline": "Send ESP32 sensor readings to ThingSpeak and watch live charts from anywhere.",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "computer-it",
+   "ai-ds",
+   "extc-ece",
+   "electrical",
+   "instrumentation"
+  ],
+  "topic_tags": [
+   "iot",
+   "esp32",
+   "cloud",
+   "dashboard"
+  ],
+  "duration_minutes": 60,
+  "mode": [
+   "on-campus"
+  ],
+  "batch_size": {
+   "min": 20,
+   "max": 40
+  },
+  "prerequisites": [
+   "Laptop with Arduino IDE 2 installed (one per team)",
+   "A free ThingSpeak (MathWorks) account",
+   "Basic idea of uploading code to a board helps"
+  ],
+  "overview": "A cloud dashboard stores your sensor readings online and draws charts. Students connect an ESP32 with a DHT11 to Wi-Fi and send temperature and humidity to a free ThingSpeak channel. They leave with a live chart they can open on any phone, from anywhere.",
+  "modules": [
+   {
+    "title": "Step 1 — Create a ThingSpeak channel",
+    "duration_min": 10,
+    "topics": [
+     "Sign up and create a new channel",
+     "Add Field 1 (temperature) and Field 2 (humidity)",
+     "Copy the Write API Key"
+    ]
+   },
+   {
+    "title": "Step 2 — Wire and read the DHT11",
+    "duration_min": 12,
+    "topics": [
+     "DATA to GPIO 4, power from 3.3V",
+     "Check readings in Serial Monitor"
+    ]
+   },
+   {
+    "title": "Step 3 — Add Wi-Fi and the ThingSpeak library",
+    "duration_min": 10,
+    "topics": [
+     "Install the ThingSpeak library in Arduino IDE",
+     "Put Wi-Fi details, channel ID and API key in the code"
+    ]
+   },
+   {
+    "title": "Step 4 — Send data every 20 seconds",
+    "duration_min": 13,
+    "topics": [
+     "Use writeFields() to send both values",
+     "Free plan needs at least 15 seconds between updates",
+     "Check the HTTP 200 reply in Serial Monitor"
+    ]
+   },
+   {
+    "title": "Step 5 — View charts on your phone",
+    "duration_min": 10,
+    "topics": [
+     "Open the channel's public view link",
+     "Add a gauge widget"
+    ]
+   },
+   {
+    "title": "Step 6 — Wrap-up and next steps",
+    "duration_min": 5,
+    "topics": [
+     "Recap: device → Wi-Fi → cloud → chart",
+     "Next: add alerts or more sensors"
+    ]
+   }
+  ],
+  "hands_on_lab": {
+   "title": "Live Room Climate Chart",
+   "description": "Each team sends DHT11 readings from an ESP32 to their own ThingSpeak channel and views the live chart on a phone."
+  },
+  "what_students_build": [
+   "ESP32 + DHT11 node that uploads to the cloud",
+   "A ThingSpeak channel with live charts"
+  ],
+  "take_home": [
+   "Code on GitHub",
+   "Their own ThingSpeak channel",
+   "Setup cheat-sheet PDF"
+  ],
+  "learning_outcomes": [
+   "Create a ThingSpeak channel and API key",
+   "Send sensor data from an ESP32 to the cloud",
+   "Read and share a live data chart"
+  ],
+  "tools_software": [
+   "Arduino IDE 2",
+   "ESP32 board package (Espressif)",
+   "ThingSpeak (free account)",
+   "ThingSpeak and DHT sensor libraries"
+  ],
+  "hardware_kit_per_team": [
+   "1 × ESP32 DevKit V1",
+   "1 × DHT11 sensor module",
+   "1 × breadboard",
+   "3 × jumper wires",
+   "1 × micro-USB data cable"
+  ],
+  "institution_requirements": [
+   "Lab with tables and power sockets for laptops",
+   "Projector",
+   "Internet over 2.4 GHz Wi-Fi without login page, or phone hotspots"
+  ],
+  "trainer_notes": {
+   "prep_checklist": [
+    "Ask students to create ThingSpeak accounts before the day",
+    "Pre-install libraries on spare laptops",
+    "Keep a demo channel running to show"
+   ],
+   "common_pitfalls": [
+    "Read API key used instead of Write API key",
+    "Sending faster than 15 seconds — updates silently dropped",
+    "Campus Wi-Fi blocks the ESP32 — use a hotspot"
+   ]
+  },
+  "follow_on_projects": [
+   "Weather Station",
+   "Smart Pollution Monitoring and Prediction System"
+  ],
+  "faq": [
+   {
+    "q": "Is ThingSpeak really free?",
+    "a": "Yes, the free plan is enough for student projects. It has limits on message count and update speed."
+   },
+   {
+    "q": "Can my parents see the chart from home?",
+    "a": "Yes, if you make the channel public and share its link."
+   }
+  ],
+  "image": ""
+ },
+ {
+  "slug": "get-phone-alerts-from-your-project-telegram-bot",
+  "title": "Get Phone Alerts from Your Project (Telegram Bot)",
+  "tagline": "Make an ESP32 send a Telegram message to your phone when motion is detected.",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "computer-it",
+   "ai-ds",
+   "extc-ece",
+   "electrical",
+   "instrumentation"
+  ],
+  "topic_tags": [
+   "iot",
+   "esp32",
+   "alerts",
+   "home-automation"
+  ],
+  "duration_minutes": 45,
+  "mode": [
+   "on-campus"
+  ],
+  "batch_size": {
+   "min": 20,
+   "max": 40
+  },
+  "prerequisites": [
+   "Laptop with Arduino IDE 2 installed (one per team)",
+   "Telegram app on a phone",
+   "Basic idea of uploading code to a board helps"
+  ],
+  "overview": "Many projects need to warn you when something happens. Students create a Telegram bot with BotFather, wire a PIR motion sensor to an ESP32, and get a phone alert whenever someone walks past. They leave with a reusable alert code for any project.",
+  "modules": [
+   {
+    "title": "Step 1 — Create a bot with BotFather",
+    "duration_min": 10,
+    "topics": [
+     "Send /newbot to @BotFather and copy the token",
+     "Get your chat ID from @userinfobot",
+     "Keep the token secret"
+    ]
+   },
+   {
+    "title": "Step 2 — Install the libraries",
+    "duration_min": 8,
+    "topics": [
+     "UniversalTelegramBot and ArduinoJson",
+     "Add Wi-Fi details, token and chat ID to the code"
+    ]
+   },
+   {
+    "title": "Step 3 — Wire the PIR sensor",
+    "duration_min": 7,
+    "topics": [
+     "HC-SR501: VCC to VIN (5V), GND to GND, OUT to GPIO 27",
+     "PIR = passive infrared, senses body heat moving"
+    ]
+   },
+   {
+    "title": "Step 4 — Send an alert on motion",
+    "duration_min": 10,
+    "topics": [
+     "Call sendMessage() when the pin goes HIGH",
+     "Add a 30-second gap so you are not spammed"
+    ]
+   },
+   {
+    "title": "Step 5 — Test and fix",
+    "duration_min": 5,
+    "topics": [
+     "Walk past and check the phone",
+     "Use Serial Monitor to see Wi-Fi and send status"
+    ]
+   },
+   {
+    "title": "Step 6 — Wrap-up and next steps",
+    "duration_min": 5,
+    "topics": [
+     "Use the same alert for gas, water or fire sensors",
+     "Next: reply to the bot to switch things on"
+    ]
+   }
+  ],
+  "hands_on_lab": {
+   "title": "Motion Alert Bot",
+   "description": "Each team builds an ESP32 + PIR sensor that sends a Telegram message to their phone when motion is detected."
+  },
+  "what_students_build": [
+   "A Telegram bot",
+   "ESP32 motion sensor that sends phone alerts"
+  ],
+  "take_home": [
+   "Code on GitHub",
+   "Their own Telegram bot",
+   "Setup cheat-sheet PDF"
+  ],
+  "learning_outcomes": [
+   "Create a Telegram bot and get its token and chat ID",
+   "Wire a PIR motion sensor to an ESP32",
+   "Send an alert message from an ESP32 when an event happens"
+  ],
+  "tools_software": [
+   "Arduino IDE 2",
+   "ESP32 board package (Espressif)",
+   "Telegram app and @BotFather",
+   "UniversalTelegramBot and ArduinoJson libraries"
+  ],
+  "hardware_kit_per_team": [
+   "1 × ESP32 DevKit V1",
+   "1 × HC-SR501 PIR sensor",
+   "3 × female-to-female jumper wires",
+   "1 × micro-USB data cable"
+  ],
+  "institution_requirements": [
+   "Lab with tables and power sockets for laptops",
+   "Projector",
+   "Internet over 2.4 GHz Wi-Fi without login page, or phone hotspots"
+  ],
+  "trainer_notes": {
+   "prep_checklist": [
+    "Set PIR delay knob to minimum before the session",
+    "Pre-install libraries on spare laptops",
+    "Check Telegram is not blocked on campus Wi-Fi"
+   ],
+   "common_pitfalls": [
+    "Wrong chat ID — message never arrives",
+    "PIR needs about a minute to settle after power-on",
+    "Token shared in a public GitHub repo — remove it before pushing"
+   ]
+  },
+  "follow_on_projects": [
+   "Smart Home Intrusion Detection and Automated Response System",
+   "Smart Gas Leakage Detector with Safety Alert System"
+  ],
+  "faq": [
+   {
+    "q": "Does Telegram charge for bots?",
+    "a": "No, creating and using a bot is free."
+   },
+   {
+    "q": "Will it work without internet?",
+    "a": "No, both the ESP32 and the phone need internet for the message to arrive."
+   }
+  ],
+  "image": ""
+ },
+ {
+  "slug": "arduino-in-45-minutes-blink-button-buzzer",
+  "title": "Arduino in 45 Minutes: Blink, Button, Buzzer",
+  "tagline": "Write your first three Arduino programs and finish with a working doorbell.",
+  "audience": [
+   "college",
+   "school"
+  ],
+  "levels": [
+   "diploma",
+   "be",
+   "class-8-10",
+   "class-11-12"
+  ],
+  "branches": [
+   "computer-it",
+   "extc-ece",
+   "electrical",
+   "mechanical",
+   "instrumentation",
+   "automobile"
+  ],
+  "topic_tags": [
+   "arduino",
+   "microcontroller",
+   "electronics",
+   "coding"
+  ],
+  "duration_minutes": 45,
+  "mode": [
+   "on-campus"
+  ],
+  "batch_size": {
+   "min": 20,
+   "max": 40
+  },
+  "prerequisites": [
+   "No prior experience needed",
+   "Laptop with Arduino IDE 2 installed (one per team)"
+  ],
+  "overview": "Arduino Uno is a small board you program to control lights, sounds and sensors. Students blink an LED, read a push button, and use the button to sound a buzzer. They leave able to write and upload simple Arduino code on their own.",
+  "modules": [
+   {
+    "title": "Step 1 — Meet the Arduino Uno and IDE",
+    "duration_min": 8,
+    "topics": [
+     "Pins, USB port and power",
+     "setup() runs once, loop() runs forever"
+    ]
+   },
+   {
+    "title": "Step 2 — Blink an LED",
+    "duration_min": 10,
+    "topics": [
+     "Pin 13 → 220 Ω resistor → LED → GND",
+     "digitalWrite() and delay()",
+     "Change the speed of the blink"
+    ]
+   },
+   {
+    "title": "Step 3 — Read a push button",
+    "duration_min": 10,
+    "topics": [
+     "Use INPUT_PULLUP so no extra resistor is needed",
+     "digitalRead() and Serial Monitor"
+    ]
+   },
+   {
+    "title": "Step 4 — Button-controlled buzzer",
+    "duration_min": 12,
+    "topics": [
+     "Active buzzer on pin 8",
+     "if button pressed → buzzer on",
+     "Make a simple doorbell"
+    ]
+   },
+   {
+    "title": "Step 5 — Wrap-up and next steps",
+    "duration_min": 5,
+    "topics": [
+     "Recap of the three programs",
+     "Ideas: traffic light, reaction game"
+    ]
+   }
+  ],
+  "hands_on_lab": {
+   "title": "Arduino Doorbell",
+   "description": "Each team builds a circuit where pressing a button sounds a buzzer and lights an LED."
+  },
+  "what_students_build": [
+   "Blinking LED circuit",
+   "Button-controlled buzzer doorbell"
+  ],
+  "take_home": [
+   "Code on GitHub",
+   "Arduino basics cheat-sheet PDF"
+  ],
+  "learning_outcomes": [
+   "Upload a sketch to an Arduino Uno",
+   "Read a button and control an LED and buzzer",
+   "Explain what setup() and loop() do"
+  ],
+  "tools_software": [
+   "Arduino IDE 2"
+  ],
+  "hardware_kit_per_team": [
+   "1 × Arduino Uno with USB cable",
+   "1 × breadboard",
+   "1 × LED and 1 × 220 Ω resistor",
+   "1 × push button",
+   "1 × 5 V active buzzer",
+   "6 × jumper wires"
+  ],
+  "institution_requirements": [
+   "Lab or classroom with tables and power sockets",
+   "Projector",
+   "One laptop per team"
+  ],
+  "trainer_notes": {
+   "prep_checklist": [
+    "Install Arduino IDE and CH340 driver on spare laptops",
+    "Test each Uno with Blink",
+    "Pre-pack kits per team"
+   ],
+   "common_pitfalls": [
+    "Button placed on the same side of the breadboard gap — always reads pressed",
+    "Passive buzzer given instead of active — no sound with digitalWrite",
+    "Wrong board or port selected"
+   ]
+  },
+  "follow_on_projects": [
+   "Arduino Heat and Smoke Alarm",
+   "Smart Water Level Indicator Using Arduino"
+  ],
+  "faq": [
+   {
+    "q": "Can Class 8 students follow this?",
+    "a": "Yes. Code is given in small pieces and every step is shown on the projector."
+   },
+   {
+    "q": "Do we need to buy Arduino boards?",
+    "a": "No, we bring the kits for the session."
+   }
+  ],
+  "image": ""
+ },
+ {
+  "slug": "read-any-sensor-temperature-distance-and-light",
+  "title": "Read Any Sensor: Temperature, Distance and Light",
+  "tagline": "Read temperature, distance and light on an Arduino and print real values on screen.",
+  "audience": [
+   "college",
+   "school"
+  ],
+  "levels": [
+   "diploma",
+   "be",
+   "class-8-10"
+  ],
+  "branches": [
+   "computer-it",
+   "extc-ece",
+   "electrical",
+   "mechanical",
+   "instrumentation",
+   "civil"
+  ],
+  "topic_tags": [
+   "arduino",
+   "sensors",
+   "electronics",
+   "stem"
+  ],
+  "duration_minutes": 50,
+  "mode": [
+   "on-campus"
+  ],
+  "batch_size": {
+   "min": 20,
+   "max": 40
+  },
+  "prerequisites": [
+   "No prior experience needed",
+   "Laptop with Arduino IDE 2 installed (one per team)"
+  ],
+  "overview": "Sensors turn the real world into numbers. Students connect three common sensors to an Arduino Uno — DHT11, HC-SR04 and an LDR — and print their values in Serial Monitor. They leave knowing the three main ways sensors talk to a board.",
+  "modules": [
+   {
+    "title": "Step 1 — Digital vs analog sensors",
+    "duration_min": 8,
+    "topics": [
+     "Digital = data signal, analog = changing voltage",
+     "Analog pins A0–A5 give 0 to 1023"
+    ]
+   },
+   {
+    "title": "Step 2 — Temperature with DHT11",
+    "duration_min": 12,
+    "topics": [
+     "DATA to pin 2, install DHT sensor library",
+     "Print °C and humidity"
+    ]
+   },
+   {
+    "title": "Step 3 — Distance with HC-SR04",
+    "duration_min": 13,
+    "topics": [
+     "Trig to pin 9, Echo to pin 10",
+     "Time the echo with pulseIn()",
+     "Distance (cm) = time × 0.034 ÷ 2"
+    ]
+   },
+   {
+    "title": "Step 4 — Light with an LDR",
+    "duration_min": 12,
+    "topics": [
+     "LDR + 10 kΩ resistor as a voltage divider on A0",
+     "Cover the LDR and watch the value change"
+    ]
+   },
+   {
+    "title": "Step 5 — Wrap-up and next steps",
+    "duration_min": 5,
+    "topics": [
+     "Pick a sensor for a project idea",
+     "Next: add an LED or buzzer to react to readings"
+    ]
+   }
+  ],
+  "hands_on_lab": {
+   "title": "Three-Sensor Reader",
+   "description": "Each team wires a DHT11, an HC-SR04 and an LDR to one Arduino Uno and prints all three readings in Serial Monitor."
+  },
+  "what_students_build": [
+   "An Arduino reading temperature, distance and light together"
+  ],
+  "take_home": [
+   "Code on GitHub",
+   "Sensor wiring cheat-sheet PDF"
+  ],
+  "learning_outcomes": [
+   "Explain the difference between digital and analog sensors",
+   "Wire DHT11, HC-SR04 and LDR sensors to an Arduino",
+   "Convert raw sensor readings into useful units"
+  ],
+  "tools_software": [
+   "Arduino IDE 2",
+   "DHT sensor library (Adafruit)"
+  ],
+  "hardware_kit_per_team": [
+   "1 × Arduino Uno with USB cable",
+   "1 × DHT11 module",
+   "1 × HC-SR04 ultrasonic sensor",
+   "1 × LDR and 1 × 10 kΩ resistor",
+   "1 × breadboard",
+   "10 × jumper wires"
+  ],
+  "institution_requirements": [
+   "Lab or classroom with tables and power sockets",
+   "Projector",
+   "One laptop per team"
+  ],
+  "trainer_notes": {
+   "prep_checklist": [
+    "Pre-install DHT library on spare laptops",
+    "Test every HC-SR04 — some are faulty out of the box",
+    "Pre-pack kits per team"
+   ],
+   "common_pitfalls": [
+    "Trig and Echo pins swapped — distance always 0",
+    "LDR wired without the 10 kΩ resistor — value stuck",
+    "Reading DHT11 faster than once per second"
+   ]
+  },
+  "follow_on_projects": [
+   "Smart Dustbin with Arduino and Ultrasonic Sensor",
+   "Automatic Street Light Using LDR and Transistor"
+  ],
+  "faq": [
+   {
+    "q": "Why does the distance jump around?",
+    "a": "The HC-SR04 is sensitive to soft or angled surfaces. Point it at a flat object like a book."
+   },
+   {
+    "q": "Will these sensors work with ESP32 too?",
+    "a": "Yes, with small changes. The HC-SR04 Echo pin needs a voltage divider because ESP32 pins take only 3.3 V."
+   }
+  ],
+  "image": ""
+ },
+ {
+  "slug": "make-a-local-server-and-host-your-website",
+  "title": "Make a Local Server and Host Your Website on It",
+  "tagline": "Your own web page, served from your laptop and opened on your phone over the same Wi-Fi.",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "computer-it",
+   "ai-ds",
+   "extc-ece"
+  ],
+  "topic_tags": [
+   "web-development",
+   "django",
+   "networking",
+   "python"
+  ],
+  "duration_minutes": 60,
+  "mode": [
+   "on-campus",
+   "online"
+  ],
+  "batch_size": {
+   "min": 20,
+   "max": 60
+  },
+  "prerequisites": [
+   "Laptop with Python 3.10+ installed",
+   "Flask installed (pip install flask)",
+   "A smartphone"
+  ],
+  "overview": "A server is just a program that waits for requests and sends back pages. Students first serve a folder with Python's built-in server, then build a one-page Flask app and open it from their phone on the same Wi-Fi. They leave knowing how IP addresses, ports and the firewall fit together.",
+  "modules": [
+   {
+    "title": "Step 1 — Understand what a server is",
+    "duration_min": 8,
+    "topics": [
+     "Client, server, request and response",
+     "IP address and port in simple words",
+     "localhost vs your laptop's Wi-Fi IP"
+    ]
+   },
+   {
+    "title": "Step 2 — Serve a folder with Python",
+    "duration_min": 12,
+    "topics": [
+     "Write a small index.html",
+     "Run python -m http.server 8000 in that folder",
+     "Open http://localhost:8000 in the browser"
+    ]
+   },
+   {
+    "title": "Step 3 — Build a one-page Flask app",
+    "duration_min": 20,
+    "topics": [
+     "A route that returns HTML",
+     "Pass a value from Python into the page",
+     "Run with app.run(host=\"0.0.0.0\", port=5000)"
+    ]
+   },
+   {
+    "title": "Step 4 — Open it from your phone",
+    "duration_min": 15,
+    "topics": [
+     "Find your IP with ipconfig (Windows) or ip addr (Linux)",
+     "Allow Python through the firewall on private networks",
+     "Visit http://<laptop-ip>:5000 on the phone"
+    ]
+   },
+   {
+    "title": "Step 5 — Wrap-up and next steps",
+    "duration_min": 5,
+    "topics": [
+     "Why this is not on the public internet",
+     "Where to go next: Django's runserver and free hosting"
+    ]
+   }
+  ],
+  "hands_on_lab": {
+   "title": "My Laptop Web Server",
+   "description": "Each student runs a Flask page on their laptop and loads it on their phone over the same Wi-Fi network."
+  },
+  "what_students_build": [
+   "A static page served with python -m http.server",
+   "A one-page Flask app reachable from a phone"
+  ],
+  "take_home": [
+   "Starter code on GitHub",
+   "Cheat-sheet PDF: IP, port and firewall commands"
+  ],
+  "learning_outcomes": [
+   "Explain what a server, IP address and port are",
+   "Run a Python web server on a laptop",
+   "Access a local site from another device on the same network"
+  ],
+  "tools_software": [
+   "Python 3",
+   "Flask",
+   "VS Code",
+   "A web browser"
+  ],
+  "hardware_kit_per_team": [],
+  "institution_requirements": [
+   "Computer lab or classroom with power sockets",
+   "Projector",
+   "Wi-Fi where devices can reach each other (or trainer's hotspot)"
+  ],
+  "trainer_notes": {
+   "prep_checklist": [
+    "Bring a mobile hotspot in case campus Wi-Fi blocks device-to-device traffic",
+    "Test Flask install on Windows and Linux lab PCs",
+    "Keep a ready index.html and app.py on a USB drive"
+   ],
+   "common_pitfalls": [
+    "Campus Wi-Fi uses client isolation, so the phone can't reach the laptop",
+    "Flask started without host=\"0.0.0.0\" only listens on localhost",
+    "Windows network set to Public, so the firewall blocks the port"
+   ]
+  },
+  "follow_on_projects": [
+   "Smart Home Controlling System"
+  ],
+  "faq": [
+   {
+    "q": "Can people outside my Wi-Fi see my site?",
+    "a": "No, this setup only works inside the same local network. Putting a site on the internet is covered in our free hosting workshop."
+   },
+   {
+    "q": "Do I need Django for this?",
+    "a": "No, we use Flask because it fits in one file. The same idea works with Django using runserver 0.0.0.0:8000."
+   }
+  ],
+  "image": ""
+ },
+ {
+  "slug": "put-your-project-online-for-free",
+  "title": "Put Your Project Online for Free",
+  "tagline": "A live public link for your static site and your Python app, both on free hosting.",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "computer-it",
+   "ai-ds"
+  ],
+  "topic_tags": [
+   "deployment",
+   "github",
+   "web-development",
+   "git"
+  ],
+  "duration_minutes": 50,
+  "mode": [
+   "on-campus",
+   "online"
+  ],
+  "batch_size": {
+   "min": 20,
+   "max": 60
+  },
+  "prerequisites": [
+   "Laptop with Git and Python 3 installed",
+   "A free GitHub account",
+   "Basic git push (or attend our Git workshop first)"
+  ],
+  "overview": "Students learn the difference between a static site and an app that needs a running server. They publish an HTML page with GitHub Pages, then deploy a small Flask app on a free hosting tier such as Render. They leave with two public links they can share.",
+  "modules": [
+   {
+    "title": "Step 1 — Static site vs app",
+    "duration_min": 5,
+    "topics": [
+     "Static: only HTML, CSS and JS files",
+     "App: Python code must keep running on a server"
+    ]
+   },
+   {
+    "title": "Step 2 — Publish a page on GitHub Pages",
+    "duration_min": 15,
+    "topics": [
+     "Push index.html to a public repo",
+     "Settings → Pages → deploy from the main branch",
+     "Open the username.github.io link"
+    ]
+   },
+   {
+    "title": "Step 3 — Prepare a Flask app for hosting",
+    "duration_min": 10,
+    "topics": [
+     "Add requirements.txt with flask and gunicorn",
+     "Read the port from the PORT environment variable",
+     "Push the app to GitHub"
+    ]
+   },
+   {
+    "title": "Step 4 — Deploy on a free tier",
+    "duration_min": 15,
+    "topics": [
+     "Create a web service from the GitHub repo",
+     "Set the build command and start command (gunicorn app:app)",
+     "Read the deploy logs and open the live URL"
+    ]
+   },
+   {
+    "title": "Step 5 — Wrap-up and next steps",
+    "duration_min": 5,
+    "topics": [
+     "Free-tier limits: apps may sleep when idle, so the first load is slow",
+     "Never commit passwords; use environment variables"
+    ]
+   }
+  ],
+  "hands_on_lab": {
+   "title": "Two Live Links",
+   "description": "Each student publishes a static page on GitHub Pages and a small Flask app on a free hosting tier."
+  },
+  "what_students_build": [
+   "A static site on GitHub Pages",
+   "A Flask app deployed on a free hosting tier"
+  ],
+  "take_home": [
+   "Two public URLs for their resume or portfolio",
+   "Deployment checklist PDF"
+  ],
+  "learning_outcomes": [
+   "Explain the difference between static hosting and app hosting",
+   "Publish a static site with GitHub Pages",
+   "Deploy a Python web app from a GitHub repo"
+  ],
+  "tools_software": [
+   "Git",
+   "GitHub (free account)",
+   "Render or a similar free hosting tier",
+   "Python 3 with Flask and gunicorn",
+   "VS Code"
+  ],
+  "hardware_kit_per_team": [],
+  "institution_requirements": [
+   "Computer lab or laptops with power sockets",
+   "Projector",
+   "Stable internet access"
+  ],
+  "trainer_notes": {
+   "prep_checklist": [
+    "Ask students to create GitHub accounts and verify email before the day",
+    "Check the hosting provider's current free-tier rules a week before",
+    "Keep a sample repo ready to fork"
+   ],
+   "common_pitfalls": [
+    "Missing requirements.txt or gunicorn, so the build fails",
+    "App uses a fixed port instead of $PORT",
+    "GitHub Pages enabled on the wrong branch or folder"
+   ]
+  },
+  "follow_on_projects": [
+   "Python Quiz App with Score Tracking"
+  ],
+  "faq": [
+   {
+    "q": "Is it really free?",
+    "a": "Yes, GitHub Pages and the free tiers we use need no payment for small projects. Free tiers have limits, such as apps sleeping when idle."
+   },
+   {
+    "q": "Can I host a Django project this way?",
+    "a": "Yes, the same steps work for Django with a few extra settings. We show Flask because it is smaller."
+   }
+  ],
+  "image": ""
+ },
+ {
+  "slug": "git-and-github-in-45-minutes",
+  "title": "Git and GitHub in 45 Minutes",
+  "tagline": "Your own GitHub repo with real commits, a branch and a merged pull request.",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "computer-it",
+   "ai-ds",
+   "extc-ece",
+   "electrical",
+   "instrumentation"
+  ],
+  "topic_tags": [
+   "git",
+   "github",
+   "coding",
+   "version-control"
+  ],
+  "duration_minutes": 45,
+  "mode": [
+   "on-campus",
+   "online"
+  ],
+  "batch_size": {
+   "min": 20,
+   "max": 60
+  },
+  "prerequisites": [
+   "Laptop with Git installed",
+   "A free GitHub account",
+   "No prior experience needed"
+  ],
+  "overview": "Git saves snapshots of your project so you can go back and work with others safely. Students make commits, push to GitHub, create a branch and merge it with a pull request. They leave with a working repo and a one-page command sheet.",
+  "modules": [
+   {
+    "title": "Step 1 — Why version control",
+    "duration_min": 5,
+    "topics": [
+     "Saving snapshots instead of final_v2_real.zip",
+     "Git (on your laptop) vs GitHub (online)"
+    ]
+   },
+   {
+    "title": "Step 2 — Make your first commits",
+    "duration_min": 12,
+    "topics": [
+     "git config, git init, git status",
+     "git add and git commit -m",
+     "git log to see history"
+    ]
+   },
+   {
+    "title": "Step 3 — Push to GitHub",
+    "duration_min": 10,
+    "topics": [
+     "Create an empty repo on GitHub",
+     "git remote add origin and git push -u origin main",
+     "Sign in through the browser or a personal access token"
+    ]
+   },
+   {
+    "title": "Step 4 — Branch and pull request",
+    "duration_min": 13,
+    "topics": [
+     "git switch -c feature",
+     "Push the branch and open a pull request",
+     "Merge on GitHub, then git pull"
+    ]
+   },
+   {
+    "title": "Step 5 — Wrap-up and next steps",
+    "duration_min": 5,
+    "topics": [
+     "Writing a good README and .gitignore",
+     "Daily habit: commit small, commit often"
+    ]
+   }
+  ],
+  "hands_on_lab": {
+   "title": "My First Repo",
+   "description": "Each student builds a small repo, pushes it to GitHub and merges a change through a pull request."
+  },
+  "what_students_build": [
+   "A GitHub repo with several commits and a merged pull request"
+  ],
+  "take_home": [
+   "Their own GitHub repo",
+   "Git command cheat-sheet PDF"
+  ],
+  "learning_outcomes": [
+   "Commit changes and read history with Git",
+   "Push a local project to GitHub",
+   "Merge a branch through a pull request"
+  ],
+  "tools_software": [
+   "Git",
+   "GitHub (free account)",
+   "VS Code"
+  ],
+  "hardware_kit_per_team": [],
+  "institution_requirements": [
+   "Computer lab or laptops with power sockets",
+   "Projector",
+   "Internet access"
+  ],
+  "trainer_notes": {
+   "prep_checklist": [
+    "Share Git install and account sign-up steps a day before",
+    "Prepare a demo repo with a planned merge",
+    "Check that github.com is not blocked on the lab network"
+   ],
+   "common_pitfalls": [
+    "Password push fails; GitHub needs browser sign-in or a token",
+    "Default branch name mismatch (master vs main)",
+    "Students run git init in the wrong folder"
+   ]
+  },
+  "follow_on_projects": [
+   "Python Quiz App with Score Tracking"
+  ],
+  "faq": [
+   {
+    "q": "Is GitHub only for computer students?",
+    "a": "No, any branch can use it for code, reports or Arduino sketches. Teammates and recruiters often look at GitHub profiles."
+   },
+   {
+    "q": "Do I need the command line?",
+    "a": "We use simple commands because they work everywhere. VS Code's Git panel does the same tasks with buttons."
+   }
+  ],
+  "image": ""
+ },
+ {
+  "slug": "build-your-first-rest-api-with-python",
+  "title": "Build Your First REST API with Python",
+  "tagline": "A working FastAPI app with GET and POST endpoints you can test in the browser.",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "computer-it",
+   "ai-ds"
+  ],
+  "topic_tags": [
+   "web-development",
+   "coding",
+   "python",
+   "api"
+  ],
+  "duration_minutes": 60,
+  "mode": [
+   "on-campus",
+   "online"
+  ],
+  "batch_size": {
+   "min": 20,
+   "max": 60
+  },
+  "prerequisites": [
+   "Laptop with Python 3.10+",
+   "pip install \"fastapi[standard]\" requests",
+   "Basic Python (functions, lists, dicts)"
+  ],
+  "overview": "An API lets one program ask another for data using URLs and JSON. Students build a small to-do API in FastAPI, test it on the built-in /docs page, and add input checking. They leave with code they can reuse in a project or mobile app.",
+  "modules": [
+   {
+    "title": "Step 1 — What is a REST API",
+    "duration_min": 8,
+    "topics": [
+     "URL, HTTP method and JSON in simple words",
+     "GET reads data, POST creates data",
+     "Status codes: 200, 201, 404"
+    ]
+   },
+   {
+    "title": "Step 2 — Write your first endpoint",
+    "duration_min": 12,
+    "topics": [
+     "Create main.py with app = FastAPI()",
+     "A GET route that returns a dict",
+     "Run with fastapi dev main.py and open /docs"
+    ]
+   },
+   {
+    "title": "Step 3 — Add path and query parameters",
+    "duration_min": 12,
+    "topics": [
+     "GET /todos/{todo_id}",
+     "Optional query parameter for filtering",
+     "Return 404 with HTTPException"
+    ]
+   },
+   {
+    "title": "Step 4 — POST with a data model",
+    "duration_min": 15,
+    "topics": [
+     "Define a Pydantic model for a to-do",
+     "Add items to an in-memory list",
+     "Test every endpoint on /docs"
+    ]
+   },
+   {
+    "title": "Step 5 — Call it from Python",
+    "duration_min": 8,
+    "topics": [
+     "Use the requests library to GET and POST",
+     "Read the JSON response"
+    ]
+   },
+   {
+    "title": "Step 6 — Wrap-up and next steps",
+    "duration_min": 5,
+    "topics": [
+     "Next: save data in SQLite",
+     "Deploy it on free hosting"
+    ]
+   }
+  ],
+  "hands_on_lab": {
+   "title": "To-Do List API",
+   "description": "Students build a to-do API with list, get-by-id and create endpoints, and test it through the auto-generated /docs page."
+  },
+  "what_students_build": [
+   "A FastAPI to-do API with GET and POST endpoints"
+  ],
+  "take_home": [
+   "Complete code on GitHub",
+   "HTTP methods and status codes cheat-sheet"
+  ],
+  "learning_outcomes": [
+   "Explain HTTP methods, JSON and status codes",
+   "Build GET and POST endpoints with FastAPI",
+   "Test an API using the /docs page and Python requests"
+  ],
+  "tools_software": [
+   "Python 3",
+   "FastAPI",
+   "requests",
+   "VS Code",
+   "A web browser"
+  ],
+  "hardware_kit_per_team": [],
+  "institution_requirements": [
+   "Computer lab or laptops with power sockets",
+   "Projector",
+   "Internet for pip install"
+  ],
+  "trainer_notes": {
+   "prep_checklist": [
+    "Verify fastapi[standard] installs on the lab's Python version",
+    "Prepare a finished main.py for students who fall behind",
+    "Keep pip wheels on USB in case the network is slow"
+   ],
+   "common_pitfalls": [
+    "App object not named app, so the server can't find it",
+    "Sending POST data as query params instead of a JSON body",
+    "Two servers fighting for port 8000"
+   ]
+  },
+  "follow_on_projects": [
+   "Smart Parking Slot Detection and Reservation System",
+   "Automated Inventory Management System using RFID and IoT"
+  ],
+  "faq": [
+   {
+    "q": "Why FastAPI and not Django?",
+    "a": "FastAPI makes a working API in a few lines and gives free test pages. Django REST Framework is a good choice for bigger projects later."
+   },
+   {
+    "q": "Where is the data stored?",
+    "a": "In a Python list in memory, so it resets on restart. Saving to a database is the next step."
+   }
+  ],
+  "image": ""
+ },
+ {
+  "slug": "turn-a-raspberry-pi-into-a-home-server",
+  "title": "Turn a Raspberry Pi into a Home Server",
+  "tagline": "A headless Raspberry Pi on the network, serving a web page and a shared folder.",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "computer-it",
+   "extc-ece",
+   "ai-ds",
+   "electrical",
+   "instrumentation"
+  ],
+  "topic_tags": [
+   "raspberry-pi",
+   "embedded",
+   "linux",
+   "networking",
+   "home-automation"
+  ],
+  "duration_minutes": 60,
+  "mode": [
+   "on-campus"
+  ],
+  "batch_size": {
+   "min": 20,
+   "max": 40
+  },
+  "prerequisites": [
+   "Laptop with Raspberry Pi Imager installed",
+   "SSH client (built into Windows 10/11, macOS and Linux)",
+   "No prior Linux experience needed"
+  ],
+  "overview": "A Raspberry Pi is a small, low-power Linux computer that can run all day as a server. Teams flash the OS, log in over SSH, install a web server and share a folder on the network. They leave knowing the basic Linux commands to run their own home server.",
+  "modules": [
+   {
+    "title": "Step 1 — Flash the OS",
+    "duration_min": 12,
+    "topics": [
+     "Raspberry Pi Imager: choose Raspberry Pi OS Lite",
+     "Set hostname, user, password and enable SSH in the settings",
+     "Insert the card and power up"
+    ]
+   },
+   {
+    "title": "Step 2 — Log in over SSH",
+    "duration_min": 10,
+    "topics": [
+     "ssh user@hostname.local",
+     "Find the Pi's IP from the router if .local fails",
+     "Basic commands: ls, cd, sudo, apt update"
+    ]
+   },
+   {
+    "title": "Step 3 — Install a web server",
+    "duration_min": 13,
+    "topics": [
+     "sudo apt install nginx",
+     "Edit /var/www/html/index.html",
+     "Open the Pi's IP in a laptop browser"
+    ]
+   },
+   {
+    "title": "Step 4 — Share a folder",
+    "duration_min": 15,
+    "topics": [
+     "Install Samba and add a shared folder",
+     "Open the share from Windows or a phone file app",
+     "Safe shutdown with sudo shutdown now"
+    ]
+   },
+   {
+    "title": "Step 5 — Keep it running",
+    "duration_min": 5,
+    "topics": [
+     "Fixed IP through the router's DHCP reservation",
+     "Update regularly and use strong passwords"
+    ]
+   },
+   {
+    "title": "Step 6 — Wrap-up and next steps",
+    "duration_min": 5,
+    "topics": [
+     "Ideas: media server, sensor dashboard, network ad blocker",
+     "Why not to expose it to the internet before learning security"
+    ]
+   }
+  ],
+  "hands_on_lab": {
+   "title": "Pi Web and File Server",
+   "description": "Each team sets up a headless Raspberry Pi that serves their own web page and a shared network folder."
+  },
+  "what_students_build": [
+   "A headless Raspberry Pi running nginx and a Samba file share"
+  ],
+  "take_home": [
+   "Linux and SSH command cheat-sheet PDF",
+   "Setup steps on GitHub"
+  ],
+  "learning_outcomes": [
+   "Install Raspberry Pi OS and log in over SSH",
+   "Host a web page with nginx",
+   "Share a folder on the local network with Samba"
+  ],
+  "tools_software": [
+   "Raspberry Pi Imager",
+   "Raspberry Pi OS Lite",
+   "nginx",
+   "Samba",
+   "Terminal / SSH client"
+  ],
+  "hardware_kit_per_team": [
+   "1 × Raspberry Pi 4 or 5",
+   "1 × 32 GB microSD card (Class 10)",
+   "1 × official USB-C power supply",
+   "1 × Ethernet cable",
+   "1 × microSD card reader"
+  ],
+  "institution_requirements": [
+   "Lab with tables and power sockets for each team",
+   "Network switch or router with free Ethernet ports (or Wi-Fi details for the Pis)",
+   "Projector"
+  ],
+  "trainer_notes": {
+   "prep_checklist": [
+    "Pre-flash spare cards in case flashing is slow",
+    "Bring a small router so all Pis and laptops share one network",
+    "Label each Pi with a unique hostname"
+   ],
+   "common_pitfalls": [
+    "Weak phone chargers cause random reboots",
+    "hostname.local does not resolve on some Windows PCs; use the IP",
+    "Pulling the power without shutdown can corrupt the card"
+   ]
+  },
+  "follow_on_projects": [
+   "Smart Home Controlling System",
+   "Weather Station"
+  ],
+  "faq": [
+   {
+    "q": "Do we need a monitor and keyboard?",
+    "a": "No, we set up the Pi headless and control it over SSH from a laptop."
+   },
+   {
+    "q": "Can I access it from outside home?",
+    "a": "It is possible with a VPN or tunnel, but we cover local use only. Exposing a server safely needs more security knowledge."
+   }
+  ],
+  "image": ""
+ },
+ {
+  "slug": "run-an-ai-model-on-your-own-laptop-no-internet",
+  "title": "Run an AI Model on Your Own Laptop (No Internet)",
+  "tagline": "A small language model chatting on your laptop offline, plus a Python script that talks to it.",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "computer-it",
+   "ai-ds",
+   "extc-ece"
+  ],
+  "topic_tags": [
+   "local-ai",
+   "ollama",
+   "llm",
+   "genai"
+  ],
+  "duration_minutes": 45,
+  "mode": [
+   "on-campus",
+   "online"
+  ],
+  "batch_size": {
+   "min": 20,
+   "max": 60
+  },
+  "prerequisites": [
+   "Laptop with 8 GB RAM (4 GB works for the smallest models)",
+   "Ollama installed and a small model downloaded beforehand",
+   "Python 3 for the last step"
+  ],
+  "overview": "Language models do not have to run in the cloud; small ones run fine on a normal laptop. Students run a 1–3 billion parameter model with Ollama, compare model sizes, and call it from Python. They leave with an offline AI chat they control.",
+  "modules": [
+   {
+    "title": "Step 1 — How local AI works",
+    "duration_min": 7,
+    "topics": [
+     "Model file, parameters and RAM in simple words",
+     "Smaller models are faster but make more mistakes",
+     "Rough guide: a 1B model needs about 2 GB free RAM, a 3B model about 4 GB"
+    ]
+   },
+   {
+    "title": "Step 2 — Run your first model",
+    "duration_min": 10,
+    "topics": [
+     "ollama run llama3.2:1b (or gemma3:1b)",
+     "Chat, then turn Wi-Fi off and chat again",
+     "ollama list and ollama rm"
+    ]
+   },
+   {
+    "title": "Step 3 — Compare and control",
+    "duration_min": 10,
+    "topics": [
+     "Try a 3B model if RAM allows",
+     "Give it a system prompt with /set system",
+     "Watch RAM use in Task Manager"
+    ]
+   },
+   {
+    "title": "Step 4 — Call it from Python",
+    "duration_min": 13,
+    "topics": [
+     "pip install ollama",
+     "Send a message and print the reply",
+     "The same model is served at localhost:11434"
+    ]
+   },
+   {
+    "title": "Step 5 — Wrap-up and next steps",
+    "duration_min": 5,
+    "topics": [
+     "Local AI limits: speed, mistakes, no live data",
+     "Next: chat with your PDFs using local AI"
+    ]
+   }
+  ],
+  "hands_on_lab": {
+   "title": "Offline AI Chat",
+   "description": "Students run a small model with Ollama with Wi-Fi switched off and write a short Python script that sends it questions."
+  },
+  "what_students_build": [
+   "An offline AI chat on their laptop",
+   "A Python script that calls the local model"
+  ],
+  "take_home": [
+   "Python script on GitHub",
+   "Model size vs RAM cheat-sheet"
+  ],
+  "learning_outcomes": [
+   "Explain how model size relates to RAM and speed",
+   "Run a language model locally with Ollama",
+   "Call a local model from a Python script"
+  ],
+  "tools_software": [
+   "Ollama",
+   "Python 3 with the ollama package",
+   "VS Code"
+  ],
+  "hardware_kit_per_team": [],
+  "institution_requirements": [
+   "Laptops or lab PCs with 8 GB RAM preferred",
+   "Power sockets for every laptop",
+   "Projector"
+  ],
+  "trainer_notes": {
+   "prep_checklist": [
+    "Ask students to install Ollama and pull a 1B model the day before",
+    "Carry model files on USB drives to copy into the Ollama models folder",
+    "Test on a 4 GB and an 8 GB machine"
+   ],
+   "common_pitfalls": [
+    "Whole class downloading models on campus Wi-Fi at once",
+    "4 GB laptops freeze on 3B models",
+    "Ollama not running, so Python gets a connection error"
+   ]
+  },
+  "follow_on_projects": [
+   "Question and Answering System using RAG : AI"
+  ],
+  "faq": [
+   {
+    "q": "Do I need a graphics card?",
+    "a": "No, small models run on the CPU. A GPU only makes replies faster."
+   },
+   {
+    "q": "Is it as good as online chatbots?",
+    "a": "No, small models make more mistakes. They are private, free and work offline, which is useful for learning and projects."
+   }
+  ],
+  "image": ""
+ },
+ {
+  "slug": "build-a-simple-ai-agent-in-python",
+  "title": "Build a Simple AI Agent in Python",
+  "tagline": "A plain-Python agent loop where an AI model decides when to use two tools you wrote.",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "computer-it",
+   "ai-ds"
+  ],
+  "topic_tags": [
+   "agentic-ai",
+   "llm",
+   "genai",
+   "python"
+  ],
+  "duration_minutes": 60,
+  "mode": [
+   "on-campus",
+   "online"
+  ],
+  "batch_size": {
+   "min": 20,
+   "max": 60
+  },
+  "prerequisites": [
+   "Laptop with Python 3.10+",
+   "Ollama with a tool-calling model (e.g. llama3.2:3b), or a free LLM API key",
+   "Basic Python (functions, dicts, loops)"
+  ],
+  "overview": "An AI agent is a loop: the model reads the task, picks a tool, sees the result and decides what to do next. Students write this loop in plain Python with two tools, a calculator and a notes file. They leave understanding what agent frameworks do under the hood.",
+  "modules": [
+   {
+    "title": "Step 1 — What makes an agent",
+    "duration_min": 8,
+    "topics": [
+     "Chatbot vs agent: the model can ask to run tools",
+     "The loop: think, act, observe, repeat",
+     "Why we cap the number of steps"
+    ]
+   },
+   {
+    "title": "Step 2 — Write two tools",
+    "duration_min": 12,
+    "topics": [
+     "calculate(a, op, b) for simple maths (no eval)",
+     "save_note(text) that appends to a file",
+     "Describe each tool with a name, description and parameters"
+    ]
+   },
+   {
+    "title": "Step 3 — Call the model with tools",
+    "duration_min": 12,
+    "topics": [
+     "Send messages plus tool descriptions",
+     "Read the tool call the model returns",
+     "Print which tool and arguments it chose"
+    ]
+   },
+   {
+    "title": "Step 4 — Close the loop",
+    "duration_min": 15,
+    "topics": [
+     "Run the tool and add the result to messages",
+     "Repeat until the model gives a final answer",
+     "Stop after 5 steps to avoid endless loops"
+    ]
+   },
+   {
+    "title": "Step 5 — Test and break it",
+    "duration_min": 8,
+    "topics": [
+     "Give a task that needs both tools",
+     "See what happens with an unclear request"
+    ]
+   },
+   {
+    "title": "Step 6 — Wrap-up and next steps",
+    "duration_min": 5,
+    "topics": [
+     "Safety: only give an agent tools it should use",
+     "Next: add a file-reading or search tool"
+    ]
+   }
+  ],
+  "hands_on_lab": {
+   "title": "Calculator and Notes Agent",
+   "description": "Students build an agent that solves a word problem with the calculator tool and saves the answer with the notes tool."
+  },
+  "what_students_build": [
+   "A plain-Python agent loop with two tools"
+  ],
+  "take_home": [
+   "Agent code on GitHub",
+   "Agent loop diagram cheat-sheet"
+  ],
+  "learning_outcomes": [
+   "Explain how an agent loop differs from a chatbot",
+   "Describe Python functions as tools for a language model",
+   "Build a loop that runs tools until the task is done"
+  ],
+  "tools_software": [
+   "Python 3",
+   "Ollama (or a free LLM API)",
+   "VS Code"
+  ],
+  "hardware_kit_per_team": [],
+  "institution_requirements": [
+   "Laptops with 8 GB RAM if running models locally",
+   "Power sockets and projector",
+   "Internet if using an online API"
+  ],
+  "trainer_notes": {
+   "prep_checklist": [
+    "Confirm the chosen model supports tool calling",
+    "Pre-pull the model on all machines or arrange API keys",
+    "Keep a finished agent.py for catch-up"
+   ],
+   "common_pitfalls": [
+    "Small models sometimes skip tools or pass wrong arguments",
+    "Forgetting to add the tool result back to messages",
+    "Using eval() for the calculator, which is unsafe"
+   ]
+  },
+  "follow_on_projects": [
+   "AI based Content Planner"
+  ],
+  "faq": [
+   {
+    "q": "Why not use LangChain or another framework?",
+    "a": "Writing the loop yourself shows what frameworks do. After this, frameworks are much easier to understand."
+   },
+   {
+    "q": "Does it need a paid API?",
+    "a": "No, it works with a free local model through Ollama. A free-tier API also works if laptops are slow."
+   }
+  ],
+  "image": ""
+ },
+ {
+  "slug": "chat-with-your-own-pdf-notes-using-ai",
+  "title": "Chat with Your Own PDF Notes Using AI",
+  "tagline": "A Python script that answers questions from your PDF notes and shows the page the answer came from.",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "computer-it",
+   "ai-ds",
+   "extc-ece"
+  ],
+  "topic_tags": [
+   "rag",
+   "llm",
+   "genai",
+   "local-ai"
+  ],
+  "duration_minutes": 60,
+  "mode": [
+   "on-campus",
+   "online"
+  ],
+  "batch_size": {
+   "min": 20,
+   "max": 60
+  },
+  "prerequisites": [
+   "Laptop with Python 3.10+ and 8 GB RAM",
+   "Ollama with a small chat model and nomic-embed-text pulled (or a free LLM API key)",
+   "pip install pypdf numpy ollama"
+  ],
+  "overview": "RAG (retrieval-augmented generation) means first finding the right parts of your documents, then asking the AI to answer only from them. Students split a PDF into chunks, turn them into embeddings, search for the closest chunks and send them to a model. They leave with a working notes assistant.",
+  "modules": [
+   {
+    "title": "Step 1 — Why RAG",
+    "duration_min": 8,
+    "topics": [
+     "AI models don't know your notes",
+     "Four steps: split, embed, search, answer",
+     "Embeddings: text turned into numbers that capture meaning"
+    ]
+   },
+   {
+    "title": "Step 2 — Read and split the PDF",
+    "duration_min": 12,
+    "topics": [
+     "Extract text page by page with pypdf",
+     "Split into chunks of about 500 characters with some overlap",
+     "Keep the page number with each chunk"
+    ]
+   },
+   {
+    "title": "Step 3 — Embed the chunks",
+    "duration_min": 12,
+    "topics": [
+     "Get an embedding for each chunk from nomic-embed-text",
+     "Store them in a NumPy array"
+    ]
+   },
+   {
+    "title": "Step 4 — Search and answer",
+    "duration_min": 15,
+    "topics": [
+     "Embed the question and find the top 3 chunks by cosine similarity",
+     "Build a prompt: answer only from these chunks",
+     "Print the answer with the page number"
+    ]
+   },
+   {
+    "title": "Step 5 — Test with tricky questions",
+    "duration_min": 8,
+    "topics": [
+     "Ask something that is not in the notes",
+     "Change chunk size and compare answers"
+    ]
+   },
+   {
+    "title": "Step 6 — Wrap-up and next steps",
+    "duration_min": 5,
+    "topics": [
+     "Limits: scanned PDFs need OCR first",
+     "Next: a vector database and a simple web UI"
+    ]
+   }
+  ],
+  "hands_on_lab": {
+   "title": "My Notes Assistant",
+   "description": "Students load their own subject PDF and ask questions, getting answers with the page they came from."
+  },
+  "what_students_build": [
+   "A command-line RAG assistant for their PDF notes"
+  ],
+  "take_home": [
+   "RAG script on GitHub",
+   "RAG steps cheat-sheet"
+  ],
+  "learning_outcomes": [
+   "Explain the split, embed, search and answer steps of RAG",
+   "Create embeddings and find similar text with cosine similarity",
+   "Build a prompt that keeps the model's answer grounded in the notes"
+  ],
+  "tools_software": [
+   "Python 3 with pypdf, numpy and ollama",
+   "Ollama (or a free LLM API)",
+   "VS Code"
+  ],
+  "hardware_kit_per_team": [],
+  "institution_requirements": [
+   "Laptops with 8 GB RAM preferred",
+   "Power sockets and projector",
+   "Internet for package install"
+  ],
+  "trainer_notes": {
+   "prep_checklist": [
+    "Pre-pull the chat and embedding models on all machines",
+    "Bring a sample text-based PDF in case students' PDFs are scanned",
+    "Keep a finished rag.py for catch-up"
+   ],
+   "common_pitfalls": [
+    "Scanned PDFs return empty text",
+    "Too many or too large chunks overflow a small model's context",
+    "Model answers from general knowledge if the prompt is not strict"
+   ]
+  },
+  "follow_on_projects": [
+   "Question and Answering System using RAG : AI"
+  ],
+  "faq": [
+   {
+    "q": "Do my notes leave my laptop?",
+    "a": "Not if you use Ollama, since everything runs locally. With an online API, the chunks you send go to that provider."
+   },
+   {
+    "q": "Will it always be correct?",
+    "a": "No, it can still make mistakes. Showing the page number lets you check the answer quickly."
+   }
+  ],
+  "image": ""
+ },
+ {
+  "slug": "prompt-writing-basics-for-engineers",
+  "title": "Prompt Writing Basics for Engineers",
+  "tagline": "A personal set of tested prompt templates for coding, debugging and study tasks.",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be",
+   "final-year",
+   "pg"
+  ],
+  "branches": [
+   "computer-it",
+   "ai-ds",
+   "extc-ece",
+   "electrical",
+   "mechanical",
+   "civil",
+   "instrumentation"
+  ],
+  "topic_tags": [
+   "prompt-engineering",
+   "llm",
+   "genai",
+   "artificial-intelligence"
+  ],
+  "duration_minutes": 40,
+  "mode": [
+   "on-campus",
+   "online"
+  ],
+  "batch_size": {
+   "min": 20,
+   "max": 60
+  },
+  "prerequisites": [
+   "Laptop with a browser",
+   "Free account on any AI chat assistant",
+   "No prior experience needed"
+  ],
+  "overview": "A prompt is the instruction you give an AI model, and small changes give very different results. Students rewrite weak prompts using role, context, task, format and examples, and learn to check answers. They leave with a prompt template sheet for engineering work.",
+  "modules": [
+   {
+    "title": "Step 1 — Why prompts matter",
+    "duration_min": 5,
+    "topics": [
+     "Same question, two prompts, two results",
+     "AI can sound sure and still be wrong"
+    ]
+   },
+   {
+    "title": "Step 2 — The five-part prompt",
+    "duration_min": 10,
+    "topics": [
+     "Role, context, task, format, constraints",
+     "Rewrite a vague prompt together"
+    ]
+   },
+   {
+    "title": "Step 3 — Examples and step-by-step",
+    "duration_min": 10,
+    "topics": [
+     "Give one or two examples of the output you want",
+     "Ask it to list assumptions before answering"
+    ]
+   },
+   {
+    "title": "Step 4 — Engineering use cases",
+    "duration_min": 10,
+    "topics": [
+     "Explain an error message along with your code",
+     "Turn lab readings into a table",
+     "Summarise a datasheet section"
+    ]
+   },
+   {
+    "title": "Step 5 — Wrap-up and next steps",
+    "duration_min": 5,
+    "topics": [
+     "Check facts, units and formulas yourself",
+     "Follow your college rules on AI use in assignments"
+    ]
+   }
+  ],
+  "hands_on_lab": {
+   "title": "Prompt Makeover",
+   "description": "Students take three weak prompts from their own subjects, improve them step by step and compare the outputs."
+  },
+  "what_students_build": [
+   "A personal prompt template sheet with three tested prompts"
+  ],
+  "take_home": [
+   "Prompt template cheat-sheet PDF"
+  ],
+  "learning_outcomes": [
+   "Write prompts with role, context, task, format and constraints",
+   "Use examples to control the shape of an answer",
+   "Check AI output for errors before using it"
+  ],
+  "tools_software": [
+   "Any free AI chat assistant",
+   "A web browser"
+  ],
+  "hardware_kit_per_team": [],
+  "institution_requirements": [
+   "Laptops or lab PCs with internet",
+   "Projector",
+   "Power sockets"
+  ],
+  "trainer_notes": {
+   "prep_checklist": [
+    "Prepare weak prompts for CS, electrical, mechanical and civil students",
+    "Check that the chosen AI site is not blocked on the campus network",
+    "Have a local Ollama demo as backup"
+   ],
+   "common_pitfalls": [
+    "Students trust the first answer without checking",
+    "Long prompts that mix several tasks",
+    "Comparing outputs across different tools and blaming the prompt"
+   ]
+  },
+  "follow_on_projects": [
+   "Keyword Research using Genai",
+   "AI based Content Planner"
+  ],
+  "faq": [
+   {
+    "q": "Which AI tool will we use?",
+    "a": "Any free chat assistant works because the techniques are the same. We demo on one and students can use their own."
+   },
+   {
+    "q": "Is this useful for non-CS branches?",
+    "a": "Yes, the examples include reports, datasheets and lab data from core branches too."
+   }
+  ],
+  "image": ""
+ },
+ {
+  "slug": "detect-faces-and-objects-with-python",
+  "title": "Detect Faces and Objects with Python",
+  "tagline": "A webcam app that boxes faces, then labels everyday objects with a pretrained model.",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "computer-it",
+   "ai-ds",
+   "extc-ece",
+   "instrumentation",
+   "biomedical"
+  ],
+  "topic_tags": [
+   "computer-vision",
+   "opencv",
+   "artificial-intelligence",
+   "python"
+  ],
+  "duration_minutes": 60,
+  "mode": [
+   "on-campus",
+   "online"
+  ],
+  "batch_size": {
+   "min": 20,
+   "max": 60
+  },
+  "prerequisites": [
+   "Laptop with webcam and Python 3.10+",
+   "pip install opencv-python ultralytics",
+   "Basic Python"
+  ],
+  "overview": "Computer vision lets a program find things in images. Students open the webcam with OpenCV, detect faces with a ready-made Haar cascade, then use a small pretrained YOLO model to label objects like phones, bottles and people. They leave with two working detection scripts.",
+  "modules": [
+   {
+    "title": "Step 1 — How a computer sees",
+    "duration_min": 8,
+    "topics": [
+     "An image is a grid of pixel numbers",
+     "Detection means finding a box and a label",
+     "Pretrained models: already trained on many images"
+    ]
+   },
+   {
+    "title": "Step 2 — Open the webcam",
+    "duration_min": 10,
+    "topics": [
+     "cv2.VideoCapture(0) and a read loop",
+     "Show frames with cv2.imshow, quit with q",
+     "Convert frames to grayscale"
+    ]
+   },
+   {
+    "title": "Step 3 — Detect faces",
+    "duration_min": 15,
+    "topics": [
+     "Load haarcascade_frontalface_default.xml from cv2.data.haarcascades",
+     "detectMultiScale and draw rectangles",
+     "Tune scaleFactor and minNeighbors"
+    ]
+   },
+   {
+    "title": "Step 4 — Detect objects",
+    "duration_min": 15,
+    "topics": [
+     "Load the small YOLO model (yolo11n.pt)",
+     "Run it on each frame and draw labels",
+     "Show only objects above a confidence score"
+    ]
+   },
+   {
+    "title": "Step 5 — Count and compare",
+    "duration_min": 7,
+    "topics": [
+     "Count people or faces in the frame",
+     "Compare speed: Haar vs YOLO"
+    ]
+   },
+   {
+    "title": "Step 6 — Wrap-up and next steps",
+    "duration_min": 5,
+    "topics": [
+     "Privacy: ask before recording people",
+     "Next: train on your own objects"
+    ]
+   }
+  ],
+  "hands_on_lab": {
+   "title": "Webcam Face and Object Detector",
+   "description": "Students build a live webcam app that boxes faces with OpenCV and labels objects with a pretrained YOLO model."
+  },
+  "what_students_build": [
+   "A webcam face detector",
+   "A webcam object detector with labels"
+  ],
+  "take_home": [
+   "Both scripts on GitHub",
+   "OpenCV basics cheat-sheet"
+  ],
+  "learning_outcomes": [
+   "Capture and display webcam frames with OpenCV",
+   "Detect faces using a Haar cascade",
+   "Run a pretrained object detection model on live video"
+  ],
+  "tools_software": [
+   "Python 3",
+   "OpenCV (opencv-python)",
+   "Ultralytics YOLO",
+   "VS Code"
+  ],
+  "hardware_kit_per_team": [],
+  "institution_requirements": [
+   "Laptops with webcams (or one USB webcam per pair)",
+   "Power sockets and projector",
+   "Internet for package and model download"
+  ],
+  "trainer_notes": {
+   "prep_checklist": [
+    "Pre-download yolo11n.pt and pip packages to USB drives",
+    "Check webcam access in Windows privacy settings",
+    "Bring 3–4 spare USB webcams"
+   ],
+   "common_pitfalls": [
+    "Wrong camera index or webcam in use by another app",
+    "Poor lighting gives missed faces",
+    "opencv-python-headless installed, so cv2.imshow fails"
+   ]
+  },
+  "follow_on_projects": [
+   "Smart Attendence System",
+   "AI-Based Fall Detection and Alert System for Senior Citizens"
+  ],
+  "faq": [
+   {
+    "q": "Do I need a GPU?",
+    "a": "No, the face detector and the smallest YOLO model run on a normal laptop CPU. The frame rate is lower, which is fine for learning."
+   },
+   {
+    "q": "Is this face recognition?",
+    "a": "No, we only detect that a face is present. Recognising who it is needs extra steps and consent."
+   }
+  ],
+  "image": ""
+ },
+ {
+  "slug": "soldering-basics-make-a-blinking-led-board",
+  "title": "Soldering Basics: Make a Blinking LED Board",
+  "tagline": "Solder your first small board safely and take home a working blinking LED.",
+  "audience": [
+   "college",
+   "school"
+  ],
+  "levels": [
+   "diploma",
+   "be",
+   "class-8-10"
+  ],
+  "branches": [
+   "extc-ece",
+   "electrical",
+   "instrumentation"
+  ],
+  "topic_tags": [
+   "soldering",
+   "electronics",
+   "circuits",
+   "pcb"
+  ],
+  "duration_minutes": 50,
+  "mode": [
+   "on-campus"
+  ],
+  "batch_size": {
+   "min": 20,
+   "max": 40
+  },
+  "prerequisites": [
+   "No prior experience needed",
+   "School students: one adult supervisor per table"
+  ],
+  "overview": "Soldering joins parts to a board with melted metal. Students learn the safety rules, practise a few joints, then solder a small blinking LED board. Everyone leaves with a working board.",
+  "modules": [
+   {
+    "title": "Step 1 — Learn the safety rules",
+    "duration_min": 8,
+    "topics": [
+     "Iron is hot (about 350 °C) — it always goes back in the stand",
+     "Wear safety glasses; use lead-free solder only",
+     "Wash hands after soldering"
+    ]
+   },
+   {
+    "title": "Step 2 — Meet the iron and the parts",
+    "duration_min": 7,
+    "topics": [
+     "Iron, stand, damp sponge, solder wire",
+     "LED, resistor, battery holder and their legs (+ and −)"
+    ]
+   },
+   {
+    "title": "Step 3 — Practise good joints",
+    "duration_min": 12,
+    "topics": [
+     "Heat the pad and leg together, then feed solder",
+     "A good joint is shiny and cone-shaped",
+     "Trim the extra leg with a cutter"
+    ]
+   },
+   {
+    "title": "Step 4 — Solder the blinking LED board",
+    "duration_min": 11,
+    "topics": [
+     "Place parts the right way round",
+     "Solder one joint at a time",
+     "Check for bridges between pads"
+    ]
+   },
+   {
+    "title": "Step 5 — Test and fix",
+    "duration_min": 7,
+    "topics": [
+     "Insert the battery and watch it blink",
+     "No blink? Check LED direction and dull joints"
+    ]
+   },
+   {
+    "title": "Step 6 — Wrap-up and next steps",
+    "duration_min": 5,
+    "topics": [
+     "Recap the safety rules",
+     "Ideas for your next soldering kit"
+    ]
+   }
+  ],
+  "hands_on_lab": {
+   "title": "Blinking LED Board",
+   "description": "Each student solders a small through-hole blinking LED kit and tests it with a coin cell or battery pack."
+  },
+  "what_students_build": [
+   "A soldered blinking LED board"
+  ],
+  "take_home": [
+   "Their working blinking LED board",
+   "One-page soldering safety cheat-sheet"
+  ],
+  "learning_outcomes": [
+   "Follow the basic safety rules for a soldering iron",
+   "Solder clean through-hole joints",
+   "Check and fix a joint that does not work"
+  ],
+  "tools_software": [
+   "Tinkercad Circuits (free, optional — to see the circuit before soldering)"
+  ],
+  "hardware_kit_per_team": [
+   "1 temperature-controlled soldering iron with stand and damp sponge",
+   "1 roll lead-free solder wire",
+   "1 pair safety glasses per student",
+   "1 blinking LED kit per student (PCB, LED, resistors, battery holder)",
+   "1 side cutter and 1 practice board"
+  ],
+  "institution_requirements": [
+   "Lab or classroom with tables and power sockets at each table",
+   "Good ventilation and a first-aid kit",
+   "One adult supervisor per table for school groups"
+  ],
+  "trainer_notes": {
+   "prep_checklist": [
+    "Check every iron, cable and stand before the session",
+    "Pre-pack one kit bag per student",
+    "Brief supervisors on burn first aid (cool running water)"
+   ],
+   "common_pitfalls": [
+    "Students holding the iron while talking — insist it goes back in the stand",
+    "LED fitted the wrong way round",
+    "Too little heat gives dull, cold joints"
+   ]
+  },
+  "follow_on_projects": [
+   "Smart Staircase Lighting System",
+   "Automatic Street Light Using LDR and Transistor"
+  ],
+  "faq": [
+   {
+    "q": "Is this safe for Class 8–10 students?",
+    "a": "Yes, with temperature-controlled irons, lead-free solder, safety glasses and one adult per table."
+   },
+   {
+    "q": "Does the college or school need its own irons?",
+    "a": "No, we bring irons and kits. You provide tables, power sockets and supervisors."
+   }
+  ],
+  "image": ""
+ },
+ {
+  "slug": "use-a-multimeter-the-right-way",
+  "title": "Use a Multimeter the Right Way",
+  "tagline": "Measure voltage, current, resistance and continuity correctly and safely on real circuits.",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "extc-ece",
+   "electrical",
+   "instrumentation",
+   "mechanical",
+   "automobile"
+  ],
+  "topic_tags": [
+   "electronics",
+   "circuits",
+   "multimeter",
+   "testing"
+  ],
+  "duration_minutes": 40,
+  "mode": [
+   "on-campus"
+  ],
+  "batch_size": {
+   "min": 20,
+   "max": 40
+  },
+  "prerequisites": [
+   "Basic idea of voltage and current"
+  ],
+  "overview": "A multimeter measures voltage, current and resistance. Students learn which dial setting and socket to use, then measure a small battery-powered circuit. They leave knowing how to test and debug a circuit without damaging the meter.",
+  "modules": [
+   {
+    "title": "Step 1 — Know the meter",
+    "duration_min": 7,
+    "topics": [
+     "Dial settings: V, A, Ω, continuity beep",
+     "Sockets: COM, VΩ and the A socket"
+    ]
+   },
+   {
+    "title": "Step 2 — Measure voltage and resistance",
+    "duration_min": 10,
+    "topics": [
+     "Voltage is measured across a part (in parallel)",
+     "Read resistor values and compare with colour bands",
+     "Pick the right range or use auto-range"
+    ]
+   },
+   {
+    "title": "Step 3 — Measure current safely",
+    "duration_min": 10,
+    "topics": [
+     "Current is measured in series — break the circuit",
+     "Move the red lead to the A/mA socket",
+     "Why the meter fuse blows and how to avoid it"
+    ]
+   },
+   {
+    "title": "Step 4 — Find faults with continuity",
+    "duration_min": 8,
+    "topics": [
+     "Check wires, switches and solder joints for a beep",
+     "Power off before resistance and continuity tests"
+    ]
+   },
+   {
+    "title": "Step 5 — Wrap-up and next steps",
+    "duration_min": 5,
+    "topics": [
+     "Safety checklist recap",
+     "Practice task for the lab"
+    ]
+   }
+  ],
+  "hands_on_lab": {
+   "title": "Measure a Battery LED Circuit",
+   "description": "Teams measure voltage across each part, current through the LED and find a planted fault using continuity."
+  },
+  "what_students_build": [
+   "A filled-in measurement sheet for a simple LED circuit"
+  ],
+  "take_home": [
+   "Multimeter cheat-sheet PDF (settings and sockets)"
+  ],
+  "learning_outcomes": [
+   "Measure voltage, resistance and current with the correct setting and socket",
+   "Explain why current is measured in series",
+   "Find a broken wire or joint with the continuity test"
+  ],
+  "tools_software": [
+   "Tinkercad Circuits (free, optional practice at home)"
+  ],
+  "hardware_kit_per_team": [
+   "1 digital multimeter with leads",
+   "1 breadboard with 9 V or 2×AA battery circuit (LED + resistors)",
+   "5 assorted resistors",
+   "1 faulty-wire sample"
+  ],
+  "institution_requirements": [
+   "Lab with tables",
+   "Projector or large screen"
+  ],
+  "trainer_notes": {
+   "prep_checklist": [
+    "Check meter batteries and fuses",
+    "Build one faulty circuit per team in advance",
+    "Use only low-voltage battery circuits"
+   ],
+   "common_pitfalls": [
+    "Measuring voltage with the red lead still in the A socket",
+    "Measuring resistance on a powered circuit"
+   ]
+  },
+  "follow_on_projects": [
+   "Automatic Street Light Using LDR and Transistor",
+   "Rain Alarm Using a Simple Sensor Circuit"
+  ],
+  "faq": [
+   {
+    "q": "Can students test mains power in this session?",
+    "a": "No. We only use low-voltage battery circuits for safety."
+   },
+   {
+    "q": "Do students need their own multimeter?",
+    "a": "No, we bring one per team."
+   }
+  ],
+  "image": ""
+ },
+ {
+  "slug": "design-your-first-pcb-in-kicad",
+  "title": "Design Your First PCB in KiCad",
+  "tagline": "Draw a tiny LED board in KiCad, from schematic to layout to Gerber files ready to order.",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "extc-ece",
+   "electrical",
+   "instrumentation",
+   "computer-it"
+  ],
+  "topic_tags": [
+   "pcb",
+   "kicad",
+   "electronics",
+   "circuits"
+  ],
+  "duration_minutes": 60,
+  "mode": [
+   "on-campus",
+   "online"
+  ],
+  "batch_size": {
+   "min": 20,
+   "max": 60
+  },
+  "prerequisites": [
+   "Laptop with KiCad (latest stable) installed",
+   "Basic idea of an LED and a resistor"
+  ],
+  "overview": "A PCB (printed circuit board) holds and connects parts with copper tracks. Students draw a tiny board with an LED, a resistor and a 2-pin connector in KiCad. They leave with a finished design and Gerber files (the files a PCB maker needs).",
+  "modules": [
+   {
+    "title": "Step 1 — Tour KiCad and start a project",
+    "duration_min": 8,
+    "topics": [
+     "Project, schematic and PCB editors",
+     "Create a new project and save it"
+    ]
+   },
+   {
+    "title": "Step 2 — Draw the schematic",
+    "duration_min": 15,
+    "topics": [
+     "Add LED, resistor and 2-pin connector symbols",
+     "Wire them and add labels",
+     "Run the electrical rules check (ERC)"
+    ]
+   },
+   {
+    "title": "Step 3 — Pick footprints",
+    "duration_min": 7,
+    "topics": [
+     "Footprint = the copper pads for a part",
+     "Assign through-hole footprints"
+    ]
+   },
+   {
+    "title": "Step 4 — Lay out the board",
+    "duration_min": 15,
+    "topics": [
+     "Draw the board outline",
+     "Place parts and route tracks",
+     "Run the design rules check (DRC)"
+    ]
+   },
+   {
+    "title": "Step 5 — Export Gerber files",
+    "duration_min": 10,
+    "topics": [
+     "Plot Gerber and drill files",
+     "Check them in the Gerber viewer",
+     "Zip files for a PCB maker"
+    ]
+   },
+   {
+    "title": "Step 6 — Wrap-up and next steps",
+    "duration_min": 5,
+    "topics": [
+     "Recap the schematic → layout → Gerber flow",
+     "Ideas for a second board"
+    ]
+   }
+  ],
+  "hands_on_lab": {
+   "title": "Tiny LED Board",
+   "description": "Each student designs a small board with an LED, resistor and 2-pin connector and exports its Gerber files."
+  },
+  "what_students_build": [
+   "A KiCad project with schematic and PCB layout",
+   "A Gerber zip ready to send to a PCB maker"
+  ],
+  "take_home": [
+   "Their KiCad project files",
+   "Step-by-step KiCad cheat-sheet PDF",
+   "Sample project on GitHub"
+  ],
+  "learning_outcomes": [
+   "Draw a simple schematic and pass the ERC",
+   "Lay out and route a small two-layer board that passes the DRC",
+   "Export and check Gerber files"
+  ],
+  "tools_software": [
+   "KiCad (free, open source)"
+  ],
+  "hardware_kit_per_team": [],
+  "institution_requirements": [
+   "Computer lab or students' own laptops with KiCad installed",
+   "Projector",
+   "Power sockets for laptops"
+  ],
+  "trainer_notes": {
+   "prep_checklist": [
+    "Share KiCad install link a few days before",
+    "Keep a finished sample project to share if someone falls behind",
+    "Test the same KiCad version as students"
+   ],
+   "common_pitfalls": [
+    "Footprints not assigned, so parts do not appear in the PCB editor",
+    "Forgetting the board outline (Edge.Cuts layer)",
+    "Students on old KiCad versions with different menus"
+   ]
+  },
+  "follow_on_projects": [
+   "Automatic Street Light Using LDR and Transistor"
+  ],
+  "faq": [
+   {
+    "q": "Will we get a real PCB made?",
+    "a": "Not during the session. You leave with Gerber files you can order from any PCB maker."
+   },
+   {
+    "q": "Can this be run online?",
+    "a": "Yes, it only needs a laptop with KiCad installed."
+   }
+  ],
+  "image": ""
+ },
+ {
+  "slug": "make-a-motor-move-dc-motor-and-driver",
+  "title": "Make a Motor Move: DC Motor + Driver",
+  "tagline": "Spin a DC motor forward, backward and at different speeds using a motor driver and Arduino.",
+  "audience": [
+   "college",
+   "school"
+  ],
+  "levels": [
+   "diploma",
+   "be",
+   "class-8-10"
+  ],
+  "branches": [
+   "mechanical",
+   "extc-ece",
+   "electrical",
+   "automobile"
+  ],
+  "topic_tags": [
+   "motors",
+   "robotics",
+   "arduino",
+   "electronics"
+  ],
+  "duration_minutes": 45,
+  "mode": [
+   "on-campus"
+  ],
+  "batch_size": {
+   "min": 20,
+   "max": 40
+  },
+  "prerequisites": [
+   "No prior experience needed",
+   "School students: one adult supervisor per table"
+  ],
+  "overview": "An Arduino pin cannot power a motor directly, so we use a motor driver board (L298N or L9110). Students wire a DC motor, upload a ready sketch and change direction and speed. They leave with code they can reuse for a robot car.",
+  "modules": [
+   {
+    "title": "Step 1 — Why a motor needs a driver",
+    "duration_min": 7,
+    "topics": [
+     "Arduino pins give very little current",
+     "The driver is a switch that handles motor power",
+     "Safety: battery power only, keep fingers off the wheel"
+    ]
+   },
+   {
+    "title": "Step 2 — Wire motor, driver and Arduino",
+    "duration_min": 12,
+    "topics": [
+     "Motor to driver outputs, battery to driver power",
+     "Two direction pins and one speed pin to Arduino",
+     "Common ground between Arduino and driver"
+    ]
+   },
+   {
+    "title": "Step 3 — Forward, backward, stop",
+    "duration_min": 10,
+    "topics": [
+     "Upload the starter sketch",
+     "Change HIGH/LOW to change direction"
+    ]
+   },
+   {
+    "title": "Step 4 — Control the speed",
+    "duration_min": 11,
+    "topics": [
+     "PWM = switching fast to set speed",
+     "Change analogWrite values from 0 to 255",
+     "Add a delay to make a short sequence"
+    ]
+   },
+   {
+    "title": "Step 5 — Wrap-up and next steps",
+    "duration_min": 5,
+    "topics": [
+     "How two motors make a robot car",
+     "Where to find the code"
+    ]
+   }
+  ],
+  "hands_on_lab": {
+   "title": "Speed and Direction Control",
+   "description": "Teams wire a DC motor through an L298N or L9110 driver and program it to run forward, backward and at two speeds."
+  },
+  "what_students_build": [
+   "A DC motor running forward, backward and at chosen speeds"
+  ],
+  "take_home": [
+   "Arduino sketch on GitHub",
+   "Wiring diagram cheat-sheet"
+  ],
+  "learning_outcomes": [
+   "Explain why a motor driver is needed between Arduino and motor",
+   "Wire a DC motor through a driver board",
+   "Change motor direction and speed with code"
+  ],
+  "tools_software": [
+   "Arduino IDE (free)"
+  ],
+  "hardware_kit_per_team": [
+   "1 Arduino Uno with USB cable",
+   "1 L298N or L9110 motor driver",
+   "1–2 BO DC motors with wheels",
+   "1 battery pack (4×AA or 2×18650 in a holder)",
+   "10 jumper wires"
+  ],
+  "institution_requirements": [
+   "Lab with tables and power sockets",
+   "Laptops with Arduino IDE (one per team)",
+   "One adult supervisor per table for school groups"
+  ],
+  "trainer_notes": {
+   "prep_checklist": [
+    "Pre-install Arduino IDE and USB drivers on lab laptops",
+    "Charge batteries and check every motor",
+    "Keep the starter sketch on a USB drive"
+   ],
+   "common_pitfalls": [
+    "No common ground, so the motor does not respond",
+    "L298N speed jumper left on, so speed control does not work",
+    "Weak batteries make the motor buzz but not turn"
+   ]
+  },
+  "follow_on_projects": [
+   "Autonomous Mini Car for Ultrasonic Collision Avoidance",
+   "Mini Belt Conveyor with Loading Mechanism"
+  ],
+  "faq": [
+   {
+    "q": "Can the motor run from the Arduino USB power?",
+    "a": "No. Motors need their own battery; the Arduino only sends control signals."
+   },
+   {
+    "q": "Do students need to write code from scratch?",
+    "a": "No, they start from a ready sketch and change a few values."
+   }
+  ],
+  "image": ""
+ },
+ {
+  "slug": "control-a-servo-motor-robot-arm-basics",
+  "title": "Control a Servo Motor (Robot Arm Basics)",
+  "tagline": "Turn a servo to any angle with Arduino and a knob, the first step to a robot arm.",
+  "audience": [
+   "college",
+   "school"
+  ],
+  "levels": [
+   "diploma",
+   "be",
+   "class-8-10",
+   "class-11-12"
+  ],
+  "branches": [
+   "mechanical",
+   "extc-ece",
+   "automobile",
+   "instrumentation"
+  ],
+  "topic_tags": [
+   "robotics",
+   "motors",
+   "arduino",
+   "servo"
+  ],
+  "duration_minutes": 40,
+  "mode": [
+   "on-campus"
+  ],
+  "batch_size": {
+   "min": 20,
+   "max": 40
+  },
+  "prerequisites": [
+   "No prior experience needed",
+   "School students: one adult supervisor per table"
+  ],
+  "overview": "A servo motor turns to an exact angle, which is how robot arm joints move. Students wire a servo to an Arduino, set angles in code and then control it with a knob (potentiometer). They leave knowing how one joint of a robot arm works.",
+  "modules": [
+   {
+    "title": "Step 1 — What is a servo?",
+    "duration_min": 6,
+    "topics": [
+     "A servo turns to an angle from 0° to 180°",
+     "Three wires: power, ground, signal"
+    ]
+   },
+   {
+    "title": "Step 2 — Wire and sweep",
+    "duration_min": 10,
+    "topics": [
+     "Connect the servo to 5 V, GND and pin 9",
+     "Upload the Sweep example and watch it move"
+    ]
+   },
+   {
+    "title": "Step 3 — Set exact angles",
+    "duration_min": 9,
+    "topics": [
+     "Use servo.write(angle) to go to 0°, 90°, 180°",
+     "Make a simple wave or pick-and-drop sequence"
+    ]
+   },
+   {
+    "title": "Step 4 — Control it with a knob",
+    "duration_min": 10,
+    "topics": [
+     "Read the potentiometer with analogRead",
+     "Use map() to turn 0–1023 into 0–180°",
+     "How two servos make a simple arm"
+    ]
+   },
+   {
+    "title": "Step 5 — Wrap-up and next steps",
+    "duration_min": 5,
+    "topics": [
+     "Recap: angle, signal, power",
+     "Ideas: add a gripper or a second joint"
+    ]
+   }
+  ],
+  "hands_on_lab": {
+   "title": "Knob-Controlled Servo Joint",
+   "description": "Teams wire an SG90 servo and a potentiometer to an Arduino so turning the knob moves the servo arm."
+  },
+  "what_students_build": [
+   "A servo that moves to set angles and follows a knob"
+  ],
+  "take_home": [
+   "Arduino sketches on GitHub",
+   "Servo wiring cheat-sheet"
+  ],
+  "learning_outcomes": [
+   "Wire a servo motor to an Arduino",
+   "Move a servo to a chosen angle with code",
+   "Explain how servos form the joints of a robot arm"
+  ],
+  "tools_software": [
+   "Arduino IDE (free)"
+  ],
+  "hardware_kit_per_team": [
+   "1 Arduino Uno with USB cable",
+   "1–2 SG90 micro servos with horns",
+   "1 10 kΩ potentiometer",
+   "1 breadboard and 10 jumper wires"
+  ],
+  "institution_requirements": [
+   "Lab with tables and power sockets",
+   "Laptops with Arduino IDE (one per team)",
+   "One adult supervisor per table for school groups"
+  ],
+  "trainer_notes": {
+   "prep_checklist": [
+    "Pre-install Arduino IDE on lab laptops",
+    "Fix servo horns in place before the session",
+    "Keep a spare servo per 5 teams"
+   ],
+   "common_pitfalls": [
+    "Servo jitters when powered from a weak USB port",
+    "Signal wire on the wrong pin",
+    "Forcing the servo arm by hand strips its gears"
+   ]
+  },
+  "follow_on_projects": [
+   "Robotic ARM for Material Segregation",
+   "Smart Dustbin with Arduino and Ultrasonic Sensor"
+  ],
+  "faq": [
+   {
+    "q": "How many servos does a robot arm need?",
+    "a": "A simple arm uses three or four servos, one per joint plus the gripper. Today we control one or two."
+   },
+   {
+    "q": "Is this suitable for Class 8?",
+    "a": "Yes, students start from ready code and change only the angle values."
+   }
+  ],
+  "image": ""
+ },
+ {
+  "slug": "line-follower-robot-how-the-sensor-works",
+  "title": "Line-Follower Robot: How the Sensor Works",
+  "tagline": "Understand IR line sensors and the simple logic that keeps a robot on a black line.",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "extc-ece",
+   "mechanical",
+   "electrical",
+   "instrumentation",
+   "computer-it"
+  ],
+  "topic_tags": [
+   "robotics",
+   "arduino",
+   "motors",
+   "sensors"
+  ],
+  "duration_minutes": 60,
+  "mode": [
+   "on-campus"
+  ],
+  "batch_size": {
+   "min": 20,
+   "max": 40
+  },
+  "prerequisites": [
+   "Basic Arduino upload experience helps",
+   "No soldering needed"
+  ],
+  "overview": "A line-follower robot uses two IR sensors to see a black line and steers its motors to stay on it. Students test the sensors, write the left/right logic and run it on a demo chassis. They leave able to explain and tune a basic line follower.",
+  "modules": [
+   {
+    "title": "Step 1 — How an IR sensor sees a line",
+    "duration_min": 10,
+    "topics": [
+     "IR LED sends light; white reflects, black absorbs",
+     "Sensor output is HIGH or LOW",
+     "Adjust the sensitivity knob"
+    ]
+   },
+   {
+    "title": "Step 2 — Read both sensors",
+    "duration_min": 10,
+    "topics": [
+     "Wire left and right sensors to Arduino",
+     "Print readings on the Serial Monitor"
+    ]
+   },
+   {
+    "title": "Step 3 — Write the steering logic",
+    "duration_min": 12,
+    "topics": [
+     "Both on white → go straight",
+     "Left sees black → turn left; right sees black → turn right",
+     "Both on black → stop"
+    ]
+   },
+   {
+    "title": "Step 4 — Connect motors through the driver",
+    "duration_min": 8,
+    "topics": [
+     "Two motors on the L298N driver",
+     "Turning = one wheel slower or stopped"
+    ]
+   },
+   {
+    "title": "Step 5 — Run and tune on the track",
+    "duration_min": 15,
+    "topics": [
+     "Test on the black-tape track",
+     "Fix sensor height and speed",
+     "Teams take turns on the demo chassis"
+    ]
+   },
+   {
+    "title": "Step 6 — Wrap-up and next steps",
+    "duration_min": 5,
+    "topics": [
+     "Recap sensor → logic → motor",
+     "Next: PID control for smoother turns"
+    ]
+   }
+  ],
+  "hands_on_lab": {
+   "title": "Two-Sensor Line Follower",
+   "description": "Each team wires IR sensors and a motor driver on a demo chassis and tunes it to follow a black-tape track."
+  },
+  "what_students_build": [
+   "A working two-sensor line-follower on a demo chassis"
+  ],
+  "take_home": [
+   "Line-follower Arduino code on GitHub",
+   "Sensor logic table cheat-sheet"
+  ],
+  "learning_outcomes": [
+   "Explain how an IR sensor tells black from white",
+   "Write if/else steering logic from two sensor readings",
+   "Tune sensor height and motor speed so the robot follows a line"
+  ],
+  "tools_software": [
+   "Arduino IDE (free)"
+  ],
+  "hardware_kit_per_team": [
+   "1 demo robot chassis with 2 BO motors and wheels",
+   "1 Arduino Uno with USB cable",
+   "2 IR line sensor modules",
+   "1 L298N motor driver",
+   "1 battery pack (2×18650 in holder) and jumper wires"
+  ],
+  "institution_requirements": [
+   "Lab with tables and power sockets",
+   "Floor or large table space for a black-tape track",
+   "Laptops with Arduino IDE (one per team)"
+  ],
+  "trainer_notes": {
+   "prep_checklist": [
+    "Lay the black-tape track before students arrive",
+    "Charge all batteries",
+    "Pre-assemble chassis so the session focuses on sensors and logic"
+   ],
+   "common_pitfalls": [
+    "Sensor too high or too low above the floor",
+    "Motors wired so the robot turns the wrong way — swap motor wires",
+    "Too much speed, so the robot overshoots curves"
+   ]
+  },
+  "follow_on_projects": [
+   "Autonomous Mini Car for Ultrasonic Collision Avoidance",
+   "Smart Firefighting Robot with Dual Mode Operation"
+  ],
+  "faq": [
+   {
+    "q": "Do students keep the robot?",
+    "a": "No, the chassis is a shared demo kit. Students keep the code and notes."
+   },
+   {
+    "q": "Why only two sensors?",
+    "a": "Two sensors are enough to learn the logic. More sensors give smoother following and are the next step."
+   }
+  ],
+  "image": ""
+ },
+ {
+  "slug": "solar-panel-basics-charge-a-battery-safely",
+  "title": "Solar Panel Basics: Charge a Battery Safely",
+  "tagline": "Measure a solar panel's output and use it to charge a lithium cell safely with a TP4056.",
+  "audience": [
+   "college",
+   "school"
+  ],
+  "levels": [
+   "diploma",
+   "be",
+   "class-8-10"
+  ],
+  "branches": [
+   "electrical",
+   "extc-ece",
+   "instrumentation",
+   "mechanical"
+  ],
+  "topic_tags": [
+   "solar",
+   "battery",
+   "renewable",
+   "electronics"
+  ],
+  "duration_minutes": 45,
+  "mode": [
+   "on-campus"
+  ],
+  "batch_size": {
+   "min": 20,
+   "max": 40
+  },
+  "prerequisites": [
+   "No prior experience needed"
+  ],
+  "overview": "A solar panel turns sunlight into electricity, but a battery needs a proper charger. Students measure a 6 V panel with a multimeter and wire it to a TP4056 charger module to charge an 18650 cell. They leave understanding voltage, current and safe lithium charging.",
+  "modules": [
+   {
+    "title": "Step 1 — How a solar panel works",
+    "duration_min": 8,
+    "topics": [
+     "Sunlight → electricity in silicon cells",
+     "Read the panel label: volts and watts"
+    ]
+   },
+   {
+    "title": "Step 2 — Measure voltage and current",
+    "duration_min": 10,
+    "topics": [
+     "Multimeter on DC volts: open-circuit voltage",
+     "Multimeter on 10 A range: short-circuit current",
+     "Compare sun, shade and cloud"
+    ]
+   },
+   {
+    "title": "Step 3 — Lithium battery safety",
+    "duration_min": 8,
+    "topics": [
+     "18650 cell full at 4.2 V — never overcharge",
+     "Why a TP4056 module with protection is needed",
+     "Never short, puncture or heat a cell"
+    ]
+   },
+   {
+    "title": "Step 4 — Wire panel → TP4056 → cell",
+    "duration_min": 14,
+    "topics": [
+     "Panel + via a 1N5819 diode to IN+, − to IN−",
+     "Cell in holder on B+ and B−",
+     "Red LED = charging, blue/green LED = full"
+    ]
+   },
+   {
+    "title": "Step 5 — Wrap-up and next steps",
+    "duration_min": 5,
+    "topics": [
+     "Where this is used: solar lights, power banks",
+     "Next: add an Arduino to log voltage"
+    ]
+   }
+  ],
+  "hands_on_lab": {
+   "title": "Solar Cell Charger",
+   "description": "Each team connects a 6 V solar panel to a TP4056 module and watches an 18650 cell charge, checking the voltage with a multimeter."
+  },
+  "what_students_build": [
+   "A working solar charger for one 18650 lithium cell"
+  ],
+  "take_home": [
+   "Solar charging cheat-sheet PDF with wiring diagram"
+  ],
+  "learning_outcomes": [
+   "Measure a solar panel's voltage and current with a multimeter",
+   "Explain why lithium cells need a charging module",
+   "Wire a solar panel to a TP4056 module to charge a cell"
+  ],
+  "tools_software": [],
+  "hardware_kit_per_team": [
+   "1 × 6 V 1–2 W mini solar panel",
+   "1 × TP4056 module with protection (OUT+/OUT− type)",
+   "1 × 18650 Li-ion cell in a holder",
+   "1 × 1N5819 Schottky diode",
+   "1 × digital multimeter",
+   "Jumper wires with crocodile clips"
+  ],
+  "institution_requirements": [
+   "Room with access to direct sunlight (window or open ground)",
+   "Tables for each team",
+   "Projector"
+  ],
+  "trainer_notes": {
+   "prep_checklist": [
+    "Check every panel's open-circuit voltage stays below 8 V (TP4056 input limit)",
+    "Pre-charge cells to about 3.7 V and inspect for dents",
+    "Bring a halogen lamp as backup if it is cloudy (LED lamps give little output)"
+   ],
+   "common_pitfalls": [
+    "Cell inserted backwards — teacher checks before connecting",
+    "Multimeter left on 10 A range then used for volts",
+    "Panel in shade — charger LED does not light"
+   ]
+  },
+  "follow_on_projects": [
+   "Solar Data Logger with Arduino",
+   "PWM vs MPPT Charge Controller Comparison"
+  ],
+  "faq": [
+   {
+    "q": "Is a lithium cell safe for school students?",
+    "a": "Yes, with a protected TP4056 module and a teacher checking polarity. Cells are handled in holders and never loose."
+   },
+   {
+    "q": "What if it is cloudy on the day?",
+    "a": "We use a halogen lamp as a stand-in for the sun. The ideas stay the same."
+   }
+  ],
+  "image": ""
+ },
+ {
+  "slug": "electricity-basics-build-simple-circuits",
+  "title": "Electricity Basics: Build Simple Circuits",
+  "tagline": "Light a bulb with a battery and switch, and see how series and parallel circuits differ.",
+  "audience": [
+   "school"
+  ],
+  "levels": [
+   "class-5-7"
+  ],
+  "branches": [],
+  "topic_tags": [
+   "circuits",
+   "electronics",
+   "science",
+   "stem"
+  ],
+  "duration_minutes": 40,
+  "mode": [
+   "on-campus"
+  ],
+  "batch_size": {
+   "min": 20,
+   "max": 40
+  },
+  "prerequisites": [
+   "No prior experience needed",
+   "One adult supervisor per table"
+  ],
+  "overview": "Electricity flows in a closed loop called a circuit. Students build circuits with a battery, a bulb or LED and a switch, then compare series and parallel. No soldering, only clip wires.",
+  "modules": [
+   {
+    "title": "Step 1 — What is a circuit?",
+    "duration_min": 7,
+    "topics": [
+     "Electricity needs a full loop to flow",
+     "Safety: only small batteries, never wall sockets"
+    ]
+   },
+   {
+    "title": "Step 2 — Light a bulb",
+    "duration_min": 8,
+    "topics": [
+     "Connect battery, bulb and wires with clips",
+     "Add a switch to turn it on and off"
+    ]
+   },
+   {
+    "title": "Step 3 — Series circuit",
+    "duration_min": 10,
+    "topics": [
+     "Two bulbs in one line",
+     "Remove one bulb — what happens?"
+    ]
+   },
+   {
+    "title": "Step 4 — Parallel circuit",
+    "duration_min": 10,
+    "topics": [
+     "Two bulbs on separate paths",
+     "Compare brightness with series",
+     "Why homes use parallel wiring"
+    ]
+   },
+   {
+    "title": "Step 5 — Wrap-up and next steps",
+    "duration_min": 5,
+    "topics": [
+     "Quick quiz: series or parallel?",
+     "Try-at-home idea: lemon battery"
+    ]
+   }
+  ],
+  "hands_on_lab": {
+   "title": "Series vs Parallel Bulbs",
+   "description": "Each table builds a series and a parallel circuit with two bulbs or LEDs and compares what happens."
+  },
+  "what_students_build": [
+   "A switch-controlled bulb circuit",
+   "Series and parallel circuits with two bulbs"
+  ],
+  "take_home": [
+   "Picture worksheet of series and parallel circuits"
+  ],
+  "learning_outcomes": [
+   "Build a closed circuit with a battery, bulb and switch",
+   "Explain the difference between series and parallel circuits",
+   "Name safe and unsafe sources of electricity"
+  ],
+  "tools_software": [
+   "Tinkercad Circuits (free, optional for practice at home)"
+  ],
+  "hardware_kit_per_team": [
+   "2 AA batteries in a holder",
+   "2 small bulbs with holders (or LEDs with resistors)",
+   "1 slide switch",
+   "6 crocodile-clip wires"
+  ],
+  "institution_requirements": [
+   "Classroom with tables",
+   "Projector or whiteboard",
+   "One adult supervisor per table"
+  ],
+  "trainer_notes": {
+   "prep_checklist": [
+    "Test every bulb and battery before class",
+    "Pack one tray per table"
+   ],
+   "common_pitfalls": [
+    "Loose clips make the circuit seem broken",
+    "Students connecting the battery directly with a wire (short circuit) — battery gets warm"
+   ]
+  },
+  "follow_on_projects": [
+   "Electric Circuit Quiz Board",
+   "Lemon Battery Lighting an LED"
+  ],
+  "faq": [
+   {
+    "q": "Is it safe for Class 5 students?",
+    "a": "Yes. We use only small AA batteries and clip wires, with no soldering and an adult at each table."
+   },
+   {
+    "q": "Does the school need any equipment?",
+    "a": "No, we bring the kits. The school provides tables and supervisors."
+   }
+  ],
+  "image": ""
+ },
+ {
+  "slug": "breadboard-fun-leds-switches-and-buzzers",
+  "title": "Breadboard Fun: LEDs, Switches and Buzzers",
+  "tagline": "Build LED, switch and buzzer circuits on a breadboard and make a simple doorbell.",
+  "audience": [
+   "school"
+  ],
+  "levels": [
+   "class-5-7",
+   "class-8-10"
+  ],
+  "branches": [],
+  "topic_tags": [
+   "electronics",
+   "circuits",
+   "stem",
+   "breadboard"
+  ],
+  "duration_minutes": 40,
+  "mode": [
+   "on-campus"
+  ],
+  "batch_size": {
+   "min": 20,
+   "max": 40
+  },
+  "prerequisites": [
+   "No prior experience needed",
+   "One adult supervisor per table"
+  ],
+  "overview": "A breadboard lets you build circuits by pushing parts into holes, with no soldering. Students light LEDs, add a push button and make a buzzer doorbell. They learn why an LED needs a resistor.",
+  "modules": [
+   {
+    "title": "Step 1 — How a breadboard works",
+    "duration_min": 7,
+    "topics": [
+     "Rows of holes are joined inside",
+     "Long side rails carry + and −"
+    ]
+   },
+   {
+    "title": "Step 2 — Light an LED",
+    "duration_min": 10,
+    "topics": [
+     "LED long leg is +",
+     "Add a resistor so the LED does not burn out"
+    ]
+   },
+   {
+    "title": "Step 3 — Add a push button",
+    "duration_min": 8,
+    "topics": [
+     "Press to close the circuit",
+     "Make the LED light only when pressed"
+    ]
+   },
+   {
+    "title": "Step 4 — Make a buzzer doorbell",
+    "duration_min": 10,
+    "topics": [
+     "Swap the LED for a buzzer",
+     "Add a second LED that lights with the bell"
+    ]
+   },
+   {
+    "title": "Step 5 — Wrap-up and next steps",
+    "duration_min": 5,
+    "topics": [
+     "Show your doorbell",
+     "Idea: a quiz buzzer at home"
+    ]
+   }
+  ],
+  "hands_on_lab": {
+   "title": "Breadboard Doorbell",
+   "description": "Each pair builds a push-button doorbell with a buzzer and an LED on a breadboard."
+  },
+  "what_students_build": [
+   "An LED circuit with a push button",
+   "A buzzer doorbell"
+  ],
+  "take_home": [
+   "Colour picture guide to the circuits"
+  ],
+  "learning_outcomes": [
+   "Build a circuit on a breadboard without soldering",
+   "Explain why an LED needs a resistor",
+   "Make a push button control a buzzer and an LED"
+  ],
+  "tools_software": [
+   "Tinkercad Circuits (free, optional for practice at home)"
+  ],
+  "hardware_kit_per_team": [
+   "1 half-size breadboard",
+   "1 battery pack (2×AA or 9 V with clip)",
+   "3 LEDs and 3 resistors (330 Ω–1 kΩ)",
+   "1 push button and 1 buzzer",
+   "10 jumper wires"
+  ],
+  "institution_requirements": [
+   "Classroom with tables",
+   "Projector or whiteboard",
+   "One adult supervisor per table"
+  ],
+  "trainer_notes": {
+   "prep_checklist": [
+    "Pre-sort parts into labelled trays",
+    "Build one finished doorbell to show"
+   ],
+   "common_pitfalls": [
+    "LED put in backwards",
+    "Parts placed in the same breadboard row, so nothing connects"
+   ]
+  },
+  "follow_on_projects": [
+   "Rain Alarm Using a Simple Sensor Circuit",
+   "Electric Circuit Quiz Board"
+  ],
+  "faq": [
+   {
+    "q": "Is there any soldering?",
+    "a": "No, all parts push into the breadboard."
+   },
+   {
+    "q": "Which classes is this for?",
+    "a": "Class 5 to 10. Younger students follow the picture guide step by step."
+   }
+  ],
+  "image": ""
+ },
+ {
+  "slug": "block-coding-with-arduino",
+  "title": "Block Coding with Arduino",
+  "tagline": "Program an Arduino with drag-and-drop blocks to blink LEDs and react to a button.",
+  "audience": [
+   "school"
+  ],
+  "levels": [
+   "class-5-7",
+   "class-8-10"
+  ],
+  "branches": [],
+  "topic_tags": [
+   "block-coding",
+   "arduino",
+   "coding",
+   "stem"
+  ],
+  "duration_minutes": 45,
+  "mode": [
+   "on-campus"
+  ],
+  "batch_size": {
+   "min": 20,
+   "max": 40
+  },
+  "prerequisites": [
+   "No prior experience needed",
+   "Basic computer use (mouse and typing)"
+  ],
+  "overview": "Block coding means building a program by snapping blocks together instead of typing. Students use a free block editor to program an Arduino to blink an LED, make a traffic light and react to a button.",
+  "modules": [
+   {
+    "title": "Step 1 — Meet the Arduino and the block editor",
+    "duration_min": 8,
+    "topics": [
+     "Arduino is a tiny computer that controls lights and motors",
+     "Blocks snap together like puzzle pieces"
+    ]
+   },
+   {
+    "title": "Step 2 — Blink an LED",
+    "duration_min": 10,
+    "topics": [
+     "Use 'set pin HIGH/LOW' and 'wait' blocks",
+     "Upload and change the blink speed"
+    ]
+   },
+   {
+    "title": "Step 3 — Make a traffic light",
+    "duration_min": 12,
+    "topics": [
+     "Three LEDs: red, yellow, green",
+     "Use a 'repeat forever' loop"
+    ]
+   },
+   {
+    "title": "Step 4 — React to a button",
+    "duration_min": 10,
+    "topics": [
+     "Use an 'if' block to check the button",
+     "Press the button to change the light"
+    ]
+   },
+   {
+    "title": "Step 5 — Wrap-up and next steps",
+    "duration_min": 5,
+    "topics": [
+     "Show your traffic light",
+     "Free tools to keep coding at home"
+    ]
+   }
+  ],
+  "hands_on_lab": {
+   "title": "Block-Coded Traffic Light",
+   "description": "Each team programs an Arduino traffic light with three LEDs and a push button using blocks."
+  },
+  "what_students_build": [
+   "A blinking LED program",
+   "A traffic light with a button"
+  ],
+  "take_home": [
+   "Their block program file",
+   "Picture guide to the blocks used"
+  ],
+  "learning_outcomes": [
+   "Build a program from blocks and upload it to an Arduino",
+   "Use a loop to repeat actions",
+   "Use an 'if' block to react to a button"
+  ],
+  "tools_software": [
+   "A free Arduino-compatible block coding editor",
+   "Arduino USB driver"
+  ],
+  "hardware_kit_per_team": [
+   "1 Arduino Uno with USB cable",
+   "1 breadboard",
+   "3 LEDs (red, yellow, green) with resistors",
+   "1 push button",
+   "10 jumper wires"
+  ],
+  "institution_requirements": [
+   "Computer lab with one computer per team",
+   "Block editor and Arduino driver pre-installed",
+   "One adult supervisor per table"
+  ],
+  "trainer_notes": {
+   "prep_checklist": [
+    "Install the block editor and driver on lab computers a day before",
+    "Pre-wire the LEDs and button on breadboards",
+    "Test one upload on every computer"
+   ],
+   "common_pitfalls": [
+    "Wrong COM port selected, so upload fails",
+    "Block placed outside the loop, so it runs only once"
+   ]
+  },
+  "follow_on_projects": [
+   "Smart Water Level Indicator Using Arduino",
+   "Arduino Automatic Plant Watering System"
+  ],
+  "faq": [
+   {
+    "q": "Do students need to know typing-based coding?",
+    "a": "No, everything is done with drag-and-drop blocks."
+   },
+   {
+    "q": "Is the software free?",
+    "a": "Yes, we use a free block editor and the free Arduino driver."
+   }
+  ],
+  "image": ""
+ },
+ {
+  "slug": "how-chatgpt-works-explained-simply-and-safely",
+  "title": "How ChatGPT Works, Explained Simply and Safely",
+  "tagline": "Understand how AI chatbots answer questions, where they go wrong, and how to use them honestly.",
+  "audience": [
+   "school"
+  ],
+  "levels": [
+   "class-8-10",
+   "class-11-12"
+  ],
+  "branches": [],
+  "topic_tags": [
+   "llm",
+   "genai",
+   "artificial-intelligence",
+   "ai-safety"
+  ],
+  "duration_minutes": 40,
+  "mode": [
+   "on-campus",
+   "online"
+  ],
+  "batch_size": {
+   "min": 20,
+   "max": 40
+  },
+  "prerequisites": [
+   "No prior experience needed",
+   "No student accounts needed"
+  ],
+  "overview": "ChatGPT is a large language model, a program that predicts the next word based on lots of text it has read. The trainer runs a live demo on the projector while students guess, test and discuss. Students learn where AI makes mistakes and how to use it honestly and safely.",
+  "modules": [
+   {
+    "title": "Step 1 — Guess the next word",
+    "duration_min": 8,
+    "topics": [
+     "A class game: finish the sentence",
+     "AI does the same, one word at a time"
+    ]
+   },
+   {
+    "title": "Step 2 — How the model learns",
+    "duration_min": 8,
+    "topics": [
+     "It learns patterns from a lot of text",
+     "It does not 'know' facts like a person"
+    ]
+   },
+   {
+    "title": "Step 3 — Live demo: good and bad answers",
+    "duration_min": 10,
+    "topics": [
+     "Teacher-led demo on the projector",
+     "Spot a confident but wrong answer",
+     "Why you must check facts"
+    ]
+   },
+   {
+    "title": "Step 4 — Use it honestly and safely",
+    "duration_min": 9,
+    "topics": [
+     "Copying AI work as your own is plagiarism",
+     "Never share your name, address, photos or passwords",
+     "Use AI to explain, not to do homework for you"
+    ]
+   },
+   {
+    "title": "Step 5 — Wrap-up and next steps",
+    "duration_min": 5,
+    "topics": [
+     "Three rules to remember",
+     "Ask a teacher before using AI for school work"
+    ]
+   }
+  ],
+  "hands_on_lab": {
+   "title": "Spot the AI Mistake",
+   "description": "In teams, students judge answers from a teacher-led demo as correct, wrong or made up, and say how they would check."
+  },
+  "what_students_build": [
+   "A team list of 'check before you trust' rules"
+  ],
+  "take_home": [
+   "One-page safe and honest AI use guide"
+  ],
+  "learning_outcomes": [
+   "Explain in simple words how a chatbot predicts the next word",
+   "Identify a wrong or made-up AI answer",
+   "Follow rules for honest use and privacy when using AI"
+  ],
+  "tools_software": [
+   "A free AI chatbot on the trainer's laptop (demo only)"
+  ],
+  "hardware_kit_per_team": [],
+  "institution_requirements": [
+   "Projector or smart board",
+   "Internet on the trainer's laptop"
+  ],
+  "trainer_notes": {
+   "prep_checklist": [
+    "Prepare demo prompts in advance, including one that gives a wrong answer",
+    "Check school rules on AI use",
+    "Make sure no student logs in or shares data"
+   ],
+   "common_pitfalls": [
+    "Live demo gives a different answer than planned — keep screenshots as backup",
+    "Students treating AI as always right"
+   ]
+  },
+  "follow_on_projects": [],
+  "faq": [
+   {
+    "q": "Do students need to create accounts?",
+    "a": "No. Only the trainer uses the chatbot, on the projector."
+   },
+   {
+    "q": "Will this encourage students to copy homework from AI?",
+    "a": "No. The session teaches that copying is plagiarism and shows how to use AI only to understand topics."
+   }
+  ],
+  "image": ""
+ },
+ {
+  "slug": "make-a-working-model-for-the-science-exhibition",
+  "title": "Make a Working Model for the Science Exhibition",
+  "tagline": "Build one simple working model, like a water-level alarm, and learn to explain it to judges.",
+  "audience": [
+   "school"
+  ],
+  "levels": [
+   "class-5-7",
+   "class-8-10"
+  ],
+  "branches": [],
+  "topic_tags": [
+   "working-model",
+   "exhibition",
+   "science",
+   "stem"
+  ],
+  "duration_minutes": 60,
+  "mode": [
+   "on-campus"
+  ],
+  "batch_size": {
+   "min": 20,
+   "max": 40
+  },
+  "prerequisites": [
+   "No prior experience needed",
+   "One adult supervisor per table"
+  ],
+  "overview": "A working model shows a science idea in action. Each team picks one simple model, a water-level alarm or a syringe hydraulic arm, and builds it. Teams then practise a short explanation for exhibition judges.",
+  "modules": [
+   {
+    "title": "Step 1 — Pick your model",
+    "duration_min": 7,
+    "topics": [
+     "Option A: water-level alarm (buzzer rings when water is full)",
+     "Option B: hydraulic arm using syringes and water",
+     "Safety: no wall power, careful with scissors"
+    ]
+   },
+   {
+    "title": "Step 2 — Learn the science",
+    "duration_min": 10,
+    "topics": [
+     "Water conducts electricity and completes the circuit",
+     "Liquids push back when squeezed (Pascal's law)"
+    ]
+   },
+   {
+    "title": "Step 3 — Build the model",
+    "duration_min": 23,
+    "topics": [
+     "Follow the step-by-step picture sheet",
+     "Fix wires or pipes with tape and glue",
+     "Adult helps with cutting"
+    ]
+   },
+   {
+    "title": "Step 4 — Test and improve",
+    "duration_min": 7,
+    "topics": [
+     "Does the buzzer ring? Does the arm lift?",
+     "Fix leaks or loose wires"
+    ]
+   },
+   {
+    "title": "Step 5 — Practise explaining to judges",
+    "duration_min": 8,
+    "topics": [
+     "Say: problem, how it works, where it is used",
+     "One-minute talk per team"
+    ]
+   },
+   {
+    "title": "Step 6 — Wrap-up and next steps",
+    "duration_min": 5,
+    "topics": [
+     "Ideas to improve your model at home",
+     "Make a simple chart for your stall"
+    ]
+   }
+  ],
+  "hands_on_lab": {
+   "title": "Water-Level Alarm or Hydraulic Arm",
+   "description": "Each team builds one working model and practises a one-minute explanation for judges."
+  },
+  "what_students_build": [
+   "A working water-level alarm or syringe hydraulic arm"
+  ],
+  "take_home": [
+   "Their working model",
+   "Judge-talk template sheet"
+  ],
+  "learning_outcomes": [
+   "Build a simple working model from a picture guide",
+   "Explain the science idea behind the model",
+   "Present the model to judges in one minute"
+  ],
+  "tools_software": [],
+  "hardware_kit_per_team": [
+   "Water-level alarm: 1 buzzer, 1 9 V battery with clip, 1 BC547 transistor, 1 resistor, wires, small plastic container",
+   "Hydraulic arm: 4–6 syringes (10 ml), 1 m plastic tube, cardboard or ice-cream sticks, glue gun (adult use)",
+   "Tape, scissors, cardboard base"
+  ],
+  "institution_requirements": [
+   "Classroom or lab with tables",
+   "Water and paper towels",
+   "One adult supervisor per table"
+  ],
+  "trainer_notes": {
+   "prep_checklist": [
+    "Decide model split with the teacher in advance",
+    "Pre-cut cardboard pieces for the hydraulic arm",
+    "Build one sample of each model"
+   ],
+   "common_pitfalls": [
+    "Air bubbles in syringe tubes make the arm weak",
+    "Water spills near the battery — keep the battery outside the container",
+    "Teams run out of time — keep the build simple"
+   ]
+  },
+  "follow_on_projects": [
+   "Hydraulic Arm Using Syringes",
+   "Rain Alarm Using a Simple Sensor Circuit"
+  ],
+  "faq": [
+   {
+    "q": "Can we take the model to our exhibition?",
+    "a": "Yes, each team keeps the model it builds."
+   },
+   {
+    "q": "Will the trainer build the model for us?",
+    "a": "No, students build it themselves; the trainer and supervisors help and guide."
+   }
+  ],
+  "image": ""
+ }
+]

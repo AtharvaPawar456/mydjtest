@@ -131,6 +131,9 @@ def idea_to_fields(idea: dict, *, force_category: str | None = None) -> dict:
             "gallery": gallery,
             "ytlinks": ytlinks,
             "documents": documents,
+            "also_in_categories": ",".join(
+                canonical_slug(str(s)) for s in (idea.get("also_in") or []) if str(s).strip()
+            ),
         },
         "warnings": validate_details(details),
     }

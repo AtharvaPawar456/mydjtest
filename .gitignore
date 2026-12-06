@@ -1,0 +1,5 @@
+# Tailwind standalone CLI binary, downloaded by tools/build_css.* (Task 15)
+tools/bin/
+
+# collectstatic output — Render rebuilds it on every deploy (render.yaml)
+staticfiles/

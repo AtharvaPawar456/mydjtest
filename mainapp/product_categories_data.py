@@ -1,7 +1,7 @@
 """
 Canonical product categories (seed + resolution helpers).
 
-These six stay stable in ProductCategory; products link via FK instead of free text.
+These seven stay stable in ProductCategory; products link via FK instead of free text.
 """
 
 DEFAULT_CATEGORIES = [
@@ -10,11 +10,11 @@ DEFAULT_CATEGORIES = [
         "slug": "software",
         "legacy_slugs": "softwareprojects",
         "hashtags": (
-            "ai, ml, genai, django, flask, webapp, mobileapp, api, backend, frontend, "
-            "fullstack, saas, automation, chatbot, nlp, computerVision, datascience, "
-            "blockchain, devops, cloud"
+            "ai, ml, genai, blockchain, webapp, django, flask, mobileapp, api, backend, "
+            "frontend, fullstack, saas, automation, chatbot, nlp, computerVision, "
+            "datascience, devops, cloud"
         ),
-        "description": "Django, ML, SaaS and web/app projects for demos and portfolios.",
+        "description": "Guides for AI/ML, web development and blockchain projects — Django, ML, SaaS and web/app builds you build yourself.",
         "sort_order": 10,
     },
     {
@@ -26,8 +26,20 @@ DEFAULT_CATEGORIES = [
             "automation, smartHome, wearables, edgeAi, pcb, hardwareAi, industrialIoT, "
             "bluetooth, wifi, mqtt, serialComm, powerManagement"
         ),
-        "description": "ESP32, Arduino, sensors and IoT / embedded kits.",
+        "description": "IoT and embedded systems guides — ESP32, Arduino, sensors and hardware kits, built step by step.",
         "sort_order": 20,
+    },
+    {
+        "name": "Electrical",
+        "slug": "electrical",
+        "legacy_slugs": "electricalprojects",
+        "hashtags": (
+            "power, renewable, solar, inverter, converter, motor, drives, ev, battery, "
+            "microgrid, smartGrid, protection, powerElectronics, energyMeter, control, "
+            "signalProcessing, instrumentation, plc"
+        ),
+        "description": "Electrical engineering project builds — power, motors, renewable energy and power electronics.",
+        "sort_order": 25,
     },
     {
         "name": "Mechanical",
@@ -77,6 +89,8 @@ LEGACY_TO_SLUG = {
     "softwareprojects": "software",
     "hardware": "hardware",
     "hardwareprojects": "hardware",
+    "electrical": "electrical",
+    "electricalprojects": "electrical",
     "mechanical": "mechanical",
     "mechanicalprojects": "mechanical",
     "simulation": "simulation",

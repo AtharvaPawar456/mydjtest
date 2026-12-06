@@ -1,0 +1,51 @@
+{% load image_tags %}{% comment %}
+Homepage hero card image area that cycles through real project photos.
+
+Context: slides (list of {src, title, url}), slides_json_id (unique id for the
+         JSON data), fallback_src, fallback_alt, priority (bool: the first
+         image is the page's LCP candidate).
+Only the first slide is real markup, loaded with the page. The remaining
+slides are a compact JSON list (json_script) that hero-rotator.js turns into
+slides after the window load event, so they add almost nothing to the HTML
+and nothing to the critical path.
+{% endcomment %}
+<div class="relative h-40 sm:h-44 bg-slate-100 dark:bg-slate-800 overflow-hidden"{% if slides|length > 1 %} data-hero-rotator="{{ slides_json_id }}"{% endif %}>
+  {% with s=slides.0 %}
+  {% if s %}
+  <a href="{{ s.url }}"
+     class="hero-slide absolute inset-0 block transition-opacity duration-700 ease-in-out opacity-100"
+     title="{{ s.title }}">
+    <img
+      src="{{ s.src|img:640 }}"
+      srcset="{{ s.src|img_srcset }}"
+      sizes="(min-width: 640px) 360px, 100vw"
+      onerror="{{ s.src|img_fallback }}"
+      alt="{{ s.title }}"
+      width="640"
+      height="360"
+      loading="eager"
+      decoding="async"
+      {% if priority %}fetchpriority="high"{% endif %}
+      class="absolute inset-0 h-full w-full object-cover object-center transition duration-300 group-hover:scale-[1.03]"
+    >
+    <span class="hero-caption absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/40 to-transparent px-3 pb-2 pt-8 text-[11px] font-semibold text-white truncate">{{ s.title }}</span>
+  </a>
+  {% else %}
+  <img
+    src="{{ fallback_src|img:640 }}"
+    srcset="{{ fallback_src|img_srcset }}"
+    sizes="(min-width: 640px) 360px, 100vw"
+    onerror="{{ fallback_src|img_fallback }}"
+    alt="{{ fallback_alt }}"
+    width="640"
+    height="360"
+    loading="eager"
+    decoding="async"
+    {% if priority %}fetchpriority="high"{% endif %}
+    class="absolute inset-0 h-full w-full object-cover object-center transition duration-300 group-hover:scale-[1.03]"
+  >
+  {% endif %}
+  {% endwith %}
+</div>
+{% if slides|length > 1 %}{{ slides|slice:"1:"|hero_slides_data|json_script:slides_json_id }}{% endif %}
+{# Tailwind classes toggled by hero-rotator.js (listed so the CSS build keeps them): opacity-0 opacity-100 pointer-events-none #}

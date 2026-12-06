@@ -10,11 +10,11 @@ from .models import (
     ProductCategory,
     Project_Software,
     Project_Hardware,
+    Project_Electrical,
     Project_Mechanical,
     Project_Simulation,
     Project_Science,
     Project_Craft,
-    Contactus,
     TeamMember,
     YTvideos,
     InternDetails,
@@ -24,6 +24,7 @@ from .models import (
     AicontentProd,
     Businesswebinfo,
 )
+from .audience_forms import AudienceAdminForm
 from .product_catalog import get_product_model
 
 @admin.register(Homeimgs)
@@ -83,10 +84,20 @@ class ProductCategoryAdmin(admin.ModelAdmin):
 
 
 class CategoryProductAdmin(admin.ModelAdmin):
-    list_display = ("prodid", "productname", "prodcost", "timestamp")
-    search_fields = ("productname", "prodtags", "highlighttitle")
+    # Audience / levels / branches / project types are edited as checkbox
+    # groups and stored as comma-separated slugs (Task 16).
+    form = AudienceAdminForm
+    list_display = ("prodid", "productname", "audience", "levels", "branches", "also_in_categories", "difficulty", "est_time_hours", "is_premium", "prodcost", "timestamp")
+    list_filter = ("audience", "difficulty", "is_premium")
+    list_editable = ("difficulty", "is_premium")
+    search_fields = ("productname", "prodtags", "highlighttitle", "levels", "branches", "project_types")
     ordering = ("-timestamp",)
     readonly_fields = ("timestamp",)
+
+    def save_model(self, request, obj, form, change):
+        super().save_model(request, obj, form, change)
+        from .audience_query import invalidate_segment_summary
+        invalidate_segment_summary()
 
 
 @admin.register(Project_Software)
@@ -101,6 +112,11 @@ class ProjectHardwareAdmin(CategoryProductAdmin):
 
 @admin.register(Project_Mechanical)
 class ProjectMechanicalAdmin(CategoryProductAdmin):
+    pass
+
+
+@admin.register(Project_Electrical)
+class ProjectElectricalAdmin(CategoryProductAdmin):
     pass
 
 
@@ -128,7 +144,6 @@ class ProductInfoAdmin(admin.ModelAdmin):
     readonly_fields = ("timestamp",)
 
 
-admin.site.register(Contactus)
 admin.site.register(TeamMember)
 admin.site.register(YTvideos)
 admin.site.register(EarnTask)
@@ -381,3 +396,44 @@ class BusinesswebinfoAdmin(admin.ModelAdmin):
         state = "visible" if obj.is_visible else "hidden"
         messages.success(request, f"“{obj.bname}” is now {state}.")
         return redirect("admin:mainapp_businesswebinfo_changelist")
+
+
+# --------------------------------------------------------------------------
+# Workshops (Task 17)
+# --------------------------------------------------------------------------
+from .models import Workshop, WorkshopProgram  # noqa: E402
+
+
+@admin.register(Workshop)
+class WorkshopAdmin(admin.ModelAdmin):
+    list_display = ("title", "audience", "duration_minutes", "levels", "is_published", "sort_order")
+    list_filter = ("audience", "duration_minutes", "is_published")
+    list_editable = ("is_published", "sort_order")
+    search_fields = ("title", "tagline", "overview", "slug", "levels", "branches")
+    prepopulated_fields = {"slug": ("title",)}
+    ordering = ("sort_order", "title")
+    readonly_fields = ("created_at", "updated_at")
+    fieldsets = (
+        (None, {"fields": ("title", "slug", "tagline", "image", "is_published", "sort_order")}),
+        ("Audience", {"fields": ("audience", "levels", "branches", "topic_tags")}),
+        ("Format", {"fields": ("duration_minutes", "mode", "batch_min", "batch_max", "prerequisites")}),
+        ("Content", {"fields": ("overview", "modules", "hands_on_lab", "what_students_build", "take_home",
+                                "learning_outcomes", "tools_software", "hardware_kit_per_team",
+                                "institution_requirements", "follow_on_projects", "faq")}),
+        ("Internal (not shown on the site)", {"fields": ("trainer_notes",)}),
+        ("Timestamps", {"fields": ("created_at", "updated_at")}),
+    )
+
+
+@admin.register(WorkshopProgram)
+class WorkshopProgramAdmin(admin.ModelAdmin):
+    list_display = ("__str__", "free_sessions_total", "free_sessions_used", "updated_at")
+    list_editable = ("free_sessions_used",)
+    list_display_links = ("__str__",)
+
+    def has_add_permission(self, request):
+        # Single settings row.
+        return not WorkshopProgram.objects.exists()
+
+    def has_delete_permission(self, request, obj=None):
+        return False

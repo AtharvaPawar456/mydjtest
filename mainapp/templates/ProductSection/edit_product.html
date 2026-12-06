@@ -53,6 +53,33 @@
             </p>
         </div>
 
+        <div class="grid grid-cols-2 gap-4">
+            <div>
+                <label for="difficulty" class="block text-sm font-medium text-gray-700 dark:text-slate-200">Difficulty</label>
+                <select name="difficulty" id="difficulty" class="mt-1 block w-full px-3 py-2 bg-white dark:bg-slate-900 border border-gray-300 dark:border-slate-600 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                    {% for value, label in product.DIFFICULTY_CHOICES %}
+                    <option value="{{ value }}" {% if product.difficulty == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label for="est_time_hours" class="block text-sm font-medium text-gray-700 dark:text-slate-200">Estimated build time</label>
+                <input type="text" name="est_time_hours" id="est_time_hours" value="{% if product.est_time_hours and product.est_time_hours != '*' %}{{ product.est_time_hours }}{% endif %}" placeholder="e.g. 4-6 hrs" class="mt-1 block w-full px-3 py-2 bg-white dark:bg-slate-900 border border-gray-300 dark:border-slate-600 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+            </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+            <input type="checkbox" name="is_premium" id="is_premium" value="1" {% if product.is_premium %}checked{% endif %} class="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+            <label for="is_premium" class="text-sm font-medium text-gray-700 dark:text-slate-200">Premium guide (paid)</label>
+        </div>
+
+{% include "ProductSection/_audience_fields.html" %}
+
+        <div>
+            <label for="prodcost" class="block text-sm font-medium text-gray-700 dark:text-slate-200">Price (only used when Premium is checked)</label>
+            <input type="text" name="prodcost" id="prodcost" value="{% if product.prodcost and product.prodcost != '*' %}{{ product.prodcost }}{% endif %}" placeholder="e.g. 999" class="mt-1 block w-full px-3 py-2 bg-white dark:bg-slate-900 border border-gray-300 dark:border-slate-600 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+        </div>
+
         <div>
             <label for="mainimgfile" class="block text-sm font-medium text-gray-700 dark:text-slate-200">Update Main Image (Optional)</label>
             <input type="file" name="mainimgfile" id="mainimgfile" class="mt-1 block w-full text-sm text-gray-500 dark:text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100">

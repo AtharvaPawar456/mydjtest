@@ -1,0 +1,133 @@
+Your Role: You are an experienced software engineer. Before you start the task as mentioned below, please do the planning and write your steps in an aispace\task-<task-num>.md file with checkboxes against each step in the plan and maintain aispace\task-index.md. If any step needs my clarification, please add it to the step to interact with me and get my confirmation. Do not make critical decisions on your own. Once you produce the plan, ask for my review and approval. After my approval, you can go ahead to execute the same plan one step at a time. Once you finish each step, mark the checkboxes as done in the plan.
+
+create/Update file: /CLAUDE.md 
+in it mention everytime exclude file: /cp.txt for any review purpose
+
+update the CLAUDE.md
+where add a point that when the task is complete then move that task file under folder :  aispace\archive-task
+
+
+TASK : 
+
+
+do a proper internet research and youtube research and get 100 electrical enginnering concept in below format 
+
+<title> : <oneliner about project idea> : <ref/citation>
+
+
+and save this in file : project-ideas\electrical-enginnering.md
+
+
+
+
+
+
+
+
+
+
+
+
+now create and add this project ideas just like our hardware project ideas structure 
+and at the bottom of this file (project-ideas\electrical-enginnering.md)
+list all the links for this project ideas 
+
+and also update the 
+route : engineering-projects/
+
+Hardware : ESP32, Arduino, IoT & sensors
+
+and electrical 
+
+and hide the card of mechanical projects 
+but do not remove it 
+
+---
+
+some electrical projects are in hardware category
+so make it like 
+that will be listed in both as its a part of hardware and also a part of electrical 
+so properly understand it and implement it 
+
+
+
+---
+
+add new section called as test 
+inside it list IQ TEST, EQ TEST 
+
+---
+
+fix this only carefully 
+
+Admin access is checked with username != 'atharva' instead of is_staff	views and templates	T5 #4, T6	Still in 2 files under mainapp
+
+The contact phone number is hardcoded in 6 templates	T6	Move it to a setting plus a context processor
+
+The Contactus model is semi-orphaned because its form was removed - remove this item 
+
+There are no automated tests (tests.py is the empty default)
+
+Broad except Exception blocks in many views	T6	Narrow them to the expected exceptions
+
+No pagination on product, shop, intern, AI-content or accessories lists	T6
+
+Detail URLs use numeric IDs instead of slugs	T5 #11, T6	Needs a redirect layer so existing links don't break
+
+No ItemList/CollectionPage schema on listing pages	T5 #17, T6	Lower impact
+
+The sitemap silently stops at 2000 products / 1000 of everything else	T5 #23, T6	Current volume is still under the caps
+
+No image sitemap	T5 #24, T6	Blocked on #8
+
+Accessories, AI-content, video player and earn-task pages still use the old design
+
+No lightbox or zoom on product gallery images
+
+No "back to top" button on the long masonry pages
+
+Header search only covers products
+
+No floating Call/WhatsApp button on deeper pages
+
+27	No custom 404/500 pages
+
+28	No cookie-consent, privacy policy or terms page, even though Ahrefs analytics runs on every page
+
+29	The nav doesn't highlight the current page
+
+30	Prices have no thousands separator (₹15000 instead of ₹15,000)
+—	No dark mode: probably done, since base.html now has dark-mode code
+
+Restyle the inner team and shop cards to match the merge-v1 design	T2 (optional)
+
+Task 9 steps I1–I10 and its 11 acceptance checks are all unticked	T9	The components field exists, so it looks implemented. The manual QA (I10) still needs doing before ticking the boxes
+
+
+---
+
+also this 
+
+Also, I have experienced the slow page load of our website. So also do a review and list all the items that are affecting the page loading and properly fix it, as we are using the free plan to deploy using the render platform. So we need to properly optimize it so it becomes a very easy and very lightweight page to load the page very fast on the client device. properly. On mobile and also on the laptop or desktop site view. 
+
+
+
+
+
+===
+
+you also need to give the filter button for college and for school. So as if the customer is from the college category, so he can just select the college category as the engineering student or the diploma student or from any branch like electrical, mechanical, etc. And if the customer is from the school category, then he can select the school category and just view all the items for the school type of projects ideas. So properly think on it, what kind of things would be well organized inside the each category, and where we need to place it on our platform. Think from a years experience senior UI UX software developer and in the trending of 2026. What type of visual effects or the user experience you can give for this particular feature so it becomes a very organized and very easy to understand and easy to review the project ideas. for the customer. 
+
+===
+
+
+===
+
+
+===
+
+
+===
+
+
+

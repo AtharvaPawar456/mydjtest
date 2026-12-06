@@ -61,6 +61,32 @@
                     <label for="documents" class="">Project Documents (PPT / PDF / DOC links)</label>
                     <textarea id="documents" name="documents" rows="2" class="appearance-none rounded-none relative block w-full px-3 py-3 border border-gray-300 dark:border-slate-600 placeholder-gray-500 dark:placeholder-slate-400 text-gray-900 dark:text-white focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm font-mono text-xs" placeholder="Optional: Label|https://…/file.pptx ; https://…/report.pdf"></textarea>
                 </div>
+
+                <div class="mt-4 grid grid-cols-2 gap-4">
+                    <div>
+                        <label for="difficulty" class="block text-sm font-medium text-gray-700 dark:text-slate-200">Difficulty</label>
+                        <select id="difficulty" name="difficulty" class="mt-1 appearance-none rounded-md relative block w-full px-3 py-3 border border-gray-300 dark:border-slate-600 text-gray-900 dark:text-white focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                            <option value="beginner">Beginner</option>
+                            <option value="intermediate" selected>Intermediate</option>
+                            <option value="advanced">Advanced</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="est_time_hours" class="block text-sm font-medium text-gray-700 dark:text-slate-200">Estimated build time</label>
+                        <input id="est_time_hours" name="est_time_hours" type="text" class="mt-1 appearance-none rounded-md relative block w-full px-3 py-3 border border-gray-300 dark:border-slate-600 placeholder-gray-500 dark:placeholder-slate-400 text-gray-900 dark:text-white focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" placeholder="e.g. 4-6 hrs">
+                    </div>
+                </div>
+
+                <div class="mt-4 flex items-center gap-3">
+                    <input id="is_premium" name="is_premium" type="checkbox" value="1" class="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                    <label for="is_premium" class="text-sm font-medium text-gray-700 dark:text-slate-200">Premium guide (paid)</label>
+                </div>
+
+{% include "ProductSection/_audience_fields.html" %}
+                <div class="mt-4">
+                    <label for="prodcost" class="block text-sm font-medium text-gray-700 dark:text-slate-200">Price (only used when Premium is checked)</label>
+                    <input id="prodcost" name="prodcost" type="text" class="mt-1 appearance-none rounded-md relative block w-full px-3 py-3 border border-gray-300 dark:border-slate-600 placeholder-gray-500 dark:placeholder-slate-400 text-gray-900 dark:text-white focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" placeholder="e.g. 999">
+                </div>
             </div>
 
             <!-- <div>

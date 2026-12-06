@@ -2,7 +2,7 @@ from django.shortcuts import render, get_object_or_404
 from django.db.models import Q, Count
 
 from ..models import InternDetails, InternOpportunity
-from ._shared import isAjaxRequest, paginate
+from ._shared import isAjaxRequest, paginate, redirect_to_canonical
 
 INTERNS_PER_PAGE = 20
 
@@ -51,8 +51,11 @@ def internship_listing(request):
     return render(request, template, content)
 
 
-def intern_profile(request, intern_id):
+def intern_profile(request, intern_id, slug=None):
     intern = get_object_or_404(InternDetails, internid=intern_id)
+    canonical_redirect = redirect_to_canonical(request, intern)
+    if canonical_redirect is not None:
+        return canonical_redirect
     return render(request, 'InternSection/intern_profile.html', {'intern': intern})
 
 

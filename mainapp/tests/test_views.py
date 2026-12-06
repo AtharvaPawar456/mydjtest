@@ -32,11 +32,18 @@ class PublicPagesRenderTests(TestCase):
     def test_gallery(self):
         self.assertOk("/gallery/")
 
-    def test_engineering_projects_category(self):
-        self.assertOk("/engineering-projects/")
+    def test_engineering_projects_redirects_to_college_hub(self):
+        # Task 16: the old category page became the /college/ hub.
+        response = self.client.get("/engineering-projects/")
+        self.assertEqual(response.status_code, 301)
+        self.assertEqual(response.url, "/college/")
+        self.assertOk("/college/")
 
-    def test_kids_projects(self):
-        self.assertOk("/kids-projects/")
+    def test_kids_projects_redirects_to_school_hub(self):
+        response = self.client.get("/kids-projects/")
+        self.assertEqual(response.status_code, 301)
+        self.assertEqual(response.url, "/school/")
+        self.assertOk("/school/")
 
     def test_aboutus(self):
         response = self.assertOk("/aboutus/")
@@ -73,7 +80,7 @@ class PublicPagesRenderTests(TestCase):
         self.assertOk("/internship/")
 
     def test_intern_profile(self):
-        self.assertOk(f"/internship/profile/{self.intern.internid}/")
+        self.assertOk(self.intern.get_absolute_url())
 
     def test_intern_profile_missing_is_404(self):
         response = self.client.get("/internship/profile/999999/")
@@ -87,17 +94,15 @@ class PublicPagesRenderTests(TestCase):
 
     def test_accessories_list_and_detail(self):
         self.assertOk("/accessories/")
-        self.assertOk(f"/accessoriesview/{self.accessory.apid}/")
+        self.assertOk(self.accessory.get_absolute_url())
 
     def test_aicontent_list_and_detail(self):
         self.assertOk("/aicontent/")
-        self.assertOk(f"/aicontent/{self.aicontent.aiid}/")
+        self.assertOk(self.aicontent.get_absolute_url())
 
     def test_product_list_and_detail(self):
         self.assertOk("/productlist/")
-        self.assertOk(
-            f"/productinfo/{self.product.category_slug}/{self.product.prodid}/"
-        )
+        self.assertOk(self.product.get_absolute_url())
         # Legacy product URL still resolves (redirect)
         r = self.client.get(f"/productinfo/{self.product.prodid}/")
         self.assertIn(r.status_code, (200, 301, 302))
@@ -206,3 +211,36 @@ class CustomErrorPagesTests(TestCase):
         self.assertEqual(response.status_code, 404)
         self.assertContains(response, "HandMadeProjects", status_code=404)
         self.assertContains(response, "404", status_code=404)
+
+
+class SiteAdminAccessTests(TestCase):
+    """Task 15: site-admin pages are gated on is_staff, not a hardcoded username."""
+
+    def setUp(self):
+        from django.contrib.auth.models import User
+        self.User = User
+
+    def test_non_staff_user_named_atharva_is_refused(self):
+        self.User.objects.create_user(username="atharva", password="pw-12345-x")
+        self.client.login(username="atharva", password="pw-12345-x")
+        response = self.client.get("/addproduct/")
+        self.assertEqual(response.status_code, 302)
+        self.assertNotIn("/hpmadmin/login/", response.url)
+
+    def test_staff_user_with_any_name_is_allowed(self):
+        self.User.objects.create_user(username="someone", password="pw-12345-x", is_staff=True)
+        self.client.login(username="someone", password="pw-12345-x")
+        self.assertEqual(self.client.get("/addproduct/").status_code, 200)
+        self.assertEqual(self.client.get("/edit_hero_images/").status_code, 200)
+
+    def test_admin_controls_hidden_from_anonymous_visitors(self):
+        response = self.client.get("/ourteam/")
+        self.assertEqual(response.status_code, 200)
+        self.assertFalse(response.context["is_site_admin"])
+        self.assertNotContains(response, "/add-developer/")
+
+    def test_admin_controls_shown_to_staff(self):
+        self.User.objects.create_user(username="someone", password="pw-12345-x", is_staff=True)
+        self.client.login(username="someone", password="pw-12345-x")
+        response = self.client.get("/ourteam/")
+        self.assertTrue(response.context["is_site_admin"])

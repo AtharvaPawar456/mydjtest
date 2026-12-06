@@ -1,0 +1,68 @@
+/* Self-hosted Inter (variable font, latin subset) — replaces Google Fonts. */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../fonts/inter-latin-var.woff2') format('woff2');
+}
+
+/* Arial tuned to Inter's metrics: text occupies the same space before and
+   after the webfont swaps in, so the swap causes no layout shift (CLS). */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial');
+  ascent-override: 90.2%;
+  descent-override: 22.48%;
+  line-gap-override: 0%;
+  size-adjust: 107.4%;
+}
+
+/* Font Awesome loads non-blocking; until it arrives, reserve each icon's box
+   so text and buttons don't jump when the glyphs appear. */
+i[class*="fa-"] { display: inline-block; min-width: 1em; line-height: 1; }
+
+/* Content area fills at least one screen, so the footer starts below the fold
+   and images loading in (gallery masonry, product grids) never push it around
+   inside the viewport. */
+#app > main { min-height: 100vh; }
+
+/* Product hero carousel: fixed frame so the first image loading (or the
+   carousel JS initialising) can't change the section's height. */
+.hero-slide img { aspect-ratio: 4 / 3; }
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --- Task 16: College / School filter UI ------------------------------ */
+@layer components {
+  /* Horizontal chip rows: scrollable without a visible scrollbar. */
+  .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+
+  /* Edge fade hinting that a chip row scrolls sideways. */
+  .chip-scroll-fade {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 24px), transparent 100%);
+            mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 24px), transparent 100%);
+  }
+  /* Branch / project-type rows wrap on desktop, so no edge fade there. */
+  @media (min-width: 768px) {
+    .chip-fade-md-off { -webkit-mask-image: none; mask-image: none; }
+  }
+
+  /* Mobile bottom sheet: anchored to the bottom, slides up. */
+  .audience-sheet[open] { display: block; inset: auto 0 0 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .audience-sheet[open] { animation: audience-sheet-up 220ms ease-out; }
+  }
+  @keyframes audience-sheet-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+  /* Projects mega-menu panel. */
+  .mega-menu[hidden] { display: none; }
+}
+
+/* Cross-fade for results / panels when the View Transitions API is available. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 180ms; }
+}

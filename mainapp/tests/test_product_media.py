@@ -49,9 +49,7 @@ class ProductMediaHelpersTests(TestCase):
             components="Resistor|https://cdn.example.com/r1.png",
             prodinfo="<p>About paragraph for export test.</p>",
         )
-        response = self.client.get(
-            f"/productinfo/{product.category_slug}/{product.prodid}/"
-        )
+        response = self.client.get(product.get_absolute_url())
         self.assertEqual(response.status_code, 200)
         html = response.content.decode("utf-8")
         # Section order: gallery id before about details id
@@ -63,13 +61,13 @@ class ProductMediaHelpersTests(TestCase):
         self.assertIn("downloadAboutTxt", html)
         self.assertIn("text-white/90", html)  # CTA on-dark phone labels
         self.assertIn("border-2 border-white", html)  # Call/WA white border on CTA
-        self.assertIn("Payment Policy", html)
-        self.assertIn("Step 1", html)
-        # Option A WhatsApp prefill includes project interest + URL
+        self.assertNotIn("Payment Policy", html)  # free guide: no sale/payment framing
+        self.assertIn("Free guide", html)
+        # Mentorship WhatsApp prefill includes project reference + URL
         self.assertIn("wa.me/", html)
-        self.assertIn("I%27m%20interested%20in%20this%20project", html)
+        self.assertIn("I%27m%20following%20this%20guide", html)
         self.assertIn("Carousel%20Demo%20Project", html)
         self.assertIn(f"productinfo/{product.category_slug}/{product.prodid}", html)
-        # Share project buttons
+        # Share buttons
         self.assertIn("share-project-btn", html)
-        self.assertIn("Share this project", html)
+        self.assertIn("Share this guide", html)

@@ -1,9 +1,10 @@
-<!DOCTYPE html>
+{% load static asset_tags %}<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Error</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="{% asset 'mainapp/css/site.css' %}">
 </head>
 <body class="bg-red-100 h-screen flex items-center justify-center">
   <div class="bg-white dark:bg-slate-900 p-8 rounded shadow-md text-center">

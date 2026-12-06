@@ -1,3 +1,4 @@
+{% load image_tags %}
 <p class="mt-2 text-slate-500 dark:text-slate-400 text-sm max-w-xl">
   Showing {{ intern_count }} of {{ total_intern_count }} profile{{ total_intern_count|pluralize }}.
   Toggle stipend flags in Django admin.
@@ -27,10 +28,10 @@
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
   {% for intern in interns %}
   <article class="group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition">
-    <a href="{% url 'intern_profile' intern.internid %}" class="block">
+    <a href="{{ intern.get_absolute_url }}" class="block">
       <div class="relative h-48 bg-gradient-to-br from-brand-100 to-violet-100">
         {% if intern.photo_base64 and intern.photo_base64 != '*' %}
-        <img src="{{ intern.photo_base64 }}" alt="{{ intern.name }}" class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300">
+        <img src="{{ intern.photo_base64|img:640 }}" srcset="{{ intern.photo_base64|img_srcset }}" sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" loading="lazy" decoding="async" onerror="{{ intern.photo_base64|img_fallback }}" alt="{{ intern.name }}" class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300">
         {% else %}
         <div class="w-full h-full flex items-center justify-center text-4xl font-bold text-brand-600 dark:text-brand-400">
           {{ intern.name|first }}

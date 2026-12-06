@@ -3,9 +3,24 @@ import random
 
 from django.core.exceptions import ValidationError
 from django.core.paginator import Paginator
+from django.http import HttpResponsePermanentRedirect
 from PIL import Image, UnidentifiedImageError
 
 MAX_UPLOAD_IMAGE_BYTES = 5 * 1024 * 1024  # 5MB
+
+
+def is_site_admin(user):
+    """
+    True for accounts allowed to use the site's own admin pages (add/edit
+    product, team, interns, videos, hero images). Based on Django's staff flag
+    rather than a hardcoded username, so access is managed from /hpmadmin/.
+    """
+    return bool(
+        user is not None
+        and user.is_authenticated
+        and user.is_active
+        and (user.is_staff or user.is_superuser)
+    )
 
 
 def validateUploadedImage(photo):
@@ -24,6 +39,20 @@ def validateUploadedImage(photo):
             raise ValidationError("Uploaded file is not a valid image.")
     finally:
         photo.seek(0)
+
+
+def redirect_to_canonical(request, obj):
+    """
+    301 to obj.get_absolute_url() when the request came in on any other URL for
+    the same object (old /<id>/ form, a stale slug after a rename, or a legacy
+    category alias). Returns None when already on the canonical URL. The query
+    string is kept so tracking params / filters survive the redirect.
+    """
+    canonical = obj.get_absolute_url()
+    if request.path == canonical:
+        return None
+    query = request.META.get("QUERY_STRING", "")
+    return HttpResponsePermanentRedirect(f"{canonical}?{query}" if query else canonical)
 
 
 def isAjaxRequest(request):

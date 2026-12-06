@@ -1,0 +1,30 @@
+{% if workshops %}
+<section id="workshops" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12" aria-labelledby="home-workshops-title" data-workshop-teaser>
+  <div class="rounded-3xl border border-emerald-100 bg-gradient-to-br from-emerald-50 via-white to-brand-50 p-5 sm:p-8 dark:border-slate-800 dark:from-slate-900 dark:via-slate-900 dark:to-slate-900">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        {% if free_open %}
+        <p class="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">
+          <i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> Free for the first {{ free_total }} institutions · {{ free_left }} left
+        </p>
+        {% endif %}
+        <h2 id="home-workshops-title" class="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl dark:text-white">Workshops on your campus</h2>
+        <p class="mt-1 max-w-2xl text-sm text-slate-600 sm:text-base dark:text-slate-300">Hands-on sessions on agentic AI, IoT, PCB design, robotics and more — for colleges and schools.</p>
+      </div>
+      <a href="{% url 'workshop_list' %}" class="inline-flex min-h-[44px] shrink-0 items-center gap-1 self-start rounded-full bg-brand-600 px-5 text-sm font-semibold text-white hover:bg-brand-700 sm:self-auto">All workshops <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="mt-6 grid gap-4 md:grid-cols-3">
+      {% for w in workshops %}
+      <a href="{{ w.get_absolute_url }}" class="group flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-brand-300 hover:shadow-md motion-reduce:transition-none dark:border-slate-800 dark:bg-slate-950 dark:hover:border-brand-700">
+        {% with thumb=w.thumb %}{% if thumb %}<img src="{{ thumb.src_sm }}" width="44" height="44" loading="lazy" decoding="async" alt="" class="h-11 w-11 shrink-0 rounded-xl object-cover">{% else %}<span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white {% if w.is_school %}bg-gradient-to-br from-amber-400 to-rose-500{% else %}bg-gradient-to-br from-brand-600 to-violet-600{% endif %}"><i class="{{ w.topic.icon }}" aria-hidden="true"></i></span>{% endif %}{% endwith %}
+        <span class="min-w-0">
+          <span class="block text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">{{ w.audience_label }} · {{ w.duration_label }}</span>
+          <span class="mt-0.5 block font-bold leading-snug text-slate-900 group-hover:text-brand-700 dark:text-white dark:group-hover:text-brand-300">{{ w.title }}</span>
+          <span class="mt-1 line-clamp-2 block text-xs text-slate-600 dark:text-slate-400">{{ w.tagline }}</span>
+        </span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}

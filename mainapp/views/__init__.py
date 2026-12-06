@@ -10,7 +10,8 @@ from .search import global_search
 from .legal import privacy_policy, terms_of_service
 from .team import our_team, team_member_profile
 from .intern import internship_listing, intern_profile, internship_opportunities
-from .category import kids_projects, engineering_projects_category
+from .audience import college_hub, school_hub, college_segment, school_segment
+from .workshops import workshop_list, workshop_detail
 from .youtube import youtube_projects, video_player
 from .accessories import accessoriesProjects, accessoriesView
 from .aicontent import aicontentList, aicontentView

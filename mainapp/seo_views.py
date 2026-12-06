@@ -38,10 +38,12 @@ def _first_real_image_url(value):
 
 
 def _warn_if_truncated(label, total, cap):
-    if total > cap:
+    """Log when a table is at/over its sitemap cap so missing URLs don't go unnoticed."""
+    if total >= cap:
         logger.warning(
-            "Sitemap: %s has %d rows, exceeding the %d-row cap — %d row(s) are silently excluded from sitemap.xml",
-            label, total, cap, total - cap,
+            "Sitemap: %s has %d rows and has reached the %d-row cap — %d row(s) "
+            "are excluded from sitemap.xml; split it into a sitemap index.",
+            label, total, cap, max(total - cap, 0),
         )
 
 
@@ -95,12 +97,13 @@ def sitemap_xml(request):
         ("/ourteam/", "0.7", "weekly"),
         ("/internship/", "0.9", "weekly"),
         ("/internship/opportunities/", "0.9", "weekly"),
-        ("/kids-projects/", "0.8", "weekly"),
-        ("/engineering-projects/", "0.9", "weekly"),
+        ("/college/", "0.9", "weekly"),
+        ("/school/", "0.8", "weekly"),
         ("/youtube-projects/", "0.7", "weekly"),
         ("/productlist/", "0.9", "daily"),
         ("/productlist/?productcat=software", "0.8", "weekly"),
         ("/productlist/?productcat=hardware", "0.8", "weekly"),
+        ("/productlist/?productcat=electrical", "0.8", "weekly"),
         ("/productlist/?productcat=mechanical", "0.7", "weekly"),
         ("/productlist/?productcat=simulation", "0.7", "weekly"),
         ("/productlist/?productcat=science", "0.7", "weekly"),
@@ -110,17 +113,42 @@ def sitemap_xml(request):
         ("/gallery/", "0.6", "weekly"),
         ("/allshops/", "0.8", "weekly"),
         ("/affiliateinfo/", "0.5", "monthly"),
-        ("/dashboard/", "0.6", "weekly"),
     ]
+    # Optional sections (Task 18): only listed while they have real content.
+    from .site_stats import section_has_content
+
+    _optional = {"/youtube-projects/": "youtube", "/accessories/": "accessories", "/aicontent/": "aicontent"}
     for path, pri, freq in static_paths:
+        if path in _optional and not section_has_content(_optional[path]):
+            continue
         add(path, pri, freq)
+
+    # College / School segment landing pages (Task 16) — only segments with projects.
+    from .audience_query import segment_summary
+
+    for aud in segment_summary().values():
+        for key in ("levels", "branches", "ptypes"):
+            for seg in aud.get(key, []):
+                if seg["count"]:
+                    add(seg["url"], "0.7", "weekly")
+
+    # --- Workshops (Task 17) ---------------------------------------------
+    from .models import Workshop
+
+    _workshops = list(Workshop.objects.filter(is_published=True).only("slug", "updated_at", "image"))
+    if _workshops:
+        add("/workshops/", "0.8", "weekly")
+    for w in _workshops:
+        last = w.updated_at.date().isoformat() if w.updated_at else now
+        add(w.get_absolute_url(), "0.7", "monthly", last, images=[w.image] if w.image else None)
+    # --- end Workshops -----------------------------------------------------
 
     PRODUCT_CAP = 2000
     total_products = count_products()
     _warn_if_truncated("Products (all categories)", total_products, PRODUCT_CAP)
     product_rows = []
     for Model in ALL_PRODUCT_MODELS:
-        for p in Model.objects.only("prodid", "timestamp", "mainimgbasetxt").order_by("-timestamp")[
+        for p in Model.objects.only("prodid", "productname", "timestamp", "mainimgbasetxt").order_by("-timestamp")[
             :PRODUCT_CAP
         ]:
             product_rows.append(p)
@@ -129,7 +157,7 @@ def sitemap_xml(request):
         last = p.timestamp.date().isoformat() if getattr(p, "timestamp", None) else now
         image = _first_real_image_url(p.mainimgbasetxt)
         add(
-            f"/productinfo/{p.category_slug}/{p.prodid}/",
+            p.get_absolute_url(),
             "0.8",
             "weekly",
             last,
@@ -146,9 +174,9 @@ def sitemap_xml(request):
 
     INTERN_CAP = 1000
     _warn_if_truncated("InternDetails", InternDetails.objects.count(), INTERN_CAP)
-    for i in InternDetails.objects.all().only("internid", "timestamp").order_by("-timestamp")[:INTERN_CAP]:
+    for i in InternDetails.objects.all().only("internid", "name", "timestamp").order_by("-timestamp")[:INTERN_CAP]:
         last = i.timestamp.date().isoformat() if getattr(i, "timestamp", None) else now
-        add(f"/internship/profile/{i.internid}/", "0.5", "monthly", last)
+        add(i.get_absolute_url(), "0.5", "monthly", last)
 
     VIDEO_CAP = 1000
     _warn_if_truncated("YTvideos", YTvideos.objects.count(), VIDEO_CAP)
@@ -158,17 +186,17 @@ def sitemap_xml(request):
 
     ACCESSORY_CAP = 1000
     _warn_if_truncated("AccessoriesProd", AccessoriesProd.objects.count(), ACCESSORY_CAP)
-    for a in AccessoriesProd.objects.all().only("apid", "timestamp", "apimglink").order_by("-timestamp")[:ACCESSORY_CAP]:
+    for a in AccessoriesProd.objects.all().only("apid", "aptitle", "timestamp", "apimglink").order_by("-timestamp")[:ACCESSORY_CAP]:
         last = a.timestamp.date().isoformat() if getattr(a, "timestamp", None) else now
         image = _first_real_image_url(a.apimglink)
-        add(f"/accessoriesview/{a.apid}/", "0.6", "weekly", last, images=[image] if image else None)
+        add(a.get_absolute_url(), "0.6", "weekly", last, images=[image] if image else None)
 
     AICONTENT_CAP = 1000
     _warn_if_truncated("AicontentProd", AicontentProd.objects.count(), AICONTENT_CAP)
-    for c in AicontentProd.objects.all().only("aiid", "timestamp", "aiimglink").order_by("-timestamp")[:AICONTENT_CAP]:
+    for c in AicontentProd.objects.all().only("aiid", "aititle", "timestamp", "aiimglink").order_by("-timestamp")[:AICONTENT_CAP]:
         last = c.timestamp.date().isoformat() if getattr(c, "timestamp", None) else now
         image = _first_real_image_url(c.aiimglink)
-        add(f"/aicontent/{c.aiid}/", "0.6", "weekly", last, images=[image] if image else None)
+        add(c.get_absolute_url(), "0.6", "weekly", last, images=[image] if image else None)
 
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',

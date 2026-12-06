@@ -1,0 +1,135 @@
+{% extends "systemsetup/base.html" %}
+
+{% block title %}{{ page_title }}{% endblock %}
+{% block metaDescription %}{{ meta_description }}{% endblock %}
+{% block ogTitle %}{{ page_title }}{% endblock %}
+{% block ogDescription %}{{ meta_description }}{% endblock %}
+{% block twitterTitle %}{{ page_title }}{% endblock %}
+{% block twitterDescription %}{{ meta_description }}{% endblock %}
+{% block ogImage %}{{ og_image }}{% endblock %}
+{% block twitterImage %}{{ og_image }}{% endblock %}
+{% block metakeywords %}workshops for colleges, school workshops, agentic ai workshop, iot workshop, pcb design workshop, embedded systems workshop{% endblock %}
+{% block canonical %}{{ request.scheme }}://{{ request.get_host }}{{ request.path }}{% endblock %}
+{% block structured_data %}{{ schema }}{% endblock %}
+
+{% block content %}
+<nav class="mb-4 text-sm text-slate-500 dark:text-slate-400" aria-label="Breadcrumb">
+  <a href="{% url 'welcome' %}" class="hover:text-brand-700 dark:hover:text-brand-300">Home</a>
+  <span class="mx-1.5" aria-hidden="true">/</span>
+  <span class="text-slate-900 dark:text-white" aria-current="page">Workshops</span>
+</nav>
+
+<section class="relative mb-10 overflow-hidden rounded-3xl border border-slate-200 bg-gradient-to-br from-brand-50 via-white to-emerald-50 p-6 sm:p-10 dark:border-slate-800 dark:from-slate-900 dark:via-slate-900 dark:to-slate-950">
+  <div class="grid gap-8 lg:grid-cols-[1fr_20rem] lg:items-center">
+    <div>
+      <span class="inline-flex items-center gap-2 rounded-full bg-white/80 px-3 py-1 text-xs font-semibold text-emerald-800 ring-1 ring-emerald-200 dark:bg-slate-800 dark:text-emerald-300 dark:ring-slate-700">
+        <i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> Community initiative
+      </span>
+      <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">Hands-on workshops for colleges &amp; schools</h1>
+      <p class="mt-3 max-w-2xl text-base text-slate-600 sm:text-lg dark:text-slate-300">
+        Short 40–60 minute sessions on one topic each — like making your first IoT project or hosting a website on a local server. We come to your campus and teach it step by step.
+        Students build something real on the day and take the code home.
+      </p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href="#workshop-list" class="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-brand-600 px-5 text-sm font-semibold text-white shadow-sm hover:bg-brand-700">
+          Browse {{ total_count }} workshops <span aria-hidden="true">↓</span>
+        </a>
+        <a href="{{ booking.url }}" target="_blank" rel="noopener" class="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-slate-200 bg-white px-5 text-sm font-semibold text-slate-800 hover:border-emerald-400 hover:text-emerald-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:text-emerald-300">
+          <i class="fa-brands fa-whatsapp text-emerald-600" aria-hidden="true"></i> Ask on WhatsApp
+        </a>
+      </div>
+      <dl class="mt-8 grid max-w-md grid-cols-3 gap-4">
+        <div><dt class="text-xs text-slate-500 dark:text-slate-400">College</dt><dd class="text-2xl font-extrabold text-slate-900 dark:text-white">{{ college_count }}</dd></div>
+        <div><dt class="text-xs text-slate-500 dark:text-slate-400">School</dt><dd class="text-2xl font-extrabold text-slate-900 dark:text-white">{{ school_count }}</dd></div>
+        <div><dt class="text-xs text-slate-500 dark:text-slate-400">Each session</dt><dd class="text-sm font-bold text-slate-900 dark:text-white">{{ duration_range|default:"40–60 min" }}</dd></div>
+      </dl>
+    </div>
+    <div class="space-y-3">
+      {% include "workshops/_free_counter.html" %}
+      <p class="px-1 text-xs text-slate-500 dark:text-slate-400">
+        {% if free_open %}The first {{ free_total }} workshops are free for colleges and schools, as a community initiative to teach students.{% else %}Thank you to every institution that joined the free programme.{% endif %}
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="workshop-list" class="scroll-mt-24">
+  <div class="mb-6 space-y-4 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-slate-900">
+    <div>
+      <p class="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-400">For</p>
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Audience">
+        {% for c in aud_chips %}{% include "workshops/_chip.html" %}{% endfor %}
+      </div>
+    </div>
+    <div>
+      <p class="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-400">Topic</p>
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Topic">
+        {% for c in topic_chips %}{% include "workshops/_chip.html" %}{% endfor %}
+      </div>
+    </div>
+    <div>
+      <p class="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-400">Length</p>
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Length">
+        {% for c in length_chips %}{% include "workshops/_chip.html" %}{% endfor %}
+      </div>
+    </div>
+    {% if active_filters %}
+    <div class="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3 dark:border-slate-800">
+      <span class="text-xs text-slate-600 dark:text-slate-400">{{ workshops|length }} of {{ total_count }} workshops</span>
+      {% for f in active_filters %}
+      <a href="{{ f.remove_url }}" class="inline-flex min-h-[32px] items-center gap-1 rounded-full bg-brand-50 px-3 text-xs font-semibold text-brand-700 hover:bg-brand-100 dark:bg-brand-900/40 dark:text-brand-200">
+        {{ f.label }} <span aria-hidden="true">✕</span><span class="sr-only">Remove filter</span>
+      </a>
+      {% endfor %}
+      <a href="{{ clear_url }}" class="text-xs font-semibold text-slate-600 underline hover:text-brand-700 dark:text-slate-300">Clear all</a>
+    </div>
+    {% endif %}
+  </div>
+
+  {% if workshops %}
+  <h2 class="sr-only">Workshops</h2>
+  <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    {% for w in workshops %}
+      {% include "workshops/_card.html" %}
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="rounded-2xl border border-dashed border-slate-300 p-10 text-center dark:border-slate-700">
+    <p class="text-lg font-bold text-slate-900 dark:text-white">No workshop matches these filters yet</p>
+    <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Tell us the topic you need — we can design a session for your students.</p>
+    <div class="mt-5 flex flex-wrap justify-center gap-3">
+      <a href="{{ clear_url }}" class="inline-flex min-h-[44px] items-center rounded-full border border-slate-200 px-5 text-sm font-semibold text-slate-800 dark:border-slate-700 dark:text-slate-100">Clear all filters</a>
+      <a href="{{ booking.url }}" target="_blank" rel="noopener" class="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-emerald-600 px-5 text-sm font-semibold text-white hover:bg-emerald-700">
+        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Request a workshop
+      </a>
+    </div>
+  </div>
+  {% endif %}
+</section>
+
+<section class="mt-14 rounded-3xl bg-slate-900 p-6 text-white sm:p-10 dark:bg-slate-900 dark:ring-1 dark:ring-slate-800">
+  <h2 class="text-2xl font-extrabold">How booking works</h2>
+  <ol class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    <li class="rounded-2xl bg-white/5 p-5 ring-1 ring-white/10">
+      <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-500 text-sm font-bold">1</span>
+      <p class="mt-3 font-semibold">Pick a workshop</p>
+      <p class="mt-1 text-sm text-slate-300">Choose a topic and length that fits your students and timetable.</p>
+    </li>
+    <li class="rounded-2xl bg-white/5 p-5 ring-1 ring-white/10">
+      <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-500 text-sm font-bold">2</span>
+      <p class="mt-3 font-semibold">Message us on WhatsApp</p>
+      <p class="mt-1 text-sm text-slate-300">Share your institution, city, number of students and a preferred month.</p>
+    </li>
+    <li class="rounded-2xl bg-white/5 p-5 ring-1 ring-white/10">
+      <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-500 text-sm font-bold">3</span>
+      <p class="mt-3 font-semibold">We plan it together</p>
+      <p class="mt-1 text-sm text-slate-300">We confirm the date, lab setup, software installs and any kits needed.</p>
+    </li>
+    <li class="rounded-2xl bg-white/5 p-5 ring-1 ring-white/10">
+      <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-500 text-sm font-bold">4</span>
+      <p class="mt-3 font-semibold">Workshop day</p>
+      <p class="mt-1 text-sm text-slate-300">Hands-on build, take-home code and slides, and participation certificates.</p>
+    </li>
+  </ol>
+</section>
+{% endblock %}

@@ -1,4 +1,7 @@
 {% extends 'systemsetup/base.html' %}
+{% load seo_tags %}
+{% load image_tags %}
+{% load schema_tags %}
 {% load price_filters %}
 
 {% block title %}Accessories | Engineering & Maker Add-ons | HandMadeProjects{% endblock %}
@@ -7,6 +10,7 @@
 {% block ogDescription %}Browse accessories and add-ons for engineering, IoT and maker projects.{% endblock %}
 
 {% block content %}
+{% itemlist_schema accessProd "accessory" "Accessories for engineering & maker projects" %}
 <nav class="flex flex-wrap items-center gap-2 text-sm text-slate-500 dark:text-slate-400 mb-6">
   <a href="{% url 'welcome' %}" class="hover:text-brand-600">Home</a>
   <span>/</span>
@@ -22,13 +26,13 @@
 {% if accessProd %}
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
   {% for item in accessProd %}
-  <a href="{% url 'accessories_view' item.apid %}" class="group rounded-2xl border border-slate-200 dark:border-slate-700 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition">
+  <a href="{{ item.get_absolute_url }}" class="group rounded-2xl border border-slate-200 dark:border-slate-700 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition">
     <div class="relative h-48 bg-slate-100 dark:bg-slate-800">
-      <img src="{{ item.apimglink }}" alt="{{ item.aptitle }}" class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300">
+      <img src="{{ item.apimglink|img:640 }}" srcset="{{ item.apimglink|img_srcset }}" sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" loading="lazy" decoding="async" onerror="{{ item.apimglink|img_fallback }}" alt="{{ item.aptitle }}" class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300">
     </div>
     <div class="p-5">
-      <h2 class="text-lg font-semibold text-slate-900 dark:text-white group-hover:text-brand-600 truncate">{{ item.aptitle|title }}</h2>
-      <p class="text-sm text-slate-500 dark:text-slate-400 truncate mt-1">{{ item.apheader|title }}</p>
+      <h2 class="text-lg font-semibold text-slate-900 dark:text-white group-hover:text-brand-600 truncate">{{ item.aptitle|smart_title }}</h2>
+      <p class="text-sm text-slate-500 dark:text-slate-400 truncate mt-1">{{ item.apheader|smart_title }}</p>
       <div class="mt-4 flex items-center justify-between">
         <span class="text-sm font-bold text-slate-900 dark:text-white">₹{{ item.apsale|price }}</span>
         <span class="text-sm font-semibold text-brand-600 dark:text-brand-400">View →</span>

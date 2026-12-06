@@ -17,10 +17,26 @@ urlpatterns = [
     path('ourteam/', views.our_team, name='our_team'),
     path('ourteam/profile/', views.team_member_profile, name='team_member_profile'),
     path('internship/', views.internship_listing, name='internship_listing'),
+    # Detail pages: canonical URL is <id>-<slug>/ (Task 15). The bare <id>/ form
+    # shares the URL name so old reverse() calls still resolve; the view
+    # 301-redirects it (and any stale slug) to the canonical URL.
+    path('internship/profile/<int:intern_id>-<slug:slug>/', views.intern_profile, name='intern_profile'),
     path('internship/profile/<int:intern_id>/', views.intern_profile, name='intern_profile'),
     path('internship/opportunities/', views.internship_opportunities, name='internship_opportunities'),
-    path('kids-projects/', views.kids_projects, name='kids_projects'),
-    path('engineering-projects/', views.engineering_projects_category, name='engineering_projects_category'),
+    # College / School audience landing pages (Task 16)
+    path('college/', views.college_hub, name='college_hub'),
+    path('college/<slug:slug>/', views.college_segment, name='college_segment'),
+    path('school/', views.school_hub, name='school_hub'),
+    path('school/<slug:slug>/', views.school_segment, name='school_segment'),
+    # Workshops for colleges & schools (Task 17)
+    path('workshops/', views.workshop_list, name='workshop_list'),
+    path('workshops/<slug:slug>/', views.workshop_detail, name='workshop_detail'),
+    # Old category pages: permanent redirects. The old URL names stay
+    # reversible so existing {% url %} links keep working (one 301 hop).
+    path('engineering-projects/', RedirectView.as_view(url='/college/', permanent=True, query_string=True),
+         name='engineering_projects_category'),
+    path('kids-projects/', RedirectView.as_view(url='/school/', permanent=True, query_string=True),
+         name='kids_projects'),
     path('youtube-projects/', views.youtube_projects, name='youtube_projects'),
     path('video-player/<int:video_id>/', views.video_player, name='video_player'),
     path('add-video/', views.add_video, name='add_video'),
@@ -30,10 +46,12 @@ urlpatterns = [
 
     # Accessories
     path('accessories/', views.accessoriesProjects, name='accessories_projects'),
+    path('accessoriesview/<int:apid>-<slug:slug>/', views.accessoriesView, name='accessories_view'),
     path('accessoriesview/<int:apid>/', views.accessoriesView, name='accessories_view'),
 
     # aicontent
     path('aicontent/', views.aicontentList, name='aicontentlist'),
+    path('aicontent/<int:aiid>-<slug:slug>/', views.aicontentView, name='aicontentview'),
     path('aicontent/<int:aiid>/', views.aicontentView, name='aicontentview'),
 
 
@@ -51,13 +69,19 @@ urlpatterns = [
         RedirectView.as_view(pattern_name='productlist', permanent=True),
     ),
     path('productlist/', views.productlist, name='productlist'),
-    # Category-scoped product pages (preferred)
+    # Canonical product page: /productinfo/<category>/<id>-<slug>/
+    path(
+        'productinfo/<slug:category_slug>/<int:prod_id>-<slug:slug>/',
+        views.productinfo,
+        name='productinfo',
+    ),
+    # Previous canonical form, same URL name -> 301 to the slugged URL
     path(
         'productinfo/<slug:category_slug>/<int:prod_id>/',
         views.productinfo,
         name='productinfo',
     ),
-    # Legacy: /productinfo/<id>/ redirects to category-scoped URL
+    # Legacy: /productinfo/<id>/ -> 301 to the canonical URL
     path('productinfo/<int:prod_id>/', views.productinfo, name='productinfo_legacy'),
     path(
         'edit-product/<slug:category_slug>/<int:prod_id>/',

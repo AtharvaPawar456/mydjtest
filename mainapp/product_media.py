@@ -67,7 +67,8 @@ def _is_image_src(src: str) -> bool:
 
 
 def _display_src(src: str) -> str:
-    if src.startswith("http") or src.startswith("data:"):
+    if src.startswith("http") or src.startswith("data:") or src.startswith("/"):
+        # remote URL, data URI, or a site-relative path (e.g. a static branded cover)
         return src
     # legacy base64 without data: prefix
     return f"data:image/png;base64,{src}"

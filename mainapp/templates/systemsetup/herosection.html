@@ -1,17 +1,20 @@
 {% extends "systemsetup/base.html" %}
+{% load image_tags %}
 {% load static %}
 
-{% block title %}Home | HandMadeProject{% endblock %}
+{% block title %}Gallery Highlights | HandMadeProjects{% endblock %}
+{% block robots %}noindex, follow{% endblock %}
+{% block metaDescription %}A quick visual tour of highlighted HandMadeProjects builds — student engineering, IoT, AI and school science projects with step-by-step guides.{% endblock %}
 
 {% block content %}
 
 <!-- Hero Section -->
 <section class="bg-white dark:bg-slate-900 py-6 md:py-4">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-    <h1 class="text-4xl md:text-5xl font-extrabold text-purple-700 mb-4">Welcome to HandMadeProject</h1>
+    <h1 class="text-4xl md:text-5xl font-extrabold text-purple-700 mb-4">Learn to build it yourself</h1>
     <p class="text-lg md:text-xl text-gray-600 dark:text-slate-300 max-w-3xl mx-auto mb-10">
-      A collection of innovative projects across various domains. <br>
-      Explore, learn, and get inspired.
+      Step-by-step guides across engineering, IoT, AI/ML, web and blockchain. <br>
+      Explore, learn, and build with mentoring support.
     </p>
   </div>
 </section>
@@ -22,7 +25,7 @@
     {% for image in home_images %}
       <div class="min-w-full h-[200px] sm:h-[350px] md:h-[500px] lg:h-[600px] flex-shrink-0">
         <div class="w-full h-full">
-          <img src="{{ image.imglink }}" alt="{{ image.imgtitle }}"
+          <img src="{{ image.imglink|img:1280 }}" srcset="{{ image.imglink|img_srcset:"640,1280,1920" }}" sizes="100vw" loading="lazy" decoding="async" onerror="{{ image.imglink|img_fallback }}" alt="{{ image.imgtitle }}"
                class="w-full h-full object-cover object-center rounded-md">
         </div>
       </div>
@@ -77,7 +80,7 @@
 
 
 
-{% if user.is_authenticated and user.username == 'atharva' %}
+{% if is_site_admin %}
   <div class="max-w-7xl mx-auto px-4 mt-6">
     <a href="{% url 'edit_hero_images' %}" class="inline-block bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition">Edit Images</a>
   </div>
@@ -89,8 +92,8 @@
 <section class="bg-white dark:bg-slate-900 mb-20 py-6 md:py-20">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center mb-12">
-      <h2 class="text-3xl md:text-4xl font-bold text-gray-800 dark:text-slate-100">Select Project Domain</h2>
-      <p class="text-lg text-gray-500 dark:text-slate-400 mt-2">Choose a domain to see related projects.</p>
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-800 dark:text-slate-100">Select a domain</h2>
+      <p class="text-lg text-gray-500 dark:text-slate-400 mt-2">Choose a domain to see its step-by-step guides.</p>
     </div>
     
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">

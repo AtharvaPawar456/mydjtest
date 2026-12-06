@@ -1,0 +1,27 @@
+{% comment %}
+Audience checkbox groups for the add/edit product forms (Task 16).
+  audience_groups  from audience_forms.audience_form_groups(product)
+The hidden marker tells edit_product the fields were on the form, so an older
+form can't silently clear them.
+{% endcomment %}
+<fieldset class="mt-4 rounded-lg border border-gray-200 dark:border-slate-700 p-4">
+  <legend class="px-1 text-sm font-semibold text-gray-800 dark:text-slate-100">Who is this project for?</legend>
+  <input type="hidden" name="audience_fields_present" value="1">
+  <p class="mb-3 text-xs text-gray-500 dark:text-slate-400">Used by the College / School filters. Pick all that apply.</p>
+  <div class="grid gap-4 sm:grid-cols-2">
+    {% for group in audience_groups %}
+    <div>
+      <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-slate-400">{{ group.heading }}</p>
+      <div class="flex flex-wrap gap-x-4 gap-y-2">
+        {% for opt in group.options %}
+        <label class="inline-flex items-center gap-2 text-sm text-gray-700 dark:text-slate-200">
+          <input type="checkbox" name="{{ group.name }}" value="{{ opt.slug }}" {% if opt.checked %}checked{% endif %}
+                 class="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+          {{ opt.label }}
+        </label>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</fieldset>

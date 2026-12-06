@@ -1,0 +1,25 @@
+{% comment %}
+Free community-initiative counter. Context: free_open, free_left, free_total, program.
+{% endcomment %}
+{% if free_open %}
+<div class="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 dark:border-emerald-800/70 dark:bg-emerald-950" data-free-counter>
+  <p class="flex items-center gap-2 text-sm font-bold text-emerald-900 dark:text-emerald-200">
+    <i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i>
+    Free — community initiative
+  </p>
+  <p class="mt-1 text-sm text-emerald-800 dark:text-emerald-200">
+    <strong class="text-emerald-950 dark:text-white">{{ free_left }} of {{ free_total }}</strong> free workshop sessions left
+  </p>
+  <div class="mt-3 h-2 overflow-hidden rounded-full bg-emerald-100 dark:bg-emerald-900" role="progressbar"
+       aria-label="Free sessions left" aria-valuemin="0" aria-valuemax="{{ free_total }}" aria-valuenow="{{ free_left }}">
+    <div class="h-full rounded-full bg-emerald-600 dark:bg-emerald-400" style="width: {% widthratio free_left free_total 100 %}%"></div>
+  </div>
+</div>
+{% else %}
+<div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900" data-free-counter>
+  <p class="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
+    <i class="fa-solid fa-file-invoice" aria-hidden="true"></i> Request a quote
+  </p>
+  <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">All {{ free_total }} free community sessions have been booked. Message us for a quote for your institution.</p>
+</div>
+{% endif %}

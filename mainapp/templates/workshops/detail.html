@@ -1,0 +1,305 @@
+{% extends "systemsetup/base.html" %}
+
+{% block title %}{{ page_title }}{% endblock %}
+{% block metaDescription %}{{ meta_description }}{% endblock %}
+{% block ogTitle %}{{ page_title }}{% endblock %}
+{% block ogDescription %}{{ meta_description }}{% endblock %}
+{% block twitterTitle %}{{ page_title }}{% endblock %}
+{% block twitterDescription %}{{ meta_description }}{% endblock %}
+{% block ogImage %}{{ og_image }}{% endblock %}
+{% block twitterImage %}{{ og_image }}{% endblock %}
+{% block ogUrl %}{{ booking.page_url }}{% endblock %}
+{% block metakeywords %}{{ w.title }}, {{ w.topic_tags|join:", " }}, workshop for {{ w.audience_label|lower }}{% endblock %}
+{% block canonical %}{{ booking.page_url }}{% endblock %}
+{% block structured_data %}{{ schema }}{% endblock %}
+
+{% block content %}
+<nav class="mb-4 text-sm text-slate-500 dark:text-slate-400" aria-label="Breadcrumb">
+  <a href="{% url 'welcome' %}" class="hover:text-brand-700 dark:hover:text-brand-300">Home</a>
+  <span class="mx-1.5" aria-hidden="true">/</span>
+  <a href="{% url 'workshop_list' %}" class="hover:text-brand-700 dark:hover:text-brand-300">Workshops</a>
+  <span class="mx-1.5" aria-hidden="true">/</span>
+  <span class="text-slate-900 dark:text-white" aria-current="page">{{ w.title|truncatechars:48 }}</span>
+</nav>
+
+<div class="grid gap-8 lg:grid-cols-[1fr_22rem]">
+  <div class="min-w-0">
+    {# ---------------------------------------------------------------- header #}
+    <header class="relative overflow-hidden rounded-3xl bg-gradient-to-br {% if w.is_school %}from-amber-500 via-orange-500 to-rose-500{% else %}from-brand-700 via-indigo-700 to-violet-700{% endif %} p-6 text-white sm:p-8">
+      <i class="{{ w.topic.icon }} pointer-events-none absolute -right-6 -top-6 text-[10rem] text-white/10" aria-hidden="true"></i>
+      <div class="relative flex flex-wrap gap-2 text-xs font-semibold">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 ring-1 ring-white/30">
+          <i class="{{ w.audience_icon }}" aria-hidden="true"></i>
+          {{ w.audience_label }} workshop
+        </span>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 ring-1 ring-white/30"><i class="{{ w.topic.icon }}" aria-hidden="true"></i>{{ w.topic.label }}</span>
+        {% if free_open %}
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-emerald-800 ring-1 ring-emerald-200"><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i>Free — community initiative</span>
+        {% endif %}
+      </div>
+      <h1 class="relative mt-4 text-2xl font-extrabold leading-tight sm:text-4xl">{{ w.title }}</h1>
+      <p class="relative mt-3 max-w-2xl text-base text-white/90 sm:text-lg">{{ w.tagline }}</p>
+      <ul class="relative mt-5 flex flex-wrap gap-2 text-xs font-semibold" aria-label="Workshop facts">
+        <li class="inline-flex items-center gap-1.5 rounded-full bg-black/20 px-3 py-1.5"><i class="fa-regular fa-clock" aria-hidden="true"></i>{{ w.duration_label }}</li>
+        <li class="inline-flex items-center gap-1.5 rounded-full bg-black/20 px-3 py-1.5"><i class="fa-solid fa-list-ol" aria-hidden="true"></i>{{ w.step_count }} easy steps</li>
+        {% if w.batch_label %}<li class="inline-flex items-center gap-1.5 rounded-full bg-black/20 px-3 py-1.5"><i class="fa-solid fa-users" aria-hidden="true"></i>{{ w.batch_label }}</li>{% endif %}
+        {% if w.mode_labels %}<li class="inline-flex items-center gap-1.5 rounded-full bg-black/20 px-3 py-1.5"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>{{ w.mode_labels|join:" / " }}</li>{% endif %}
+      </ul>
+      {% if w.level_labels %}
+      <p class="relative mt-4 text-sm text-white/85"><span class="font-semibold text-white">For:</span> {{ w.level_labels|join:", " }}{% if w.branch_labels %} · {{ w.branch_labels|join:", " }}{% endif %}</p>
+      {% endif %}
+      <div class="relative mt-6 flex flex-wrap gap-3">
+        <a href="{{ booking.url }}" target="_blank" rel="noopener" data-wa-cta
+           class="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white px-5 text-sm font-bold text-emerald-800 shadow hover:bg-emerald-50">
+          <i class="fa-brands fa-whatsapp text-lg text-emerald-600" aria-hidden="true"></i>
+          {% if free_open %}Book this free workshop{% else %}Request a quote{% endif %}
+        </a>
+        <a href="#booking" class="inline-flex min-h-[44px] items-center rounded-full px-4 text-sm font-semibold text-white ring-1 ring-white/50 hover:bg-white/10">Fill booking details ↓</a>
+      </div>
+    </header>
+
+    {% with thumb=w.thumb %}{% if thumb %}
+    <figure class="mt-6 overflow-hidden rounded-3xl border border-slate-200 bg-slate-200 dark:border-slate-800 dark:bg-slate-800">
+      <img src="{{ thumb.src }}" srcset="{{ thumb.src_sm }} 640w, {{ thumb.src }} 1200w"
+           sizes="(min-width: 1024px) 760px, 100vw" width="1200" height="675"
+           loading="lazy" decoding="async" class="aspect-[16/9] h-auto w-full object-cover"
+           alt="Hands-on activity from the {{ w.title }} workshop">
+    </figure>
+    {% endif %}{% endwith %}
+
+    {# ---------------------------------------------------------------- overview #}
+    <section class="mt-10" aria-labelledby="sec-overview">
+      <h2 id="sec-overview" class="text-xl font-bold text-slate-900 dark:text-white">About this workshop</h2>
+      <p class="mt-3 leading-relaxed text-slate-700 dark:text-slate-300">{{ w.overview }}</p>
+    </section>
+
+    {# ---------------------------------------------------------------- outcomes #}
+    {% if w.learning_outcomes %}
+    <section class="mt-10" aria-labelledby="sec-outcomes">
+      <h2 id="sec-outcomes" class="text-xl font-bold text-slate-900 dark:text-white">What students will learn</h2>
+      <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+        {% for o in w.learning_outcomes %}
+        <li class="flex gap-3 rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
+          <i class="fa-solid fa-circle-check mt-0.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true"></i><span>{{ o }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    {# ---------------------------------------------------------------- steps #}
+    {% if modules %}
+    <section class="mt-10" aria-labelledby="sec-agenda">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 id="sec-agenda" class="text-xl font-bold text-slate-900 dark:text-white">Step by step</h2>
+        <p class="text-xs text-slate-600 dark:text-slate-400">{{ modules|length }} steps · {{ w.duration_label }} in total</p>
+      </div>
+      <ol class="mt-5 space-y-3">
+        {% for m in modules %}
+        <li class="flex gap-4 rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-600 text-sm font-bold text-white" aria-hidden="true">{{ forloop.counter }}</span>
+          <div class="min-w-0">
+            <p class="flex flex-wrap items-baseline gap-x-2">
+              <span class="font-semibold text-slate-900 dark:text-white">{{ m.title }}</span>
+              <span class="text-xs text-slate-500 dark:text-slate-400">{{ m.duration_min }} min</span>
+            </p>
+            {% if m.topics %}
+            <ul class="mt-1.5 list-disc space-y-1 pl-5 text-sm text-slate-700 dark:text-slate-300">
+              {% for t in m.topics %}<li>{{ t }}</li>{% endfor %}
+            </ul>
+            {% endif %}
+          </div>
+        </li>
+        {% endfor %}
+      </ol>
+    </section>
+    {% endif %}
+
+    {# ---------------------------------------------------------------- lab #}
+    {% if w.hands_on_lab.title or w.hands_on_lab.description %}
+    <section class="mt-10 rounded-2xl border border-brand-200 bg-brand-50 p-5 sm:p-6 dark:border-brand-800 dark:bg-slate-900" aria-labelledby="sec-lab">
+      <p class="text-xs font-semibold uppercase tracking-wide text-brand-700 dark:text-brand-300"><i class="fa-solid fa-flask-vial" aria-hidden="true"></i> Hands-on lab</p>
+      <h2 id="sec-lab" class="mt-1 text-xl font-bold text-slate-900 dark:text-white">{{ w.hands_on_lab.title }}</h2>
+      <p class="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-300">{{ w.hands_on_lab.description }}</p>
+    </section>
+    {% endif %}
+
+    {# ---------------------------------------------------------------- build + take-home #}
+    <div class="mt-10 grid gap-6 md:grid-cols-2">
+      {% if w.what_students_build %}
+      <section aria-labelledby="sec-build">
+        <h2 id="sec-build" class="text-lg font-bold text-slate-900 dark:text-white">What students build</h2>
+        <ul class="mt-3 space-y-2 text-sm text-slate-700 dark:text-slate-300">
+          {% for b in w.what_students_build %}<li class="flex gap-2"><i class="fa-solid fa-screwdriver-wrench mt-1 text-xs text-brand-600 dark:text-brand-400" aria-hidden="true"></i><span>{{ b }}</span></li>{% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+      {% if w.take_home %}
+      <section aria-labelledby="sec-takehome">
+        <h2 id="sec-takehome" class="text-lg font-bold text-slate-900 dark:text-white">Students take home</h2>
+        <ul class="mt-3 space-y-2 text-sm text-slate-700 dark:text-slate-300">
+          {% for b in w.take_home %}<li class="flex gap-2"><i class="fa-solid fa-gift mt-1 text-xs text-emerald-600 dark:text-emerald-400" aria-hidden="true"></i><span>{{ b }}</span></li>{% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+    </div>
+
+    {# ---------------------------------------------------------------- tools / kit / requirements #}
+    <section class="mt-10" aria-labelledby="sec-setup">
+      <h2 id="sec-setup" class="text-xl font-bold text-slate-900 dark:text-white">Tools, kit &amp; setup</h2>
+      <div class="mt-4 grid gap-4 md:grid-cols-2">
+        {% if w.tools_software %}
+        <div class="rounded-xl border border-slate-200 p-4 dark:border-slate-800">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white"><i class="fa-solid fa-laptop-code mr-1 text-slate-400" aria-hidden="true"></i> Software &amp; tools</h3>
+          <ul class="mt-2 flex flex-wrap gap-1.5">
+            {% for t in w.tools_software %}<li class="rounded-full bg-slate-100 px-2.5 py-1 text-xs text-slate-700 dark:bg-slate-800 dark:text-slate-200">{{ t }}</li>{% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+        {% if w.hardware_kit_per_team %}
+        <div class="rounded-xl border border-slate-200 p-4 dark:border-slate-800">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white"><i class="fa-solid fa-toolbox mr-1 text-slate-400" aria-hidden="true"></i> Hardware kit (per team)</h3>
+          <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-700 dark:text-slate-300">
+            {% for t in w.hardware_kit_per_team %}<li>{{ t }}</li>{% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+        {% if w.institution_requirements %}
+        <div class="rounded-xl border border-slate-200 p-4 dark:border-slate-800">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white"><i class="fa-solid fa-building-columns mr-1 text-slate-400" aria-hidden="true"></i> What the institution provides</h3>
+          <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-700 dark:text-slate-300">
+            {% for t in w.institution_requirements %}<li>{{ t }}</li>{% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+        {% if w.prerequisites %}
+        <div class="rounded-xl border border-slate-200 p-4 dark:border-slate-800">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white"><i class="fa-solid fa-list-check mr-1 text-slate-400" aria-hidden="true"></i> Prerequisites for students</h3>
+          <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-700 dark:text-slate-300">
+            {% for t in w.prerequisites %}<li>{{ t }}</li>{% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+      </div>
+    </section>
+
+    {# ---------------------------------------------------------------- follow-on projects #}
+    {% if follow_on %}
+    <section class="mt-10" aria-labelledby="sec-followon">
+      <h2 id="sec-followon" class="text-xl font-bold text-slate-900 dark:text-white">Continue with a full project</h2>
+      <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Students who enjoyed this workshop often take one of these as their mini or final-year project.</p>
+      <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+        {% for p in follow_on %}
+        <li>
+          <a href="{{ p.url }}" class="flex min-h-[44px] items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-800 hover:border-brand-300 hover:text-brand-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:hover:text-brand-300">
+            <span>{{ p.title }}{% if p.category %}<span class="block text-xs font-normal text-slate-500 dark:text-slate-400">{{ p.category }}</span>{% endif %}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    {# ---------------------------------------------------------------- FAQ #}
+    {% if w.faq %}
+    <section class="mt-10" aria-labelledby="sec-faq">
+      <h2 id="sec-faq" class="text-xl font-bold text-slate-900 dark:text-white">Frequently asked questions</h2>
+      <div class="mt-4 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
+        {% for f in w.faq %}{% if f.q %}
+        <details class="group">
+          <summary class="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-semibold text-slate-900 dark:text-white">
+            {{ f.q }}<i class="fa-solid fa-plus text-xs text-slate-400 transition group-open:rotate-45" aria-hidden="true"></i>
+          </summary>
+          <p class="px-4 pb-4 text-sm text-slate-700 dark:text-slate-300">{{ f.a }}</p>
+        </details>
+        {% endif %}{% endfor %}
+      </div>
+    </section>
+    {% endif %}
+  </div>
+
+  {# ---------------------------------------------------------------- sidebar: booking #}
+  <aside class="lg:sticky lg:top-24 lg:self-start" aria-label="Book this workshop">
+    <div class="space-y-4">
+      {% include "workshops/_free_counter.html" %}
+      <section id="booking" class="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900" aria-labelledby="sec-booking">
+        <h2 id="sec-booking" class="text-lg font-bold text-slate-900 dark:text-white">{% if free_open %}Book this workshop{% else %}Request a quote{% endif %}</h2>
+        <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">Fill in the details and we'll open WhatsApp with your message ready. Nothing is stored on this site.</p>
+        <form class="mt-4 space-y-3" action="https://wa.me/{{ booking.number }}" method="get" target="_blank" data-wa-form
+              data-intro="{{ booking.intro }}" data-page="{{ booking.page_url }}" data-number="{{ booking.number }}">
+          <input type="hidden" name="text" value="{{ booking.message }}" data-wa-text>
+          <div>
+            <label for="wa-inst" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Institution</label>
+            <input id="wa-inst" data-wa-field="Institution" type="text" autocomplete="organization" placeholder="e.g. ABC College of Engineering"
+                   class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200 dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:focus:ring-brand-900">
+          </div>
+          <div>
+            <label for="wa-city" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">City</label>
+            <input id="wa-city" data-wa-field="City" type="text" autocomplete="address-level2" placeholder="e.g. Mumbai"
+                   class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200 dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:focus:ring-brand-900">
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="wa-students" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Students</label>
+              <input id="wa-students" data-wa-field="Number of students" type="number" inputmode="numeric" min="1" max="1000" placeholder="{{ w.batch_min|default:30 }}"
+                     class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200 dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:focus:ring-brand-900">
+            </div>
+            <div>
+              <label for="wa-month" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Preferred month</label>
+              <input id="wa-month" data-wa-field="Preferred month" type="text" placeholder="e.g. January"
+                     class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200 dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:focus:ring-brand-900">
+            </div>
+          </div>
+          <button type="submit" class="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-emerald-600 px-5 text-sm font-bold text-white hover:bg-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900">
+            <i class="fa-brands fa-whatsapp text-lg" aria-hidden="true"></i> Send on WhatsApp
+          </button>
+          <p class="text-center text-[11px] text-slate-500 dark:text-slate-400">No JavaScript? The button still opens WhatsApp with a ready template.</p>
+        </form>
+      </section>
+    </div>
+  </aside>
+</div>
+
+{# ---------------------------------------------------------------- related #}
+{% if related %}
+<section class="mt-14" aria-labelledby="sec-related">
+  <div class="flex items-baseline justify-between gap-3">
+    <h2 id="sec-related" class="text-xl font-bold text-slate-900 dark:text-white">More {{ w.audience_label|lower }} workshops</h2>
+    <a href="{% url 'workshop_list' %}?aud={{ w.audience }}" class="text-sm font-semibold text-brand-700 hover:underline dark:text-brand-300">See all →</a>
+  </div>
+  <div class="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    {% for w in related %}{% include "workshops/_card.html" %}{% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{# ---------------------------------------------------------------- sticky mobile CTA #}
+<div class="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 py-2.5 pl-4 pr-[5.5rem] shadow-[0_-4px_16px_rgba(0,0,0,0.06)] backdrop-blur lg:hidden dark:border-slate-800 dark:bg-slate-950/95" data-mobile-cta>
+  <a href="{{ booking.url }}" target="_blank" rel="noopener"
+     class="flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-emerald-600 px-4 text-sm font-bold text-white hover:bg-emerald-700">
+    <i class="fa-brands fa-whatsapp text-lg" aria-hidden="true"></i>
+    {% if free_open %}Book free · {{ free_left }} left{% else %}Request a quote{% endif %}
+  </a>
+</div>
+<div class="h-16 lg:hidden" aria-hidden="true"></div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+  var form = document.querySelector('[data-wa-form]');
+  if (!form) return;
+  var hidden = form.querySelector('[data-wa-text]');
+  function build() {
+    var lines = [form.getAttribute('data-intro'), ''];
+    form.querySelectorAll('[data-wa-field]').forEach(function (el) {
+      lines.push(el.getAttribute('data-wa-field') + ': ' + (el.value || '').trim());
+    });
+    lines.push('', 'Page: ' + form.getAttribute('data-page'));
+    return lines.join('\n');
+  }
+  form.addEventListener('submit', function () { hidden.value = build(); });
+})();
+</script>
+{% endblock %}

@@ -1,4 +1,6 @@
 {% extends "systemsetup/base.html" %}
+{% load schema_tags %}
+{% load seo_tags %}
 {% load static %}
 
 {% block extra_head %}
@@ -21,21 +23,13 @@
 </style>
 {% endblock %}
 
-{% block title %}
-Engineering, IoT & Digital Products | HandMadeProjects
-{% endblock %}
+{% block title %}{% listing_seo as seo %}{{ seo.title }} | HandMadeProjects{% endblock %}
 
-{% block metaDescription %}
-Browse engineering projects, IoT solutions, software tools, digital assets and DIY products. Ideal for students, developers and makers looking for real-world projects.
-{% endblock %}
+{% block metaDescription %}{% listing_seo as seo %}{{ seo.description }}{% endblock %}
 
-{% block ogTitle %}
-Products & Engineering Projects | HandMadeProjects
-{% endblock %}
+{% block ogTitle %}{% listing_seo as seo %}{{ seo.title }} | HandMadeProjects{% endblock %}
 
-{% block ogDescription %}
-Explore a wide range of engineering, IoT, software and digital products designed for learning, innovation and real-world use.
-{% endblock %}
+{% block ogDescription %}{% listing_seo as seo %}{{ seo.description }}{% endblock %}
 
 {% block canonical %}{% if request.GET.productcat %}{{ request.scheme }}://{{ request.get_host }}{{ request.path }}?productcat={{ request.GET.productcat|urlencode }}{% else %}{{ request.scheme }}://{{ request.get_host }}{{ request.path }}{% endif %}{% endblock %}
 
@@ -79,6 +73,7 @@ engineering lab projects
 
 
 {% block content %}
+{% itemlist_schema productList "product" "Engineering & student projects" %}
 
 {% if error %}
 <div class="mb-6 rounded-xl border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-900/30 p-4 text-sm text-red-800 dark:text-red-300">{{ error }}</div>
@@ -148,4 +143,5 @@ engineering lab projects
 
 {% block extra_js %}
 <script src="{% static 'mainapp/js/ajax-filters.js' %}"></script>
+<script src="{% static 'mainapp/js/audience-filter.js' %}"></script>
 {% endblock %}

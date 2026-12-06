@@ -1,0 +1,32 @@
+{% comment %}
+Helpful empty state for an audience segment with no matching projects.
+  heading, sibling_segments [{label, count, url, icon}], request_project_url, audience
+{% endcomment %}
+<div class="rounded-3xl border border-dashed border-slate-300 bg-white p-8 text-center dark:border-slate-700 dark:bg-slate-900">
+  <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-brand-50 text-xl text-brand-700 dark:bg-brand-900/40 dark:text-brand-300">
+    <i class="fa-solid fa-lightbulb" aria-hidden="true"></i>
+  </div>
+  <h3 class="mt-4 text-lg font-bold text-slate-900 dark:text-white">No projects here yet</h3>
+  <p class="mx-auto mt-2 max-w-md text-sm text-slate-600 dark:text-slate-300">
+    We're adding {{ heading|lower }} soon. Tell us what you need and we'll suggest or build one for you.
+  </p>
+  {% if sibling_segments %}
+  <p class="mt-6 text-xs font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500">Meanwhile, try</p>
+  <div class="mt-3 flex flex-wrap justify-center gap-2">
+    {% for s in sibling_segments %}
+    <a href="{{ s.url }}" class="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-slate-200 px-4 text-sm font-semibold text-slate-700 hover:border-brand-300 hover:text-brand-700 dark:border-slate-700 dark:text-slate-200 dark:hover:text-brand-300">
+      <i class="{{ s.icon }}" aria-hidden="true"></i> {{ s.label }} <span class="text-xs text-slate-400">({{ s.count }})</span>
+    </a>
+    {% endfor %}
+  </div>
+  {% endif %}
+  <div class="mt-6 flex flex-wrap justify-center gap-3">
+    <a href="{{ request_project_url }}" target="_blank" rel="noopener"
+       class="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-emerald-600 px-5 text-sm font-semibold text-white hover:bg-emerald-700">
+      <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Request this project
+    </a>
+    <a href="/{{ audience }}/" class="inline-flex min-h-[44px] items-center rounded-full border border-slate-200 px-5 text-sm font-semibold text-slate-700 hover:text-brand-700 dark:border-slate-700 dark:text-slate-200">
+      See all {{ audience }} projects
+    </a>
+  </div>
+</div>

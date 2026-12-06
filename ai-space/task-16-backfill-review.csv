@@ -1,0 +1,160 @@
+﻿table,prodid,name,audience,levels,branches,project_types,difficulty,est_time,reason
+Project_Software,1,Automated Malware Detection System,college,be|final-year,computer-it|ai-ds,,advanced,40-60 hrs,ML malware classifier plus app front-end; needs feature engineering and model evaluation
+Project_Software,3,Secure Email Communication Platform,college,be|final-year,computer-it,,intermediate,30-40 hrs,End-to-end encrypted mail web app; applied cryptography with standard libraries
+Project_Software,4,Network Traffic Analysis and Anomaly Detection,college,be|final-year,computer-it|ai-ds,,advanced,40-60 hrs,Packet capture + ML anomaly detection; networking and data-science depth
+Project_Software,5,Password Manager with Two-Factor Authentication,college,diploma|be,computer-it,,intermediate,20-30 hrs,CRUD web app with encryption and OTP-based 2FA; well-scoped
+Project_Software,6,Cybersecurity Risk Assessment Tool,college,be|final-year,computer-it,,intermediate,25-35 hrs,"Fuzzy-logic risk scoring tool; modest maths, web UI"
+Project_Software,7,Remote Work Security Toolkit,college,be|final-year,computer-it,,intermediate,30-40 hrs,Multi-layer security toolkit; breadth of modules rather than depth
+Project_Software,8,AI-Driven Cybersecurity Threat Hunting Tool,college,final-year|pg,computer-it|ai-ds,,advanced,50-70 hrs,AI-driven threat hunting on network data; research-style ML pipeline
+Project_Software,25,Resume Parser : AI Project,college,diploma|be,computer-it|ai-ds,,intermediate,20-30 hrs,Tagged mini project: NLP/GenAI resume scoring web app
+Project_Software,26,AI Video Summarization and Quiz Generation Project,college,be|final-year,ai-ds|computer-it,,intermediate,25-35 hrs,GenAI summaries and quiz generation from videos; API orchestration
+Project_Software,27,AI-Powered Recommendation System,college,be|final-year,ai-ds|computer-it,,intermediate,25-35 hrs,Multi-user recommender with NLP/GenAI; standard techniques
+Project_Software,28,Question and Answering System using RAG : AI,college,be|final-year,ai-ds|computer-it,,advanced,30-40 hrs,"RAG pipeline with retrieval, chunking and generation; current GenAI stack"
+Project_Software,29,AI based Content Planner,college,be|final-year,computer-it|ai-ds,,intermediate,25-35 hrs,Django + GenAI content planner; collaborative CRUD plus AI features
+Project_Software,30,Keyword Research using Genai,college,diploma|be,computer-it|ai-ds,,intermediate,20-30 hrs,Tagged mini project: keyword/trend analysis web app
+Project_Software,31,PicQuery: Reverse Image Search and Insight Engine,college,be|final-year,ai-ds|computer-it,,advanced,40-60 hrs,Tagged major project: reverse image search with CV + GenAI
+Project_Hardware,2,Anti-theft Flooring System,college,diploma|be,extc-ece|computer-it,,intermediate,15-20 hrs,ESP32-CAM + piezo tile with web upload; few subsystems
+Project_Hardware,9,Robotic ARM for Material Segregation,college,be|final-year,extc-ece|mechanical,,advanced,30-40 hrs,Servo robotic arm with material sensing and backend; mechanism + control
+Project_Hardware,10,SALTO - The Jumping Robot,college,be|final-year,mechanical|extc-ece,,advanced,25-35 hrs,Jumping robot inspired by research platform; mechanics-heavy
+Project_Hardware,11,MIT Transform Smart Desk,college,diploma|be,extc-ece|computer-it,,intermediate,15-25 hrs,"ESP32 desk with servos, LEDs and web visuals; demo-style build"
+Project_Hardware,12,IoT Interactive Aquarium,college,diploma|be,extc-ece|computer-it,,intermediate,15-25 hrs,ESP32 lights/feeder control with app and QR info
+Project_Hardware,13,Smart Locker System,college,be|final-year,extc-ece|computer-it,,advanced,30-40 hrs,"Four-factor locker (fingerprint, RFID, OTP, web); integration-heavy"
+Project_Hardware,14,Smart Vending Machine,college,be|final-year,extc-ece|computer-it,,advanced,30-40 hrs,Vendor registration + online payment + dispensing; full-stack IoT
+Project_Hardware,15,Smart Pill Reminder and Automatic Medicine Dispensing System,college,be|final-year,extc-ece|biomedical|computer-it,,intermediate,25-35 hrs,Pill dispenser with Nano + ESP32 + app; healthcare IoT
+Project_Hardware,16,EBike Speed Controller System,college,diploma|be,extc-ece|automobile|electrical,,intermediate,15-25 hrs,ESP32 e-bike motor speed control with display
+Project_Hardware,17,Weather Station,college,diploma|be,extc-ece|instrumentation,,beginner,8-12 hrs,DHT11 + OLED + ThingSpeak; classic first IoT build
+Project_Hardware,18,Smart Home Controlling System,college,diploma|be,extc-ece|computer-it|electrical,,intermediate,15-20 hrs,Appliance control via relays with app and web dashboard
+Project_Hardware,19,Radar System,college,diploma|be,extc-ece,,intermediate,12-18 hrs,Ultrasonic radar sweep with servo and logging
+Project_Hardware,20,Smart Irrigation System,college,diploma|be,extc-ece|computer-it,,intermediate,12-18 hrs,Soil-moisture relay irrigation with cloud logging
+Project_Hardware,21,Smart Parking System,college,be|final-year,extc-ece|computer-it|civil,,intermediate,25-35 hrs,"Slot detection, gate, booking and test payments"
+Project_Hardware,22,Smart Attendence System,college,diploma|be,extc-ece|computer-it,,intermediate,15-25 hrs,Keypad/OLED attendance with web registration and timetable
+Project_Hardware,23,Transmission Line Fault Detection,college,be|final-year,electrical|extc-ece,,intermediate,20-30 hrs,Line fault detection with auto cut-off and alerts; power-system concept
+Project_Hardware,32,IoT-Enabled Smart Object Sorting Machine with Real-Time Monitoring,college,be|final-year,extc-ece|mechanical|instrumentation,,intermediate,25-35 hrs,Conveyor sorter by colour and magnetism with IoT logging
+Project_Hardware,33,iBin: IoT-Based Smart Waste Sorting and Monitoring System,college,diploma|be,extc-ece|computer-it|civil,,intermediate,15-25 hrs,"Wet/dry dustbin with servo, level sensing and cloud"
+Project_Hardware,34,Smart Biometric Door Access System with IoT Integration,college,diploma|be,extc-ece|computer-it,,intermediate,15-20 hrs,Fingerprint door lock with app and cloud log
+Project_Hardware,35,Smart IoT-Based Door Access and Monitoring System,college,diploma|be,extc-ece|computer-it,,intermediate,15-20 hrs,RFID door lock with app and cloud log
+Project_Hardware,36,Smart IoT-Enabled Bluetooth Car with Remote Monitoring,college,diploma|be,extc-ece|automobile,,intermediate,15-20 hrs,Bluetooth car with sensors and cloud telemetry
+Project_Hardware,37,Guardian Briefcase: An Intelligent Human-Following & Security System,college,be|final-year,extc-ece|mechanical,,advanced,30-40 hrs,Human-following briefcase with tracking and security; control + mechanics
+Project_Hardware,38,Smart Firefighting Robot with Dual Mode Operation,college,be|final-year,extc-ece|mechanical,,intermediate,25-30 hrs,"Flame-sensing robot with pump, auto/manual modes"
+Project_Hardware,39,Smart IoT-Based Automated Pet Feeder with Real-Time Monitoring,college,diploma|be,extc-ece|computer-it,,intermediate,12-18 hrs,Servo food dispenser with app scheduling and logs
+Project_Hardware,40,Autonomous Mini Car for Ultrasonic Collision Avoidance,college,diploma|be,extc-ece|automobile,,beginner,8-12 hrs,Arduino Nano + HC-SR04 + L298N obstacle avoider
+Project_Hardware,41,Automatic Rain-Sensing Cloth Shade System,college,diploma|be,extc-ece,,beginner,6-10 hrs,Rain sensor + servo cardboard model
+Project_Hardware,42,Smart Auto Door System Using Motion Detection,college,diploma|be,extc-ece,,beginner,5-8 hrs,PIR + servo cardboard door model
+Project_Hardware,43,Smart Waste Segregation Bin,college,diploma|be,extc-ece|civil,,beginner,8-12 hrs,IR + moisture sensor wet/dry bin model
+Project_Hardware,44,Smart Gas Leakage Detector with Safety Alert System,college,diploma|be,extc-ece|instrumentation,,beginner,8-12 hrs,MQ sensor gas alarm with exhaust fan
+Project_Hardware,45,Smart Plant Irrigation and Humidity Control System,college,diploma|be,extc-ece|instrumentation,,beginner,10-14 hrs,Soil moisture pump + DHT11 mist control
+Project_Hardware,46,Smart Automatic Street Light System,college,diploma|be,extc-ece|electrical|civil,,beginner,5-8 hrs,LDR + relay automatic street light
+Project_Hardware,47,Smart 1-Axis Solar Tracker System,college,diploma|be,extc-ece|electrical,,beginner,8-12 hrs,Two-LDR single-servo solar tracker
+Project_Hardware,48,Smart Dual-Axis Solar Tracker System,college,diploma|be,extc-ece|electrical|mechanical,,intermediate,12-16 hrs,Four-LDR two-servo tracker; adds mechanical alignment
+Project_Hardware,49,Smart Touchless Water Dispenser,college,diploma|be,extc-ece,,beginner,6-10 hrs,IR sensor + relay pump touchless tap
+Project_Hardware,50,Smart Water Level Indicator Using Arduino,college,diploma|be,extc-ece|civil,,beginner,5-8 hrs,Water level sensor with LEDs and buzzer
+Project_Hardware,51,Smart Rain-Activated Car Wiper,college,diploma|be,extc-ece|automobile,,beginner,8-12 hrs,Rain sensor driving a servo wiper
+Project_Hardware,52,Smart Staircase Lighting System,college,diploma|be,extc-ece|electrical,,beginner,5-8 hrs,IR-triggered LED staircase lighting
+Project_Hardware,53,Mini Wireless Power Transfer Module,college,diploma|be,electrical|extc-ece,,intermediate,8-12 hrs,Coil + MOSFET inductive power transfer; needs coil tuning
+Project_Hardware,54,LiFi Audio Transmission Mini System,college,diploma|be,extc-ece,,intermediate,8-12 hrs,LiFi audio over LED to solar panel with amplifier
+Project_Hardware,55,BLE-Controlled Smart Car Using ESP32,college,diploma|be,extc-ece|automobile,,beginner,10-14 hrs,ESP32 BLE four-wheel car with phone control
+Project_Hardware,57,AI-Based Smart Medicine Reminder and Dispensing System,college,be|final-year,extc-ece|biomedical|computer-it,,intermediate,25-35 hrs,RTC-scheduled dispenser with IoT cloud; healthcare
+Project_Hardware,58,AI-Based Fall Detection and Alert System for Senior Citizens,college,be|final-year,extc-ece|biomedical|ai-ds,,advanced,35-45 hrs,MPU6050 fall-detection ML model with GPS/GSM alerts
+Project_Hardware,59,Smart Respiratory Monitoring System using IoT Sensors,college,be|final-year,biomedical|extc-ece|instrumentation,,intermediate,25-35 hrs,Airflow sensing respiratory monitor with IoT dashboard
+Project_Hardware,60,Smart Soil Quality Analysis and Automated Fertilizer Recommendation System,college,be|final-year,extc-ece|instrumentation|computer-it,,intermediate,25-35 hrs,NPK/pH/moisture sensing with fertilizer recommendation
+Project_Hardware,61,IoT-Based Smart Greenhouse Monitoring and Climate Control System,college,diploma|be,extc-ece|instrumentation|computer-it,,intermediate,18-25 hrs,DHT22/soil/LDR greenhouse with relays and dashboard
+Project_Hardware,62,Automated Seed Sowing Robot for Precision Farming,college,be|final-year,mechanical|extc-ece,,advanced,35-45 hrs,"Seed-sowing robot with metering, navigation and GPS"
+Project_Hardware,63,Smart Agricultural Weather Prediction and Decision Support System,college,be|final-year,extc-ece|computer-it|ai-ds,,intermediate,25-35 hrs,Weather sensing + cloud analytics for farm decisions
+Project_Hardware,64,Smart Kitchen Safety Monitoring and Automation System,college,diploma|be,extc-ece|instrumentation,,intermediate,15-20 hrs,Gas/flame/temperature kitchen safety with relays and alerts
+Project_Hardware,65,Smart Waste Segregation System for Residential Applications,college,be|final-year,extc-ece|mechanical|computer-it,,intermediate,25-35 hrs,Conveyor + camera waste segregation for homes
+Project_Hardware,66,Smart Water Consumption Monitoring System for Homes,college,diploma|be,extc-ece|civil|instrumentation,,intermediate,15-25 hrs,Flow sensor + ultrasonic level + solenoid with IoT cloud
+Project_Hardware,67,Autonomous Fire Detection and Rescue Robot,college,be|final-year,extc-ece|mechanical,,advanced,35-45 hrs,"Autonomous fire robot with ESP32-CAM, gas and pump"
+Project_Hardware,68,Hybrid Renewable Energy Monitoring and Control System,college,be|final-year,electrical|extc-ece,,intermediate,25-35 hrs,Solar + wind monitoring and source switching with IoT
+Project_Hardware,69,Smart Parking Slot Detection and Reservation System,college,be|final-year,extc-ece|computer-it|civil,,intermediate,25-35 hrs,"Slot detection, RFID and Firebase reservations"
+Project_Hardware,70,IoT-Based Smart Street Lighting Monitoring and Adaptive Control System,college,be|final-year,extc-ece|computer-it|civil,,advanced,35-45 hrs,Adaptive street lighting with custom Flask server and mobile app
+Project_Hardware,71,Smart Pollution Monitoring and Prediction System,college,be|final-year,extc-ece|instrumentation|computer-it,,intermediate,20-30 hrs,MQ135/dust/DHT sensing with AQI prediction
+Project_Hardware,72,Automated Inventory Management System using RFID and IoT,college,diploma|be,extc-ece|computer-it,,intermediate,18-25 hrs,RFID inventory tracking with database backend
+Project_Hardware,73,IoT-Based Noise Pollution Monitoring System,college,diploma|be,extc-ece|instrumentation,,beginner,10-15 hrs,Sound sensor decibel logging to cloud
+Project_Hardware,74,Smart Forest Fire Detection and Alert System,college,be|final-year,extc-ece|instrumentation,,advanced,30-40 hrs,Sensor fusion with LoRa/GSM and GPS for remote areas
+Project_Hardware,75,Smart RFID-Based Attendance and Access Management System,college,diploma|be,extc-ece|computer-it,,intermediate,15-20 hrs,RFID attendance + servo lock with database
+Project_Hardware,76,IoT-Based Smart Locker System with Remote Access,college,be|final-year,extc-ece|computer-it,,intermediate,25-30 hrs,RFID + fingerprint + keypad locker with remote access
+Project_Hardware,77,Smart Wearable Navigation Assistant for Blind People,college,be|final-year,extc-ece|biomedical|computer-it,,advanced,35-45 hrs,"Wearable obstacle belt with haptics, app and AI voice guidance"
+Project_Hardware,78,Smart IV Drip Rate Monitoring and Alert System,college,be|final-year,biomedical|extc-ece|instrumentation,,intermediate,20-30 hrs,Drop counting + load cell IV monitor with alerts
+Project_Hardware,79,Wearable Health Vitals Monitoring Band with Emergency SOS,college,be|final-year,biomedical|extc-ece,,advanced,30-40 hrs,"Wrist vitals band with MAX30102, GPS, GSM and BLE"
+Project_Hardware,80,Automated Poultry Farm Climate and Feed Monitoring System,college,diploma|be,extc-ece|instrumentation,,intermediate,18-25 hrs,Poultry shed climate + ammonia sensing with feeding servos
+Project_Hardware,81,Smart Drip Irrigation Control System based on Soil Moisture and Weather Forecast,college,diploma|be,extc-ece|computer-it|civil,,intermediate,15-25 hrs,Soil moisture + weather API driven drip valve
+Project_Hardware,82,IoT-Based Smart Fire Extinguisher Cabinet with Auto Alert,college,be|final-year,extc-ece|instrumentation|computer-it,,intermediate,25-30 hrs,Pressure/presence/tamper monitoring with cloud alerts
+Project_Hardware,83,Smart Home Intrusion Detection and Automated Response System,college,be|final-year,extc-ece|computer-it,,intermediate,25-35 hrs,Multi-sensor intrusion detection with camera and GSM
+Project_Hardware,84,Solar-Powered Smart Dustbin with Fill-Level Monitoring,college,be|final-year,extc-ece|civil|electrical,,intermediate,20-30 hrs,Solar-powered fill-level bins for collection routing
+Project_Hardware,85,IoT-Based Smart Helmet for Rider Safety and Accident Alert,college,be|final-year,extc-ece|automobile,,intermediate,25-35 hrs,Helmet + alcohol interlock with accident GPS/GSM alert
+Project_Hardware,86,Smart Library Book Tracking and Automated Return System using RFID,college,be|final-year,extc-ece|computer-it,,intermediate,25-35 hrs,RFID library issue/return with MySQL backend
+Project_Hardware,87,AI-Based Smart Traffic Signal Control System for Congestion Management,college,be|final-year,extc-ece|civil|ai-ds,,advanced,40-60 hrs,Vehicle-density sensing + CV model for adaptive signals
+Project_Electrical,1,IoT Smart Energy Meter with ESP32 and Blynk,college,diploma|be,electrical|extc-ece,,intermediate,15-20 hrs,Mains V/I sensing and kWh on ESP32; needs safe AC handling
+Project_Electrical,2,PZEM-004T MQTT Energy Meter with SMS Alerts,college,diploma|be,electrical|extc-ece|computer-it,,intermediate,12-18 hrs,PZEM module + MQTT/Node-RED + SMS; module-based
+Project_Electrical,3,Arduino MPPT Solar Charge Controller,college,be|final-year,electrical|extc-ece,,advanced,30-40 hrs,Buck converter MPPT with P&O; power-electronics design
+Project_Electrical,4,DIY 1 kW ESP32 MPPT Solar Charge Controller,college,final-year|pg,electrical|extc-ece,,advanced,50-70 hrs,1 kW synchronous buck MPPT; high-power hardware
+Project_Electrical,5,Automatic Solar Tracker,college,diploma|be,electrical|extc-ece,,beginner,8-12 hrs,LDR + servo tracker; basic control
+Project_Electrical,6,Solar UPS with Automatic Changeover,college,be|final-year,electrical,,intermediate,20-30 hrs,Solar/grid/battery changeover UPS with controller
+Project_Electrical,7,Solar Water Pumping System,college,be|final-year,electrical|mechanical,,intermediate,25-35 hrs,"PV pump sizing, motor control and optional Simulink"
+Project_Electrical,8,Hybrid Wind-Solar Power Generator,college,be|final-year,electrical,,intermediate,25-35 hrs,Wind + solar battery system with charge control
+Project_Electrical,9,Microgrid Energy Manager (Islanded / Grid-Connected),college,final-year|pg,electrical,,advanced,40-60 hrs,Islanded/grid-connected microgrid energy management
+Project_Electrical,10,Sine Wave Inverter with PIC and SG3524,college,be|final-year,electrical|extc-ece,,advanced,30-40 hrs,SPWM sine inverter with MOSFETs and transformer
+Project_Electrical,11,Three-Phase Sine Inverter with Arduino,college,final-year|pg,electrical,,advanced,40-50 hrs,Three-phase SPWM inverter driving an induction motor
+Project_Electrical,12,SimpleFOC BLDC Servo Drive,college,final-year|pg,electrical|extc-ece,,advanced,35-45 hrs,Field-oriented control of BLDC with encoder
+Project_Electrical,13,Soft Starter for Three-Phase Induction Motor,college,be|final-year,electrical,,advanced,30-40 hrs,Thyristor phase-control soft starter on three-phase motor
+Project_Electrical,14,Regenerative Braking E-Bike with BMS,college,be|final-year,electrical|automobile,,advanced,40-60 hrs,Regenerative braking with BMS limits on an e-bike
+Project_Electrical,15,Wireless BMS for EV Battery Packs,college,final-year|pg,electrical|automobile|extc-ece,,advanced,45-60 hrs,Wireless cell-monitoring BMS nodes; research prototype
+Project_Electrical,16,DIY Qi Wireless Charging Pad,college,diploma|be,electrical|extc-ece,,beginner,6-10 hrs,Qi transmitter module + coil; module-based build
+Project_Electrical,17,ZVS Royer Wireless Power Transmitter,college,diploma|be,electrical|extc-ece,,intermediate,8-12 hrs,ZVS Royer resonant oscillator; high-current care needed
+Project_Electrical,18,ESP32 Power Monitor with Automatic Power Factor Correction,college,be|final-year,electrical|extc-ece,,advanced,30-40 hrs,Power-quality metering with automatic capacitor switching
+Project_Electrical,19,NILM Appliance Identifier from Harmonic Signatures,college,final-year|pg,electrical|ai-ds,,advanced,50-70 hrs,NILM harmonic signatures with ML classification
+Project_Electrical,20,LoRa-Based Transformer Health Monitoring,college,be|final-year,electrical|extc-ece|instrumentation,,intermediate,25-35 hrs,LoRa transformer load/temperature monitoring
+Project_Electrical,21,Smart IoT Earth Leakage Circuit Breaker with Auto Recloser,college,be|final-year,electrical|extc-ece,,advanced,25-35 hrs,Residual-current trip with IoT auto-recloser; safety-critical
+Project_Electrical,22,Series Arc Fault Detector,college,final-year|pg,electrical|extc-ece|instrumentation,,advanced,40-50 hrs,High-frequency CT arc-fault signal detection
+Project_Electrical,23,Ball and Beam PID Balancer,college,be|final-year,electrical|instrumentation,,intermediate,15-25 hrs,Ball and beam PID control rig
+Project_Electrical,24,Inverted Pendulum Stabiliser,college,final-year|pg,electrical|instrumentation|mechanical,,advanced,35-45 hrs,Inverted pendulum with state feedback
+Project_Electrical,25,Smartphone ECG Monitor with AD8232 and ESP32,college,be|final-year,biomedical|extc-ece|electrical,,intermediate,15-25 hrs,AD8232 ECG acquisition with R-peak detection
+Project_Electrical,26,Real-Time FFT Spectrum Analyser on ESP32,college,be|final-year,extc-ece|electrical,,intermediate,12-18 hrs,Real-time FFT on ESP32 with I2S microphone
+Project_Electrical,27,IoT-Based DIY PLC System,college,be|final-year,electrical|instrumentation|extc-ece,,intermediate,25-35 hrs,ESP32 ladder-logic PLC with isolated I/O and MQTT
+Project_Electrical,28,IoT Smart Grid Monitor,college,be|final-year,electrical|extc-ece,,intermediate,25-35 hrs,Distribution feeder sensor nodes with MQTT dashboard
+Project_Electrical,29,Grid Stability Study with High Solar PV Share,college,final-year|pg,electrical,,advanced,40-60 hrs,IEEE 33-bus load-flow study with high PV share
+Project_Electrical,30,Solar Microgrid with Load Prioritisation,college,be|final-year,electrical,,intermediate,25-35 hrs,Solar-battery building supply with load shedding
+Project_Electrical,31,Short-Circuit Current Predictor with Neural Networks,college,final-year|pg,electrical|ai-ds,,advanced,40-50 hrs,ANN fault-current estimation trained on simulations
+Project_Electrical,32,STATCOM for Power Quality Improvement,college,final-year|pg,electrical,,advanced,40-60 hrs,STATCOM VSC with dq control in Simulink
+Project_Electrical,33,Open-Source Microgrid SCADA Testbed,college,be|final-year,electrical|extc-ece|computer-it,,advanced,35-45 hrs,Arduino + Raspberry Pi web SCADA for a microgrid
+Project_Electrical,34,Microgrid Power Hardware-in-the-Loop Rig,college,final-year|pg,electrical,,advanced,60-80 hrs,Power hardware-in-the-loop rig with programmable supplies
+Project_Electrical,35,Teaching Microgrid Hardware Kit,college,final-year|pg,electrical,,advanced,50-70 hrs,Reconfigurable microgrid teaching kit with droop control
+Project_Electrical,36,Open-Source Residential Battery Management Controller,college,final-year|pg,electrical|extc-ece,,advanced,40-60 hrs,Residential LiFePO4 BMS with balancing and protection
+Project_Electrical,37,Solar Data Logger with Arduino,college,diploma|be,electrical|instrumentation,,beginner,10-14 hrs,INA219/DS18B20 solar data logger to SD/cloud
+Project_Electrical,38,LabVIEW PV Monitoring with DAQ,college,be|final-year,electrical|instrumentation,,intermediate,15-25 hrs,LabVIEW + DAQ live I-V/P-V curves
+Project_Electrical,39,Off-Grid Rural Power System Design,college,be|final-year,electrical|civil,,intermediate,20-30 hrs,Village off-grid sizing with HOMER/Excel; design study
+Project_Electrical,40,Micro-Hydro Power Generator,college,be|final-year,electrical|mechanical|civil,,intermediate,30-40 hrs,Micro-hydro turbine-generator with dump-load regulation
+Project_Electrical,41,Solar EV Charging Station,college,be|final-year,electrical|automobile,,advanced,40-50 hrs,Solar + battery EV charging with energy management
+Project_Electrical,42,Hybrid Battery-Supercapacitor Power Smoothing,college,final-year|pg,electrical,,advanced,40-60 hrs,Battery-supercapacitor hybrid storage with filter control
+Project_Electrical,43,BQ24650 MPPT Charger PCB,college,final-year|pg,electrical|extc-ece,,advanced,35-45 hrs,Custom BQ24650 MPPT PCB plus own tracking firmware
+Project_Electrical,44,MPPT Design Walkthrough with Arduino,college,be|final-year,electrical|extc-ece,,intermediate,20-30 hrs,Step-by-step MPPT component sizing and code
+Project_Electrical,45,Synchronous Buck MPPT Controller (Video Series Build),college,be|final-year,electrical|extc-ece,,advanced,35-45 hrs,Synchronous buck MPPT following a video series
+Project_Electrical,46,PV Power Forecasting with LSTM,college,be|final-year,electrical|ai-ds,,advanced,30-40 hrs,LSTM solar output forecasting in Python
+Project_Electrical,47,PWM vs MPPT Charge Controller Comparison,college,diploma|be,electrical,,beginner,10-15 hrs,Side-by-side PWM vs MPPT energy measurement
+Project_Electrical,48,Energy-Efficient Street Lighting,college,diploma|be,electrical|extc-ece|civil,,intermediate,12-18 hrs,LDR/PIR dimming LED street light controller
+Project_Electrical,49,DC-DC Boost Converter for Solar Charger,college,be|final-year,electrical|extc-ece,,intermediate,15-25 hrs,"Boost converter design, simulation and build"
+Project_Electrical,50,Bidirectional DC-DC Converter for Energy Storage,college,final-year|pg,electrical|automobile,,advanced,35-45 hrs,Bidirectional buck-boost with current/voltage loops
+Project_Electrical,51,Resonant LLC DC-DC Converter,college,final-year|pg,electrical,,advanced,40-60 hrs,LLC resonant converter with ZVS tank design
+Project_Electrical,52,Grid-Tied Three-Phase Inverter,college,final-year|pg,electrical,,advanced,40-60 hrs,Grid-tied three-phase inverter with PLL and LCL filter
+Project_Mechanical,1,Smart Solar-Powered Grass Cutting Machine,college,diploma|be,mechanical|electrical,,beginner,20-30 hrs,Solar DC motor rotary cutter on a fabricated frame
+Project_Mechanical,2,Automatic Pneumatic Can Crusher,college,diploma|be,mechanical,,beginner,15-25 hrs,Pneumatic cylinder can crusher; standard fabrication
+Project_Mechanical,3,Multi-Purpose Agricultural Seeder Machine,college,diploma|be,mechanical,,intermediate,25-35 hrs,Ground-wheel seed metering with adjustable depth
+Project_Mechanical,4,Hydraulic Scissor Lift Platform,college,be|final-year,mechanical|civil,,intermediate,30-40 hrs,Hydraulic scissor lift with structural design
+Project_Mechanical,5,Gearless Power Transmission Using Elbow Mechanism,college,diploma|be,mechanical,,intermediate,15-25 hrs,Elbow-mechanism gearless transmission; precise bending of pins
+Project_Mechanical,6,Automatic Conveyor Sorting System,college,diploma|be,mechanical,,intermediate,20-30 hrs,Conveyor with mechanical size/weight sorting guides
+Project_Mechanical,7,Portable Manual Sheet Metal Bending Machine,college,diploma|be,mechanical,,beginner,15-25 hrs,Manual lever sheet-metal bender
+Project_Mechanical,8,Pedal Operated Water Pump,college,diploma|be,mechanical|civil,,beginner,15-25 hrs,Pedal-driven reciprocating pump
+Project_Mechanical,9,Automatic Material Handling Trolley,college,be|final-year,mechanical|automobile|electrical,,intermediate,25-35 hrs,Battery motorised trolley with drive and steering
+Project_Mechanical,10,Plastic Bottle Crushing Machine,college,diploma|be,mechanical,,beginner,15-20 hrs,Rotary blade bottle crusher with enclosure
+Project_Mechanical,11,Automatic Sand Sieving Machine,college,diploma|be,mechanical|civil,,beginner,15-25 hrs,Eccentric-cam vibratory sand sieve
+Project_Mechanical,12,Mini Hydraulic Press,college,diploma|be,mechanical,,beginner,10-15 hrs,Bottle-jack benchtop press demonstrating Pascal's law
+Project_Mechanical,13,Automatic Floor Cleaning Machine,college,diploma|be,mechanical|extc-ece,,intermediate,15-25 hrs,Battery sweeper + mop with pump and motor driver
+Project_Mechanical,14,Chainless Bicycle Drive Mechanism,college,be|final-year,mechanical|automobile,,intermediate,25-35 hrs,Bevel-gear shaft-drive bicycle
+Project_Mechanical,15,Mini Belt Conveyor with Loading Mechanism,college,diploma|be,mechanical|extc-ece,,intermediate,15-25 hrs,PWM-controlled mini conveyor with IR loading chute
+Project_Mechanical,16,Solar Water Heating System,college,be|final-year,mechanical|civil,,intermediate,25-35 hrs,Evacuated-tube thermosyphon water heater
+Project_Mechanical,17,Automatic Pneumatic Hacksaw Machine,college,diploma|be,mechanical,,intermediate,15-25 hrs,Pneumatic reciprocating hacksaw with valve control
+Project_Mechanical,18,Four-Wheel Steering Demonstration Vehicle,college,be|final-year,mechanical|automobile,,advanced,35-45 hrs,Synchronised four-wheel steering prototype vehicle
+Project_Mechanical,19,Dual Axis Solar Tracking System,college,be|final-year,mechanical|electrical|extc-ece,,intermediate,25-35 hrs,Worm-gear dual-axis tracker with LDR control
+Project_Mechanical,20,Automatic Pipe Cutting Machine,college,diploma|be,mechanical,,intermediate,20-30 hrs,Lead-screw fed motorised pipe cutter with safety shield
+Project_Simulation,56,Automated Parking Gate Controller,college,diploma|be,extc-ece|computer-it,,beginner,6-10 hrs,Proteus-only Arduino gate simulation; no hardware
+Project_Craft,24,Orgami Parrot,school,class-1-4|class-5-7,,craft-art,beginner,1-2 hrs,Simple origami parrot; paper folding for young students

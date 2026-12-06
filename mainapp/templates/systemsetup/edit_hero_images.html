@@ -1,4 +1,5 @@
 {% extends "systemsetup/base.html" %}
+{% load image_tags %}
 {% load static %}
 
 {% block title %}Edit Hero Section Images | HandMadeProject{% endblock %}
@@ -40,7 +41,7 @@
     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
         {% for image in images %}
         <div class="bg-white dark:bg-slate-900 rounded-lg shadow-md overflow-hidden">
-            <img src="{{ image.imglink }}" alt="{{ image.imgtitle }}" class="w-full h-48 object-cover">
+            <img src="{{ image.imglink|img:480 }}" loading="lazy" decoding="async" onerror="{{ image.imglink|img_fallback }}" alt="{{ image.imgtitle }}" class="w-full h-48 object-cover">
             <div class="p-4">
                 <div class="flex items-start justify-between gap-2 mb-2">
                     <h5 class="text-lg font-bold text-gray-800 dark:text-slate-100">{{ image.imgtitle }}</h5>

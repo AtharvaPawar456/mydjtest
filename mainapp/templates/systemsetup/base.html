@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  {% load static %}
+  {% load static asset_tags %}
   {% load nav_tags %}
+  {% load seo_tags %}
   <script>
     // Applied before paint to avoid a flash of the wrong theme.
     (function () {
@@ -18,51 +19,61 @@
   <meta name="theme-color" content="#4f46e5" />
   <meta name="author" content="HandMadeProjects" />
   <meta name="robots" content="{% block robots %}index, follow, max-image-preview:large{% endblock %}">
+  {% if google_site_verification %}<meta name="google-site-verification" content="{{ google_site_verification }}">{% endif %}
+  {% if bing_site_verification %}<meta name="msvalidate.01" content="{{ bing_site_verification }}">{% endif %}
+  {% if ga4_measurement_id %}
+  <script>
+    // GA4 with Consent Mode v2: everything denied until the visitor accepts
+    // the cookie banner; only then is gtag.js fetched at all.
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
+    window.hmpLoadAnalytics = function () {
+      if (window.__hmpGaLoaded) return;
+      window.__hmpGaLoaded = true;
+      gtag('consent', 'update', { analytics_storage: 'granted' });
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id={{ ga4_measurement_id|urlencode }}';
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', '{{ ga4_measurement_id|escapejs }}');
+    };
+    try { if (localStorage.getItem('cookieConsentAccepted')) window.hmpLoadAnalytics(); } catch (e) {}
+  </script>
+  {% endif %}
 
-  <title>{% block title %}HandMadeProjects | Engineering, IoT, AI & DIY Projects{% endblock %}</title>
+  <title>{% filter seo_title:seo_page %}{% block title %}HandMadeProjects | Engineering, IoT, AI & DIY Projects{% endblock %}{% endfilter %}</title>
 
-  <meta name="description" content="{% block metaDescription %}HandMadeProjects — engineering, IoT, AI, software and maker projects for students. Browse kits, shops, internships and hands-on learning resources.{% endblock %}">
+  <meta name="description" content="{% filter seo_desc %}{% block metaDescription %}HandMadeProjects — engineering, IoT, AI, software and maker projects for students. Browse kits, shops, internships and hands-on learning resources.{% endblock %}{% endfilter %}">
   {# Prefer path-only canonical to avoid thin duplicate URLs from filters/search #}
   <link rel="canonical" href="{% block canonical %}{{ request.scheme }}://{{ request.get_host }}{{ request.path }}{% endblock %}">
-  <meta name="keywords" content="{% block metakeywords %}engineering projects, final year projects, iot projects, arduino, esp32, ai projects, django projects, student projects, handmade projects, internship{% endblock %}">
+  <meta name="keywords" content="{% block metakeywords %}engineering project guides, learn iot, learn ai ml, arduino tutorials, esp32 tutorials, django project guides, self-learning engineering projects, handmade projects, mentorship, internship{% endblock %}">
 
   {% block extra_meta %}{% endblock %}
 
   <meta property="og:site_name" content="HandMadeProjects">
   <meta property="og:locale" content="en_IN">
-  <meta property="og:title" content="{% block ogTitle %}HandMadeProjects | Build. Learn. Grow.{% endblock %}">
-  <meta property="og:description" content="{% block ogDescription %}Engineering, IoT, AI & maker projects for students and local businesses.{% endblock %}">
-  <meta property="og:image" content="{% block ogImage %}https://atharvapawar456.github.io/HandMadeProjects/static/your-logo.png{% endblock %}">
+  <meta property="og:title" content="{% filter seo_title %}{% block ogTitle %}HandMadeProjects | Build. Learn. Grow.{% endblock %}{% endfilter %}">
+  <meta property="og:description" content="{% filter seo_desc %}{% block ogDescription %}Engineering, IoT, AI & maker projects for students and local businesses.{% endblock %}{% endfilter %}">
+  <meta property="og:image" content="{% block ogImage %}{{ request.scheme }}://{{ request.get_host }}{% static 'mainapp/img/logo-512.png' %}{% endblock %}">
   <meta property="og:type" content="{% block ogType %}website{% endblock %}">
   <meta property="og:url" content="{% block ogUrl %}{{ request.scheme }}://{{ request.get_host }}{{ request.path }}{% endblock %}">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{% block twitterTitle %}HandMadeProjects | Build. Learn. Grow.{% endblock %}">
-  <meta name="twitter:description" content="{% block twitterDescription %}Engineering, IoT, AI & maker projects for students.{% endblock %}">
-  <meta name="twitter:image" content="{% block twitterImage %}https://atharvapawar456.github.io/HandMadeProjects/static/your-logo.png{% endblock %}">
+  <meta name="twitter:image" content="{% block twitterImage %}{{ request.scheme }}://{{ request.get_host }}{% static 'mainapp/img/logo-512.png' %}{% endblock %}">
 
-  <link rel="icon" href="https://atharvapawar456.github.io/HandMadeProjects/static/your-logo.png">
-  <link rel="shortcut icon" href="https://atharvapawar456.github.io/HandMadeProjects/static/your-logo.png" type="image/x-icon">
-  <link rel="apple-touch-icon" href="https://atharvapawar456.github.io/HandMadeProjects/static/your-logo.png">
+  <link rel="icon" href="{% static 'mainapp/img/favicon.ico' %}" sizes="any">
+  <link rel="icon" href="{% static 'mainapp/img/favicon-32.png' %}" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="{% static 'mainapp/img/logo-192.png' %}">
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brand: { 50: '#eef2ff', 100: '#e0e7ff', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca', 900: '#312e81' }
-          },
-          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
-        }
-      }
-    }
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  {# Prebuilt Tailwind CSS (tools/build_css.sh) — replaces the in-browser CDN compiler. #}
+  <link rel="preload" href="{% static 'mainapp/fonts/inter-latin-var.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{% asset 'mainapp/css/site.css' %}">
+  {# Font Awesome is icons only — load it without blocking first paint. #}
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
 
   <script src="https://analytics.ahrefs.com/analytics.js" data-key="AgI+KjomtJ0Kk5bZO9c3/g" async></script>
 
@@ -75,7 +86,7 @@
         "@id": "{{ request.scheme }}://{{ request.get_host }}/#organization",
         "name": "HandMadeProjects",
         "url": "{{ request.scheme }}://{{ request.get_host }}/",
-        "logo": "https://atharvapawar456.github.io/HandMadeProjects/static/your-logo.png",
+        "logo": "{{ request.scheme }}://{{ request.get_host }}{% static 'mainapp/img/logo-512.png' %}",
         "email": "handmadeprojects2022@gmail.com",
         "telephone": ["{{ contact_phone_tel }}", "{{ contact_phone_alt_tel }}"],
         "sameAs": [
@@ -149,7 +160,7 @@
     {% block promo_bar %}
     <div class="bg-brand-700 text-white text-center text-sm py-2 px-4">
       Final-year ready kits · Free project ideas ·
-      <a href="{% url 'engineering_projects_category' %}" class="underline font-medium">Browse catalog →</a>
+      <a href="{% url 'productlist' %}" class="underline font-medium">Browse catalog →</a>
     </div>
     {% endblock %}
 
@@ -157,7 +168,8 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         <a href="{% url 'welcome' %}" class="flex items-center gap-2 shrink-0">
           <img
-            src="https://atharvapawar456.github.io/HandMadeProjects/static/your-logo.png"
+            src="{% static 'mainapp/img/logo-96.webp' %}"
+            width="36" height="36"
             alt="HandMadeProjects logo"
             class="h-9 w-9 rounded-full object-cover bg-gradient-to-br from-brand-500 to-violet-600"
             onerror="this.replaceWith(Object.assign(document.createElement('span'), {className: this.className + ' flex items-center justify-center text-white font-bold text-sm', textContent: 'HP'}))"
@@ -176,12 +188,13 @@
 
         <nav class="hidden lg:flex items-center gap-1 text-sm font-medium text-slate-600 dark:text-slate-300">
           <a href="{% url 'welcome' %}" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-brand-700 dark:hover:text-brand-300 dark:hover:bg-slate-800 {% nav_active 'welcome' %}">Home</a>
-          <a href="{% url 'engineering_projects_category' %}" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-brand-700 dark:hover:text-brand-300 dark:hover:bg-slate-800 {% nav_active 'engineering_projects_category' 'productlist' 'productinfo' %}">Projects</a>
+          {% include "systemsetup/_projects_mega_menu.html" with variant="desktop" %}
+          <a href="{% url 'workshop_list' %}" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-brand-700 dark:hover:text-brand-300 dark:hover:bg-slate-800 {% nav_active 'workshop_list' 'workshop_detail' %}">Workshops</a>
           <a href="{% url 'viewallshop' %}" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-brand-700 dark:hover:text-brand-300 dark:hover:bg-slate-800 {% nav_active 'viewallshop' 'viewshop' %}">Shops</a>
           <a href="{% url 'internship_listing' %}" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-brand-700 dark:hover:text-brand-300 dark:hover:bg-slate-800 {% nav_active 'internship_listing' 'intern_profile' 'internship_opportunities' %}">Internships</a>
           <a href="{% url 'our_team' %}" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-brand-700 dark:hover:text-brand-300 dark:hover:bg-slate-800 {% nav_active 'our_team' 'team_member_profile' %}">Team</a>
           <a href="{% url 'gallery' %}" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-brand-700 dark:hover:text-brand-300 dark:hover:bg-slate-800 {% nav_active 'gallery' %}">Gallery</a>
-          {% if user.username == 'atharva' %}
+          {% if is_site_admin %}
           <a href="{% url 'addproduct' %}" class="px-3 py-2 rounded-lg hover:bg-emerald-50 text-emerald-700 dark:text-emerald-300 dark:hover:bg-emerald-900/30">Add product</a>
           {% endif %}
         </nav>
@@ -207,7 +220,8 @@
             class="w-full rounded-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 dark:text-slate-100 py-2.5 px-4 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
         </form>
         <a href="{% url 'welcome' %}" class="block py-2 text-sm font-medium {% nav_active 'welcome' %}">Home</a>
-        <a href="{% url 'engineering_projects_category' %}" class="block py-2 text-sm font-medium {% nav_active 'engineering_projects_category' %}">Projects</a>
+        {% include "systemsetup/_projects_mega_menu.html" with variant="mobile" %}
+        <a href="{% url 'workshop_list' %}" class="block py-2 text-sm font-medium {% nav_active 'workshop_list' 'workshop_detail' %}">Workshops</a>
         <a href="{% url 'productlist' %}" class="block py-2 text-sm font-medium {% nav_active 'productlist' 'productinfo' %}">All products</a>
         <a href="{% url 'viewallshop' %}" class="block py-2 text-sm font-medium {% nav_active 'viewallshop' 'viewshop' %}">Shops</a>
         <a href="{% url 'internship_listing' %}" class="block py-2 text-sm font-medium {% nav_active 'internship_listing' 'intern_profile' 'internship_opportunities' %}">Internships</a>
@@ -215,7 +229,7 @@
         <a href="{% url 'gallery' %}" class="block py-2 text-sm font-medium {% nav_active 'gallery' %}">Gallery</a>
         <a href="{% url 'aboutus' %}" class="block py-2 text-sm font-medium {% nav_active 'aboutus' %}">About</a>
         <a href="{% url 'contactus' %}" class="block py-2 text-sm font-medium {% nav_active 'contactus' %}">Contact</a>
-        {% if user.username == 'atharva' %}
+        {% if is_site_admin %}
         <a href="{% url 'addproduct' %}" class="block py-2 text-sm font-medium text-emerald-700 dark:text-emerald-300">Add product</a>
         {% endif %}
         <div class="border-t border-slate-100 dark:border-slate-800 pt-2 mt-2">
@@ -258,8 +272,9 @@
         <div>
           <p class="text-white font-semibold mb-3">Catalog</p>
           <ul class="space-y-2">
-            <li><a href="{% url 'engineering_projects_category' %}" class="hover:text-white">Engineering projects</a></li>
-            <li><a href="{% url 'kids_projects' %}" class="hover:text-white">Kids projects</a></li>
+            <li><a href="{% url 'college_hub' %}" class="hover:text-white">College projects</a></li>
+            <li><a href="{% url 'school_hub' %}" class="hover:text-white">School projects</a></li>
+            <li><a href="{% url 'workshop_list' %}" class="hover:text-white">Workshops</a></li>
             <li><a href="/productlist/?productcat=software" class="hover:text-white">Software</a></li>
             <li><a href="/productlist/?productcat=hardware" class="hover:text-white">Hardware</a></li>
             <li><a href="{% url 'gallery' %}" class="hover:text-white">Gallery</a></li>
@@ -385,6 +400,7 @@
       }
       acceptBtn.addEventListener('click', function () {
         localStorage.setItem('cookieConsentAccepted', '1');
+        if (window.hmpLoadAnalytics) window.hmpLoadAnalytics();
         banner.classList.add('hidden');
       });
     })();

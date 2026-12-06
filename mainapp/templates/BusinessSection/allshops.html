@@ -1,4 +1,7 @@
 {% extends "systemsetup/base.html" %}
+{% load seo_tags %}
+{% load image_tags %}
+{% load schema_tags %}
 
 {% block title %}Local Businesses & Shops | HandMadeProjects{% endblock %}
 {% block metaDescription %}Explore verified local businesses, makers and service shops listed on HandMadeProjects.{% endblock %}
@@ -7,6 +10,7 @@
 {% block twitterTitle %}Business Directory | HandMadeProjects{% endblock %}
 
 {% block content %}
+{% itemlist_schema shopList "shop" "Local businesses & shops" %}
 {% if error %}
 <div class="mb-6 rounded-xl border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-900/30 p-4 text-sm text-red-800 dark:text-red-300">{{ error }}</div>
 {% endif %}
@@ -32,17 +36,18 @@
   <a href="{% url 'viewshop' shop.bname %}" class="group block rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 overflow-hidden shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition">
     <div class="relative h-48 bg-slate-100 dark:bg-slate-800">
       <img
-        src="{{ shop.bmainimg }}"
+        src="{{ shop.bmainimg|img:640 }}" srcset="{{ shop.bmainimg|img_srcset }}" sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+        loading="lazy" decoding="async"
         alt="{{ shop.bname }}"
         class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300"
-        onerror="this.src='https://placehold.co/800x500/e2e8f0/64748b?text=Shop'"
+        onerror="{{ shop.bmainimg|img_onerror:'https://placehold.co/800x500/e2e8f0/64748b?text=Shop' }}"
       />
       <span class="absolute top-3 left-3 rounded-full bg-white/95 dark:bg-slate-900/90 text-[10px] font-bold uppercase tracking-wider text-brand-700 dark:text-brand-300 px-2.5 py-1">
-        {{ shop.bcat|title }}
+        {{ shop.bcat|smart_title }}
       </span>
     </div>
     <div class="p-5">
-      <h2 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-brand-600">{{ shop.bname|title }}</h2>
+      <h2 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-brand-600">{{ shop.bname|smart_title }}</h2>
       <p class="mt-2 text-sm text-slate-500 dark:text-slate-400 line-clamp-2">{{ shop.bhighlight }}</p>
       {% if shop.btags and shop.btags != '*' %}
       <p class="mt-3 text-xs text-slate-400 dark:text-slate-500 line-clamp-1">{{ shop.btags }}</p>

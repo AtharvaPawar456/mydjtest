@@ -1,19 +1,31 @@
-﻿import base64
+import base64
 
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-from django.core.exceptions import ValidationError
+import logging
 
-from ..models import TeamMember, InternDetails, ProductCategory, YTvideos, Homeimgs
+from django.core.exceptions import ValidationError
+from django.db import DatabaseError, IntegrityError, transaction
+
+from ..models import TeamMember, InternDetails, ProductCategory, YTvideos, Homeimgs, ProductBase
 from ..product_categories_data import canonical_slug
 from ..product_catalog import get_product_model, get_product_or_404, find_product_by_id
-from ._shared import validateUploadedImage
+from ..audience_forms import audience_form_groups, read_audience_post
+from ..audience_query import invalidate_segment_summary
+from ._shared import validateUploadedImage, is_site_admin
+
+logger = logging.getLogger(__name__)
+
+# Errors an admin form submission can legitimately hit: bad input, an image
+# Pillow can't read, or a database constraint/connection problem. Anything
+# else is a bug and should surface as a 500 (logged by django.request).
+ADMIN_FORM_ERRORS = (ValidationError, ValueError, OSError, DatabaseError)
 
 
 @login_required
 def analysis(request):
-    if request.user.username != 'atharva':
+    if not is_site_admin(request.user):
         messages.error(request, "You are not authorized to perform this action.")
         return redirect('/')
     return render(request, 'UserSection/analysis.html')
@@ -21,7 +33,7 @@ def analysis(request):
 
 @login_required
 def add_video(request):
-    if request.user.username != 'atharva':
+    if not is_site_admin(request.user):
         messages.error(request, "You are not authorized to perform this action.")
         return redirect('youtube_projects')
 
@@ -41,7 +53,8 @@ def add_video(request):
             YTvideos.objects.create(videotitle=title, videolink=link)
             messages.success(request, "Video added successfully!")
             return redirect('youtube_projects')
-        except Exception as e:
+        except ADMIN_FORM_ERRORS as e:
+            logger.warning("Admin form error in %s: %s", request.path, e)
             messages.error(request, f"An error occurred: {str(e)}")
 
     return render(request, 'YoutubeSection/add_video.html')
@@ -49,7 +62,7 @@ def add_video(request):
 
 @login_required
 def add_developer(request):
-    if request.user.username != 'atharva':
+    if not is_site_admin(request.user):
         messages.error(request, "You are not authorized to perform this action.")
         return redirect('/ourteam')
     if request.method == 'POST':
@@ -85,7 +98,8 @@ def add_developer(request):
             )
             messages.success(request, "Team member added successfully!")
             return redirect('add_developer')
-        except Exception as e:
+        except ADMIN_FORM_ERRORS as e:
+            logger.warning("Admin form error in %s: %s", request.path, e)
             messages.error(request, f"An error occurred: {str(e)}")
             return redirect('add_developer')
 
@@ -94,7 +108,7 @@ def add_developer(request):
 
 @login_required
 def add_intern(request):
-    if request.user.username != 'atharva':
+    if not is_site_admin(request.user):
         messages.error(request, "You are not authorized to perform this action.")
         return redirect('internship_listing')
 
@@ -131,7 +145,8 @@ def add_intern(request):
             )
             messages.success(request, "Intern added successfully!")
             return redirect('internship_listing')
-        except Exception as e:
+        except ADMIN_FORM_ERRORS as e:
+            logger.warning("Admin form error in %s: %s", request.path, e)
             messages.error(request, f"An error occurred: {str(e)}")
             return redirect('add_intern')
 
@@ -140,7 +155,7 @@ def add_intern(request):
 
 @login_required
 def edit_developer(request, member_id):
-    if request.user.username != 'atharva':
+    if not is_site_admin(request.user):
         messages.error(request, "You are not authorized to perform this action.")
         return redirect('/ourteam')
 
@@ -163,7 +178,8 @@ def edit_developer(request, member_id):
             member.save()
             messages.success(request, "Team member details updated successfully!")
             return redirect('our_team')
-        except Exception as e:
+        except ADMIN_FORM_ERRORS as e:
+            logger.warning("Admin form error in %s: %s", request.path, e)
             messages.error(request, f"An error occurred: {str(e)}")
             return redirect('edit_developer', member_id=member_id)
 
@@ -175,7 +191,7 @@ def edit_developer(request, member_id):
 
 @login_required
 def edit_product(request, prod_id, category_slug=None):
-    if request.user.username != 'atharva':
+    if not is_site_admin(request.user):
         messages.error(request, "You are not authorized to perform this action.")
         if category_slug:
             return redirect('productinfo', category_slug=category_slug, prod_id=prod_id)
@@ -202,6 +218,15 @@ def edit_product(request, prod_id, category_slug=None):
             product.documents = request.POST.get('documents', product.documents) or "*"
             product.gallery = request.POST.get('gallery', product.gallery) or "*"
             product.components = request.POST.get('components', getattr(product, 'components', '*')) or "*"
+            product.prodcost = request.POST.get('prodcost', product.prodcost) or "*"
+            product.difficulty = request.POST.get('difficulty', product.difficulty) or product.difficulty
+            product.est_time_hours = request.POST.get('est_time_hours', product.est_time_hours) or "*"
+            product.is_premium = bool(request.POST.get('is_premium'))
+            # Audience checkboxes (Task 16). Only applied when the form rendered
+            # them, so an older form/POST can't silently wipe the tags.
+            if request.POST.get('audience_fields_present'):
+                for field, value in read_audience_post(request.POST).items():
+                    setattr(product, field, value)
 
             imageFile = request.FILES.get('mainimgfile')
             if imageFile:
@@ -229,28 +254,33 @@ def edit_product(request, prod_id, category_slug=None):
                     'ytlinks': product.ytlinks,
                     'components': getattr(product, 'components', '*') or '*',
                     'documents': getattr(product, 'documents', '*') or '*',
+                    'difficulty': product.difficulty,
+                    'est_time_hours': product.est_time_hours,
+                    'is_premium': product.is_premium,
+                    'also_in_categories': product.also_in_categories,
+                    'audience': product.audience,
+                    'levels': product.levels,
+                    'branches': product.branches,
+                    'project_types': product.project_types,
                 }
                 try:
-                    moved = NewModel(prodid=product.prodid, **data)
-                    moved.save(force_insert=True)
-                except Exception:
+                    # Keep the same id when it's free in the target table.
+                    with transaction.atomic():
+                        moved = NewModel(prodid=product.prodid, **data)
+                        moved.save(force_insert=True)
+                except IntegrityError:
                     moved = NewModel.objects.create(**data)
                 product.delete()
+                invalidate_segment_summary()
                 messages.success(request, f"Product moved to {NewModel.category_name}.")
-                return redirect(
-                    'productinfo',
-                    category_slug=moved.category_slug,
-                    prod_id=moved.prodid,
-                )
+                return redirect(moved.get_absolute_url())
 
             product.save()
+            invalidate_segment_summary()
             messages.success(request, "Product details updated successfully!")
-            return redirect(
-                'productinfo',
-                category_slug=product.category_slug,
-                prod_id=product.prodid,
-            )
-        except Exception as e:
+            return redirect(product.get_absolute_url())
+        except ADMIN_FORM_ERRORS as e:
+            logger.warning("Admin form error in %s: %s", request.path, e)
             messages.error(request, f"An error occurred: {str(e)}")
             return redirect(
                 'edit_product',
@@ -261,13 +291,14 @@ def edit_product(request, prod_id, category_slug=None):
     context = {
         'product': product,
         'product_categories': ProductCategory.objects.filter(is_active=True),
+        'audience_groups': audience_form_groups(product),
     }
     return render(request, 'ProductSection/edit_product.html', context)
 
 
 @login_required
 def addproduct(request):
-    if request.user.username != 'atharva':
+    if not is_site_admin(request.user):
         messages.error(request, "You are not authorized to perform this action.")
         return redirect('/productlist')
     if request.method == 'POST':
@@ -279,6 +310,13 @@ def addproduct(request):
             mainImgBaseTxt = request.POST.get('mainimgfile', '*')
             prodtags = request.POST.get('prodtags', '*')
             documents = request.POST.get('documents', '*') or '*'
+            prodcost = request.POST.get('prodcost', '*') or '*'
+            difficulty = request.POST.get('difficulty') or ProductBase.DIFFICULTY_INTERMEDIATE
+            estTimeHours = request.POST.get('est_time_hours', '*') or '*'
+            isPremium = bool(request.POST.get('is_premium'))
+            audienceValues = read_audience_post(request.POST)
+            if not audienceValues['audience']:
+                audienceValues['audience'] = 'college'
 
             cat_slug = canonical_slug(productCategory)
             Model = get_product_model(cat_slug)
@@ -293,23 +331,33 @@ def addproduct(request):
                 highlighttitle=highlightTitle,
                 prodinfo=prodinfo,
                 documents=documents,
+                prodcost=prodcost,
+                difficulty=difficulty,
+                est_time_hours=estTimeHours,
+                is_premium=isPremium,
+                **audienceValues,
             )
+            invalidate_segment_summary()
             messages.success(
                 request,
                 f"Product added to {Model.category_name} (#{obj.prodid})!",
             )
             return redirect('/addproduct')
 
-        except Exception as error:
+        except ADMIN_FORM_ERRORS as error:
+            logger.warning("Admin form error in %s: %s", request.path, error)
             messages.error(request, f"Error: {str(error)}")
 
     product_categories = ProductCategory.objects.filter(is_active=True)
-    return render(request, 'ProductSection/add_product.html', {'product_categories': product_categories})
+    return render(request, 'ProductSection/add_product.html', {
+        'product_categories': product_categories,
+        'audience_groups': audience_form_groups(),
+    })
 
 
 @login_required
 def edit_hero_images(request):
-    if request.user.username != 'atharva':
+    if not is_site_admin(request.user):
         messages.error(request, "You are not authorized to perform this action.")
         return redirect('dashboard')
 

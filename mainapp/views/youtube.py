@@ -1,9 +1,13 @@
 from django.shortcuts import render, get_object_or_404
 
 from ..models import YTvideos
+from ._coming_soon import coming_soon_or_none
 
 
 def youtube_projects(request):
+    soon = coming_soon_or_none(request, "youtube")
+    if soon is not None:
+        return soon
     videos = YTvideos.objects.all().order_by('-timestamp')
     for video in videos:
         if 'v=' in video.videolink:

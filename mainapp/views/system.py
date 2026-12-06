@@ -3,6 +3,9 @@ import random
 from django.shortcuts import render, redirect
 from django.contrib.auth import logout
 
+from ..audience_data import AUDIENCES
+from ..audience_query import segment_summary
+from ..hero_images import hero_slides
 from ..models import Homeimgs, ProductCategory
 from ..product_catalog import get_product_model
 from ._shared import randomSample
@@ -44,11 +47,38 @@ def _featured_category_cards():
     return cards
 
 
+def _audience_home_context():
+    """College / School switch + bento data for the homepage (Task 16)."""
+    segments = segment_summary()
+    ordered = [segments[a["slug"]] for a in AUDIENCES if a["slug"] in segments]
+    switch_items = [
+        {
+            "slug": a["slug"],
+            "label": a["label"],
+            "icon": a["icon"],
+            "url": f"/{a['slug']}/",
+            "active": i == 0,
+        }
+        for i, a in enumerate(AUDIENCES)
+    ]
+    return {
+        "audience_segments": segments,
+        "audience_segment_list": ordered,
+        "audience_switch_items": switch_items,
+    }
+
+
 def welcome(request):
+    slides = hero_slides()
     return render(
         request,
         "systemsetup/welcome.html",
-        {"featured_category_cards": _featured_category_cards()},
+        {
+            "featured_category_cards": _featured_category_cards(),
+            "hero_software_slides": slides["software"],
+            "hero_hardware_slides": slides["hardware"],
+            **_audience_home_context(),
+        },
     )
 
 

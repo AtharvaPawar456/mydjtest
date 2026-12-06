@@ -36,7 +36,11 @@ def global_search(request):
                         Q(productname__icontains=q)
                         | Q(prodtags__icontains=q)
                         | Q(highlighttitle__icontains=q)
-                    ).only("prodid", "productname", "mainimgbasetxt")[:12]
+                    )
+                    # timestamp is needed for the sort below; leaving it out of
+                    # only() cost one extra query per matched product.
+                    .only("prodid", "productname", "mainimgbasetxt", "timestamp")
+                    .order_by("-timestamp")[:12]
                 )
             )
         products.sort(key=lambda p: p.timestamp, reverse=True)

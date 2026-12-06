@@ -1,10 +1,10 @@
 # mydjtest (handmadeprojects)
 
-A Django 5.0.3 monolith for a "handmade / STEM projects" marketplace and internship platform. Single app (`mainapp`) serving hand-rolled HTML views (no DRF/REST API).
+A Django 5.0.3 monolith for a guided-learning platform in engineering/IoT/AI-ML/web/blockchain, plus an internship program. Instead of building projects for students, the site publishes step-by-step guides (with source code, docs, and mentoring) so students build their own projects and understand them. Single app (`mainapp`) serving hand-rolled HTML views (no DRF/REST API).
 
 ## What it does
 
-- **Product catalog** — engineering/hardware/software project kits (`ProductInfo`), accessories (`AccessoriesProd`), AI content (`AicontentProd`), YouTube project videos (`YTvideos`).
+- **Guide catalog** — engineering/hardware/software project guides (`ProductInfo`), accessories (`AccessoriesProd`), AI content (`AicontentProd`), YouTube project videos (`YTvideos`). Guides are free by default; a guide can be flagged premium (paid, with 1:1 mentoring support).
 - **Business directory** — a "shops" listing (`Businesswebinfo`).
 - **Internships** — listings (`InternDetails`) plus static seed data (`intern_opportunities_data.py`) and an intern profile/gallery.
 - **Earn Tasks** — a paid gig/task board (`EarnTask`).
@@ -19,11 +19,11 @@ A Django 5.0.3 monolith for a "handmade / STEM projects" marketplace and interns
 handmadeprojects/   Django project (settings, root urls, wsgi/asgi)
 mainapp/            The entire application
   models.py         All models
-  views.py           ~955-line monolithic view module
+  views/            View modules split by feature (product, business, intern, team, ...)
   urls.py           URL routes
   admin.py          Django admin customizations
   seo_views.py      robots.txt / sitemap.xml
-  migrations/       0001-0012
+  migrations/       0001-0021
   templates/        AffiliateProgram, earnTasks, InternSection, ProductSection,
                      systemsetup, TeamSection, UserSection, BusinessSection,
                      AccessoriesSection, AiContentSection, YoutubeSection, projectscategory

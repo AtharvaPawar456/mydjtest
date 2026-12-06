@@ -2,6 +2,27 @@ services:
   - type: web
     name: handmadeprojects
     env: python
-    buildCommand: "pip install -r requirements.txt"
-    startCommand: "gunicorn handmadeprojects.wsgi:application"
-    staticPublishPath: staticfiles
+    plan: free
+    # collectstatic builds the hashed + gzip/brotli static files WhiteNoise serves
+    # with a 1-year cache; migrate applies schema/data migrations on each deploy.
+    buildCommand: "pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate --noinput"
+    # Free plan = 512 MB RAM: 2 workers x 4 threads handles concurrent visitors
+    # without exceeding memory; --preload shares app code between workers.
+    startCommand: "gunicorn handmadeprojects.wsgi:application --workers 2 --threads 4 --timeout 60 --preload --access-logfile -"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      - key: DEBUG
+        value: "false"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: WEB_CONCURRENCY
+        value: 2
+      # Search Console / Bing / GA4 (Task 18) — set the values in the Render
+      # dashboard; empty = the tag is simply not rendered.
+      - key: GOOGLE_SITE_VERIFICATION
+        sync: false
+      - key: BING_SITE_VERIFICATION
+        sync: false
+      - key: GA4_MEASUREMENT_ID
+        sync: false

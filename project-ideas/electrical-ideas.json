@@ -1,0 +1,2881 @@
+[
+  {
+    "product_name": "IoT Smart Energy Meter with ESP32 and Blynk",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "A WiFi-enabled energy meter that measures voltage, current, power and kWh and shows them live on a phone dashboard.",
+    "tech": "ESP32, ZMPT101B Voltage Sensor, SCT-013 Current Sensor, Blynk IoT, Embedded C++",
+    "abstract": "This project builds a low-cost smart energy meter using an ESP32 that samples mains voltage and load current, computes real power, power factor and accumulated energy in kWh, and uploads the readings to the Blynk cloud. Users can watch consumption in real time, view history and receive alerts when usage crosses a set limit. The design demonstrates AC measurement, RMS computation and IoT telemetry in one compact prototype.",
+    "keywords": [
+      "Smart Energy Meter",
+      "ESP32",
+      "IoT",
+      "Blynk",
+      "Energy Monitoring",
+      "ZMPT101B",
+      "SCT-013",
+      "kWh",
+      "Power Factor"
+    ],
+    "project_description": "Conventional electricity meters give no live feedback, so users only learn about consumption when the bill arrives. This project uses a ZMPT101B voltage transformer module and an SCT-013 non-invasive current clamp to sample the AC waveform through the ESP32 ADC. Firmware calculates RMS voltage and current, apparent and real power, power factor and energy, then publishes the values over WiFi to a Blynk dashboard. A calibration routine against a reference multimeter improves accuracy.",
+    "project_features": [
+      "Live voltage, current, power and power factor",
+      "Cumulative energy in kWh with tariff-based cost estimate",
+      "Blynk mobile dashboard with history charts",
+      "Over-consumption alert notifications",
+      "Non-invasive current clamp, no wire cutting",
+      "Calibration routine against a reference meter",
+      "Optional relay for remote load cut-off"
+    ],
+    "hardware_components": "ESP32 Dev Board, ZMPT101B Voltage Sensor Module, SCT-013 Current Clamp, Burden Resistor and Bias Circuit, 16x2 I2C LCD, 5V Relay Module, Isolated 5V Power Supply, Enclosure",
+    "software_components": "Arduino IDE, ESP32 Arduino Core, Blynk Library, EmonLib (or custom RMS code)",
+    "applications": [
+      "Home energy monitoring",
+      "Hostel and PG electricity billing",
+      "Small shop and office load tracking",
+      "Energy-awareness education labs",
+      "Appliance-level consumption studies"
+    ],
+    "advantages": [
+      "Low cost compared with commercial smart meters",
+      "Real-time remote visibility",
+      "Non-invasive installation",
+      "Easily extended to multiple channels",
+      "Teaches AC signal processing"
+    ],
+    "limitations": [
+      "Accuracy depends on calibration",
+      "Not a certified revenue-grade meter",
+      "Needs WiFi coverage",
+      "Mains wiring needs safety care"
+    ],
+    "future_scope": [
+      "Three-phase metering with ATM90E36A chip",
+      "Appliance detection using NILM",
+      "Over-the-air firmware updates",
+      "Cloud analytics and monthly reports",
+      "Prepaid billing with UPI integration"
+    ],
+    "conclusion": "The IoT Smart Energy Meter with ESP32 and Blynk project shows how core electrical engineering principles can be turned into a working, testable prototype. Building and measuring it gives hands-on experience with design calculations, safe wiring practice, sensing, control and performance validation, and it provides a solid base for further extension.",
+    "reference": "https://how2electronics.com/iot-smart-electricity-energy-meter-with-esp32-blynk-2-0/",
+    "also_in": [
+      "hardware"
+    ]
+  },
+  {
+    "product_name": "PZEM-004T MQTT Energy Meter with SMS Alerts",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "An MQTT-connected energy meter built on the PZEM-004T module that streams power data and sends SMS alerts on abnormal readings.",
+    "tech": "ESP32, PZEM-004T, MQTT, Node-RED Dashboard, GSM/SMS Alerts",
+    "abstract": "The project uses the PZEM-004T module to read voltage, current, power, energy, frequency and power factor, and forwards the data through an ESP32 to an MQTT broker. A dashboard visualises the data while threshold rules trigger SMS alerts. It demonstrates industry-style telemetry with open protocols instead of a single vendor app.",
+    "keywords": [
+      "PZEM-004T",
+      "MQTT",
+      "ESP32",
+      "Node-RED",
+      "SMS Alert",
+      "Energy Meter",
+      "IoT",
+      "Power Monitoring"
+    ],
+    "project_description": "Instead of designing analog front ends, this design relies on the PZEM-004T for accurate measurement over a serial interface. The ESP32 polls the module, packages readings as JSON and publishes them to an MQTT topic. A Node-RED or similar dashboard subscribes and renders gauges and charts. Rules compare readings with limits for over-voltage, over-current or high consumption and raise SMS notifications.",
+    "project_features": [
+      "Measures V, I, P, energy, frequency and power factor",
+      "MQTT publishing with JSON payloads",
+      "Dashboard gauges and history",
+      "SMS alerts on threshold breach",
+      "Serial interface, no analog calibration",
+      "Expandable to several meters on one broker"
+    ],
+    "hardware_components": "ESP32 Dev Board, PZEM-004T Module with CT, SIM800L GSM Module (optional), 5V Power Supply, Enclosure, Terminal Blocks",
+    "software_components": "Arduino IDE, PZEM004Tv30 Library, PubSubClient, Mosquitto MQTT Broker, Node-RED",
+    "applications": [
+      "Home and building energy monitoring",
+      "Industrial sub-metering",
+      "Solar net-consumption tracking",
+      "Lab training on IoT protocols"
+    ],
+    "advantages": [
+      "Uses the open MQTT protocol",
+      "Accurate pre-calibrated module",
+      "Simple wiring",
+      "Scalable to many meters"
+    ],
+    "limitations": [
+      "Requires a broker and network",
+      "Module limited to 100 A CT variants",
+      "Mains isolation must be respected"
+    ],
+    "future_scope": [
+      "TLS-secured MQTT",
+      "Grafana and InfluxDB logging",
+      "Automatic tariff optimisation",
+      "Home Assistant integration"
+    ],
+    "conclusion": "The PZEM-004T MQTT Energy Meter with SMS Alerts project shows how core electrical engineering principles can be turned into a working, testable prototype. Building and measuring it gives hands-on experience with design calculations, safe wiring practice, sensing, control and performance validation, and it provides a solid base for further extension.",
+    "reference": "https://circuitdigest.com/microcontroller-projects/iot-based-smart-energy-meter-with-sms-alert",
+    "also_in": [
+      "hardware"
+    ]
+  },
+  {
+    "product_name": "Arduino MPPT Solar Charge Controller",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "A maximum power point tracking charger that squeezes the most energy out of a solar panel using an Arduino and a buck converter.",
+    "tech": "Arduino, Synchronous Buck Converter, MPPT (Perturb and Observe), INA219 Sensor, Solar PV",
+    "abstract": "This project designs a solar charge controller that continuously adjusts the duty cycle of a buck converter to keep the panel at its maximum power point. Voltage and current sensing feed a Perturb and Observe algorithm running on an Arduino. The result is noticeably more harvested energy than a simple PWM charger, along with practical experience in power-stage design and control firmware.",
+    "keywords": [
+      "MPPT",
+      "Solar Charge Controller",
+      "Buck Converter",
+      "Arduino",
+      "Solar PV",
+      "Battery Charging",
+      "Power Electronics",
+      "Perturb and Observe"
+    ],
+    "project_description": "Solar panels deliver maximum power only at one voltage that shifts with sunlight and temperature. The controller measures panel voltage and current, computes power, and perturbs the PWM duty cycle in small steps while watching whether power increases. A synchronous buck stage steps the voltage down to the battery, and charging stages (bulk, absorption, float) protect the battery. A display and serial log show efficiency and operating point.",
+    "project_features": [
+      "Perturb and Observe MPPT algorithm",
+      "Synchronous buck converter power stage",
+      "Three-stage battery charging",
+      "Voltage and current monitoring",
+      "Over-voltage and reverse-current protection",
+      "LCD readout and data logging"
+    ],
+    "hardware_components": "Arduino Nano/Uno, MOSFETs and Gate Driver (IR2104), Power Inductor, Input/Output Capacitors, INA219 or ACS712 Current Sensor, Voltage Divider, Solar Panel 20-50W, 12V Lead-Acid or Li-ion Battery, Heat Sink, Fuses",
+    "software_components": "Arduino IDE, PWM Timer Libraries, Serial Plotter",
+    "applications": [
+      "Off-grid solar home systems",
+      "Solar street lights",
+      "Portable solar chargers",
+      "Teaching power electronics",
+      "Remote IoT node power"
+    ],
+    "advantages": [
+      "10-30% more energy than PWM charging",
+      "Low-cost open design",
+      "Teaches real converter design",
+      "Adaptable to different batteries"
+    ],
+    "limitations": [
+      "Needs careful inductor and layout design",
+      "Tracking can oscillate under partial shading",
+      "Arduino ADC resolution limits precision"
+    ],
+    "future_scope": [
+      "Incremental conductance algorithm",
+      "ESP32 WiFi telemetry",
+      "Partial-shading global MPPT",
+      "Higher-power 1 kW version"
+    ],
+    "conclusion": "The Arduino MPPT Solar Charge Controller project shows how core electrical engineering principles can be turned into a working, testable prototype. Building and measuring it gives hands-on experience with design calculations, safe wiring practice, sensing, control and performance validation, and it provides a solid base for further extension.",
+    "reference": "https://www.youtube.com/playlist?list=PLjzGSu1yGFjWv4KeN-7TSYeQIcicM9Ghl",
+    "also_in": [
+      "hardware"
+    ]
+  },
+  {
+    "product_name": "DIY 1 kW ESP32 MPPT Solar Charge Controller",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "A 1 kW WiFi MPPT solar charger with phone telemetry, built on the open-source Fugu firmware concept.",
+    "tech": "ESP32, Synchronous Buck Converter, MPPT Firmware, WiFi Telemetry, Power Electronics",
+    "abstract": "This higher-power version of an MPPT charger handles up to 1 kW of solar input with a synchronous buck stage controlled by an ESP32. It provides app-based monitoring and data logging, showing how a hobby build can reach serious power levels through careful component selection, thermal design and protection.",
+    "keywords": [
+      "MPPT",
+      "1kW",
+      "ESP32",
+      "Solar Charge Controller",
+      "WiFi",
+      "Buck Converter",
+      "Off-Grid",
+      "Power Electronics"
+    ],
+    "project_description": "The build follows an open design where an ESP32 runs MPPT control and exposes a WiFi interface for configuration and telemetry. The power stage uses high-current MOSFETs, a gate driver, large inductor and filtering, along with current and voltage sensing. Protection includes fusing, over-temperature shutdown and battery limits. Testing involves incremental loading and thermal checks before full power.",
+    "project_features": [
+      "Up to 1 kW solar input",
+      "ESP32 WiFi configuration and telemetry",
+      "Phone app data logging",
+      "Adjustable battery charging profiles",
+      "Temperature and current protection",
+      "Open-source firmware base"
+    ],
+    "hardware_components": "ESP32, High-Current MOSFETs, Gate Driver, High-Current Inductor, Electrolytic and Ceramic Capacitors, Hall Current Sensor, Voltage Sensing Divider, Cooling Fan, Heat Sink, Fuses and Breakers, Custom PCB",
+    "software_components": "ESP-IDF or Arduino Core for ESP32, Open-Source MPPT Firmware, Mobile Dashboard App",
+    "applications": [
+      "Off-grid cabins and homes",
+      "Campervan and boat solar",
+      "Solar battery banks",
+      "Small workshop power systems"
+    ],
+    "advantages": [
+      "High power at low cost",
+      "Wireless monitoring",
+      "Fully customisable",
+      "Educational depth"
+    ],
+    "limitations": [
+      "High power demands careful safety design",
+      "Requires PCB layout experience",
+      "Thermal management is critical"
+    ],
+    "future_scope": [
+      "Multiple-input MPPT tracking",
+      "CAN bus battery communication",
+      "Grid-hybrid integration",
+      "Cloud analytics"
+    ],
+    "conclusion": "The DIY 1 kW ESP32 MPPT Solar Charge Controller project shows how core electrical engineering principles can be turned into a working, testable prototype. Building and measuring it gives hands-on experience with design calculations, safe wiring practice, sensing, control and performance validation, and it provides a solid base for further extension.",
+    "reference": "https://www.instructables.com/DIY-1kW-MPPT-Solar-Charge-Controller/",
+    "also_in": [
+      "hardware"
+    ]
+  },
+  {
+    "product_name": "Automatic Solar Tracker",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "A dual-axis or single-axis tracker that keeps a solar panel facing the sun to increase energy output.",
+    "tech": "Arduino, LDR Sensors, Servo/Stepper Motor, Solar Panel, Control Logic",
+    "abstract": "The Automatic Solar Tracker uses light-dependent resistors to sense the direction of maximum sunlight and drives a motor to orient the panel accordingly. By keeping the panel perpendicular to the sun, energy capture rises compared with a fixed panel. The project combines sensing, closed-loop control, mechanical design and measurement of the actual gain.",
+    "keywords": [
+      "Solar Tracker",
+      "LDR",
+      "Servo Motor",
+      "Arduino",
+      "Solar Panel",
+      "Renewable Energy",
+      "Dual Axis",
+      "Control System"
+    ],
+    "project_description": "Light sensors arranged around a divider compare illumination on each side. The microcontroller reads the differences and moves servo or stepper motors until they balance. Dead-band logic prevents constant hunting, and limit switches protect the mechanics. Logging voltage from tracked and fixed panels side by side quantifies the improvement.",
+    "project_features": [
+      "Sun-seeking control using LDR pairs",
+      "Single or dual-axis motion",
+      "Dead-band to avoid jitter",
+      "Limit switches for safety",
+      "Night-time return-to-east routine",
+      "Comparative energy logging"
+    ],
+    "hardware_components": "Arduino Uno, 4 LDRs, Servo Motors or Stepper with Driver, Solar Panel, Battery, Frame and Mounting Hardware, Limit Switches, Voltage Sensor",
+    "software_components": "Arduino IDE, Servo/Stepper Libraries",
+    "applications": [
+      "Residential solar systems",
+      "Solar water heating",
+      "Research on PV efficiency",
+      "Educational renewable energy demos"
+    ],
+    "advantages": [
+      "Higher daily energy yield",
+      "Simple low-cost control",
+      "Good mechanical-electrical integration"
+    ],
+    "limitations": [
+      "Motors consume some energy",
+      "Moving parts need maintenance",
+      "Wind load on the structure"
+    ],
+    "future_scope": [
+      "Astronomical (time-based) tracking",
+      "Wind stow protection",
+      "IoT performance monitoring",
+      "Weather-adaptive control"
+    ],
+    "conclusion": "The Automatic Solar Tracker project shows how core electrical engineering principles can be turned into a working, testable prototype. Building and measuring it gives hands-on experience with design calculations, safe wiring practice, sensing, control and performance validation, and it provides a solid base for further extension.",
+    "reference": "https://www.skyfilabs.com/final-year-projects-for-electrical-eee-engineering-students",
+    "also_in": [
+      "hardware"
+    ]
+  },
+  {
+    "product_name": "Solar UPS with Automatic Changeover",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "An uninterruptible power supply that charges from solar and switches to battery backup automatically when the grid fails.",
+    "tech": "Solar PV, Battery, Inverter, Relay Changeover, Microcontroller",
+    "abstract": "This project builds a small UPS that prefers solar energy, uses the grid when solar is low, and falls back to a battery inverter during outages. A microcontroller monitors sources and performs the changeover with minimal interruption, teaching power-source management and battery protection.",
+    "keywords": [
+      "Solar UPS",
+      "Inverter",
+      "Battery Backup",
+      "Changeover",
+      "Renewable",
+      "Charge Controller",
+      "Microcontroller",
+      "Power Management"
+    ],
+    "project_description": "The system includes a charge controller for the panel, a battery bank, an inverter to supply AC loads, and a relay-based transfer switch. Firmware reads source voltages and battery state, selects the best source, and avoids deep discharge with a low-voltage cutoff. Status LEDs or an LCD show the active source and battery level.",
+    "project_features": [
+      "Automatic source selection",
+      "Solar charging with protection",
+      "Battery low-voltage cutoff",
+      "Fast relay changeover",
+      "Status display",
+      "Overload protection"
+    ],
+    "hardware_components": "Solar Panel, Charge Controller, 12V Battery, Inverter, Relays, Arduino, Voltage Sensors, LCD, Fuses",
+    "software_components": "Arduino IDE, Simple State-Machine Firmware",
+    "applications": [
+      "Home backup power",
+      "Small shops",
+      "Remote telecom nodes",
+      "Emergency lighting"
+    ],
+    "advantages": [
+      "Reduces grid use",
+      "Backup during outages",
+      "Teaches power management"
+    ],
+    "limitations": [
+      "Relay switching causes brief interruption",
+      "Limited battery capacity",
+      "Inverter efficiency losses"
+    ],
+    "future_scope": [
+      "Solid-state static transfer switch",
+      "Smart scheduling with IoT",
+      "Lithium battery with BMS",
+      "Grid-tie export"
+    ],
+    "conclusion": "The Solar UPS with Automatic Changeover project shows how core electrical engineering principles can be turned into a working, testable prototype. Building and measuring it gives hands-on experience with design calculations, safe wiring practice, sensing, control and performance validation, and it provides a solid base for further extension.",
+    "reference": "https://www.electronicsforu.com/electronics-projects/eee-projects-ideas",
+    "also_in": []
+  },
+  {
+    "product_name": "Solar Water Pumping System",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "A PV-powered motor pump for irrigation with controller and simulation-backed design.",
+    "tech": "Solar PV, DC Motor Pump, Motor Controller, MATLAB/Simulink (optional)",
+    "abstract": "The project designs a pump system driven directly by solar panels so farmers can irrigate without grid or diesel power. It covers sizing the array and pump, motor control and optional simulation, and demonstrates water flow versus sunlight.",
+    "keywords": [
+      "Solar Pump",
+      "Irrigation",
+      "PV",
+      "Motor Drive",
+      "Renewable Energy",
+      "Water",
+      "MPPT",
+      "Agriculture"
+    ],
+    "project_description": "A PV array feeds a motor drive that runs a DC or BLDC pump. A controller adjusts speed to available sunlight and protects against dry running using a float or flow sensor. Simulation in MATLAB helps size the array and predict daily water output before building the hardware.",
+    "project_features": [
+      "Direct PV-driven pumping",
+      "Speed adjustment with sunlight",
+      "Dry-run protection",
+      "Optional MPPT",
+      "Water tank level control",
+      "Performance logging"
+    ],
+    "hardware_components": "Solar Panels, DC/BLDC Pump, Motor Controller, MPPT Module, Float Switch, Water Tank, Pipes, Arduino",
+    "software_components": "Arduino IDE, MATLAB/Simulink (optional)",
+    "applications": [
+      "Irrigation",
+      "Livestock watering",
+      "Village water supply",
+      "Gardens"
+    ],
+    "advantages": [
+      "No fuel or grid needed",
+      "Low running cost",
+      "Works when sun is strongest (when water is needed)"
+    ],
+    "limitations": [
+      "No pumping at night without storage",
+      "Initial panel cost",
+      "Output varies with weather"
+    ],
+    "future_scope": [
+      "Battery-assisted operation",
+      "IoT soil-moisture control",
+      "AC pump with solar inverter",
+      "Remote monitoring"
+    ],
+    "conclusion": "The Solar Water Pumping System project shows how core electrical engineering principles can be turned into a working, testable prototype. Building and measuring it gives hands-on experience with design calculations, safe wiring practice, sensing, control and performance validation, and it provides a solid base for further extension.",
+    "reference": "https://www.projectiumresearch.com/2026/03/50-electrical-engineering-project-ideas.html",
+    "also_in": []
+  },
+  {
+    "product_name": "Hybrid Wind-Solar Power Generator",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "A hybrid renewable source that combines wind and solar to give a steadier supply for small loads.",
+    "tech": "Solar PV, Wind Turbine, Charge Controller, Battery, Microcontroller",
+    "abstract": "Wind and solar often complement each other across day and season. This project combines a small wind turbine and PV panel into one battery-backed system with intelligent charge management and monitoring to show the benefit of hybridisation.",
+    "keywords": [
+      "Hybrid Energy",
+      "Wind",
+      "Solar",
+      "Renewable",
+      "Off-Grid",
+      "Battery",
+      "Charge Controller",
+      "Microgrid"
+    ],
+    "project_description": "Both sources feed a hybrid charge controller that charges a common battery while a microcontroller logs voltage and current of each source. A dump load protects against over-voltage in strong wind. The data show when each source contributes, demonstrating more consistent supply than either alone.",
+    "project_features": [
+      "Dual-source charging",
+      "Dump-load over-voltage protection",
+      "Per-source monitoring",
+      "Battery state display",
+      "Data logging",
+      "Inverter output for AC loads"
+    ],
+    "hardware_components": "Small Wind Turbine, Solar Panel, Hybrid Charge Controller, Battery, Dump Load, Current and Voltage Sensors, Arduino, Inverter",
+    "software_components": "Arduino IDE, Data-Logging Scripts",
+    "applications": [
+      "Rural electrification",
+      "Street lighting",
+      "Telecom towers",
+      "Research labs"
+    ],
+    "advantages": [
+      "More reliable generation",
+      "Better battery utilisation",
+      "Educational value"
+    ],
+    "limitations": [
+      "Wind turbine noise and siting needs",
+      "Higher initial cost",
+      "Complex control tuning"
+    ],
+    "future_scope": [
+      "MPPT for both sources",
+      "Forecast-based control",
+      "Remote monitoring",
+      "Grid-tie operation"
+    ],
+    "conclusion": "The Hybrid Wind-Solar Power Generator project shows how core electrical engineering principles can be turned into a working, testable prototype. Building and measuring it gives hands-on experience with design calculations, safe wiring practice, sensing, control and performance validation, and it provides a solid base for further extension.",
+    "reference": "https://powerintegrated.in/renewable-energy-projects/",
+    "also_in": []
+  },
+  {
+    "product_name": "Microgrid Energy Manager (Islanded / Grid-Connected)",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "A controller that switches a microgrid between islanded and grid-connected modes while balancing loads.",
+    "tech": "Microgrid, Energy Management, Microcontroller, Relays/Contactors, Battery, Solar PV",
+    "abstract": "This project simulates or builds a small microgrid with solar, battery and loads. A controller detects grid availability and moves between connected and islanded modes, prioritising critical loads and protecting the battery. It demonstrates modern distributed power system concepts.",
+    "keywords": [
+      "Microgrid",
+      "Energy Management",
+      "Islanded Mode",
+      "Smart Grid",
+      "Solar",
+      "Battery",
+      "Load Shedding",
+      "Control"
+    ],
+    "project_description": "A supervisory controller reads source and battery states, decides operating mode and sheds non-critical loads when power is scarce. Transfers use contactors with interlocks. Logic can be prototyped in Simulink first and then implemented on hardware with a microcontroller and power supplies emulating sources.",
+    "project_features": [
+      "Grid-connected and islanded modes",
+      "Automatic mode transfer",
+      "Critical and non-critical load priorities",
+      "Battery state-of-charge management",
+      "Monitoring dashboard",
+      "Simulation-first design"
+    ],
+    "hardware_components": "Microcontroller, Contactors/Relays, Solar Source or Emulator, Battery Pack, Current/Voltage Sensors, Loads, Display",
+    "software_components": "Arduino IDE or Python, MATLAB/Simulink, Dashboard Tool",
+    "applications": [
+      "Campus and hostel microgrids",
+      "Hospitals and critical loads",
+      "Remote villages",
+      "Research testbeds"
+    ],
+    "advantages": [
+      "Resilient supply",
+      "Better renewable use",
+      "Teaches smart-grid concepts"
+    ],
+    "limitations": [
+      "Needs careful protection design",
+      "Real synchronisation is complex",
+      "Prototype is small scale"
+    ],
+    "future_scope": [
+      "Droop control of inverters",
+      "Hardware-in-the-loop tests",
+      "Forecast-based scheduling",
+      "Peer-to-peer trading"
+    ],
+    "conclusion": "The Microgrid Energy Manager (Islanded / Grid-Connected) project shows how core electrical engineering principles can be turned into a working, testable prototype. Building and measuring it gives hands-on experience with design calculations, safe wiring practice, sensing, control and performance validation, and it provides a solid base for further extension.",
+    "reference": "https://www.projectiumresearch.com/2026/03/50-electrical-engineering-project-ideas.html",
+    "also_in": [
+      "hardware"
+    ]
+  },
+  {
+    "product_name": "Sine Wave Inverter with PIC and SG3524",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "A pure sine wave inverter built around SG3524 PWM and a PIC microcontroller.",
+    "tech": "PIC Microcontroller, SG3524, MOSFETs, SPWM, Transformer",
+    "abstract": "The project builds a DC-to-AC inverter that produces a clean sine output using sinusoidal PWM. It covers switching, filtering, transformer use and protections, and lets students examine waveform quality and efficiency.",
+    "keywords": [
+      "Inverter",
+      "Sine Wave",
+      "SPWM",
+      "PIC",
+      "SG3524",
+      "MOSFET",
+      "Power Electronics",
+      "DC-AC"
+    ],
+    "project_description": "A PIC generates a sine-weighted PWM pattern that drives a MOSFET H-bridge or push-pull stage with a step-up transformer. An LC filter smooths the output. Feedback and protection circuits limit overload and low battery. Measurements of THD and efficiency at different loads complete the study.",
+    "project_features": [
+      "Sinusoidal PWM generation",
+      "Step-up transformer output",
+      "LC output filter",
+      "Overload and low-battery protection",
+      "Waveform and THD measurement",
+      "Efficiency test under load"
+    ],
+    "hardware_components": "PIC Microcontroller, SG3524, Power MOSFETs, Gate Drivers, Step-Up Transformer, LC Filter, 12V Battery, Heat Sink, Protection Circuit",
+    "software_components": "MPLAB X, XC8 Compiler, Proteus Simulation",
+    "applications": [
+      "Home backup inverters",
+      "Solar systems",
+      "Portable power",
+      "Power electronics labs"
+    ],
+    "advantages": [
+      "Clean sine output",
+      "Low-cost components",
+      "Good learning value"
+    ],
+    "limitations": [
+      "Needs careful transformer design",
+      "Switching losses",
+      "Requires protection tuning"
+    ],
+    "future_scope": [
+      "Closed-loop voltage regulation",
+      "Higher power stage",
+      "Grid-synchronised version",
+      "Digital monitoring"
+    ],
+    "conclusion": "The Sine Wave Inverter with PIC and SG3524 project shows how core electrical engineering principles can be turned into a working, testable prototype. Building and measuring it gives hands-on experience with design calculations, safe wiring practice, sensing, control and performance validation, and it provides a solid base for further extension.",
+    "reference": "https://microcontrollerslab.com/power-electronics-projects/",
+    "also_in": []
+  },
+  {
+    "product_name": "Three-Phase Sine Inverter with Arduino",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "An Arduino-generated three-phase SPWM inverter that can drive a small induction motor.",
+    "tech": "Arduino, SPWM, Three-Phase Bridge, IGBT/MOSFET Driver Modules, Induction Motor",
+    "abstract": "This project generates three sine-referenced PWM signals 120 degrees apart to drive a three-phase inverter bridge. It shows how a variable-frequency drive creates a rotating field and lets students run a small motor at adjustable speed.",
+    "keywords": [
+      "Three-Phase Inverter",
+      "SPWM",
+      "Arduino",
+      "Induction Motor",
+      "VFD",
+      "V/f Control",
+      "Power Electronics",
+      "Motor Drive"
+    ],
+    "project_description": "Timer hardware on the Arduino produces phase-shifted PWM with dead-time insertion. Gate drivers switch a three-phase bridge from a DC bus. A potentiometer sets frequency and voltage following a V/f ratio. Current sensing adds overload protection and waveform capture confirms phase relationships.",
+    "project_features": [
+      "Three-phase SPWM generation",
+      "Dead-time insertion",
+      "Adjustable frequency with V/f ratio",
+      "Overcurrent protection",
+      "Small induction motor drive",
+      "Oscilloscope verification of phases"
+    ],
+    "hardware_components": "Arduino, Three-Phase Inverter Module or MOSFET Bridge, Gate Drivers, DC Supply, Small Induction Motor, Current Sensor, Potentiometer, Heat Sink",
+    "software_components": "Arduino IDE, Timer Register Code, Oscilloscope",
+    "applications": [
+      "Variable-speed motor drives",
+      "Teaching three-phase systems",
+      "Small fans and pumps",
+      "Research prototypes"
+    ],
+    "advantages": [
+      "Low-cost drive prototype",
+      "Clear view of three-phase generation",
+      "Adjustable speed"
+    ],
+    "limitations": [
+      "Limited to low power",
+      "Arduino timing limits resolution",
+      "Needs proper protection"
+    ],
+    "future_scope": [
+      "Closed-loop speed control",
+      "Space-vector PWM",
+      "STM32 version",
+      "Regenerative braking"
+    ],
+    "conclusion": "The Three-Phase Sine Inverter with Arduino project shows how core electrical engineering principles can be turned into a working, testable prototype. Building and measuring it gives hands-on experience with design calculations, safe wiring practice, sensing, control and performance validation, and it provides a solid base for further extension.",
+    "reference": "https://microcontrollerslab.com/power-electronics-projects/",
+    "also_in": [
+      "hardware"
+    ]
+  },
+  {
+    "product_name": "SimpleFOC BLDC Servo Drive",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "A torque, speed and position controlled BLDC servo built with the open-source SimpleFOC library.",
+    "tech": "SimpleFOC, BLDC Motor, Magnetic Encoder, Field-Oriented Control, Arduino/STM32",
+    "abstract": "This project implements field-oriented control of a BLDC motor using the SimpleFOC library and a low-cost driver board. It achieves smooth torque, velocity and position control and shows the modern control method used in robotics and EVs.",
+    "keywords": [
+      "FOC",
+      "BLDC",
+      "SimpleFOC",
+      "Servo",
+      "Motor Control",
+      "Encoder",
+      "Robotics",
+      "Field Oriented Control"
+    ],
+    "project_description": "A gimbal or BLDC motor with a magnetic encoder is driven by a SimpleFOC shield or mini driver. The library performs the Clarke and Park transformations and runs control loops. Students tune PID loops for torque, velocity and angle modes and compare with six-step commutation.",
+    "project_features": [
+      "Field-oriented control of BLDC",
+      "Torque, velocity and angle modes",
+      "Magnetic encoder feedback",
+      "Serial commander tuning",
+      "Open-source hardware options",
+      "Smooth low-speed operation"
+    ],
+    "hardware_components": "SimpleFOC Shield or Mini Driver, BLDC Motor, AS5600/AS5048 Encoder, Arduino or STM32 Board, 12-24V Supply, Current Sensing (optional)",
+    "software_components": "Arduino IDE/PlatformIO, SimpleFOC Library, Commander Serial Tool",
+    "applications": [
+      "Robotic joints and arms",
+      "Camera gimbals",
+      "Haptic devices",
+      "EV motor control learning"
+    ],
+    "advantages": [
+      "Smooth precise control",
+      "Open-source and documented",
+      "Transferable FOC skills"
+    ],
+    "limitations": [
+      "Needs tuning",
+      "Low current ratings on hobby boards",
+      "Encoder alignment needed"
+    ],
+    "future_scope": [
+      "Higher-current PowerShield",
+      "Current-sense torque control",
+      "CAN bus joints",
+      "Multi-axis robot arm"
+    ],
+    "conclusion": "The SimpleFOC BLDC Servo Drive project shows how core electrical engineering principles can be turned into a working, testable prototype. Building and measuring it gives hands-on experience with design calculations, safe wiring practice, sensing, control and performance validation, and it provides a solid base for further extension.",
+    "reference": "https://docs.simplefoc.com/",
+    "also_in": [
+      "hardware"
+    ]
+  },
+  {
+    "product_name": "Soft Starter for Three-Phase Induction Motor",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "A thyristor-based soft starter that limits inrush current and mechanical shock when starting a motor.",
+    "tech": "PIC Microcontroller, Thyristors/TRIAC, Zero-Cross Detection, Three-Phase Induction Motor",
+    "abstract": "Direct-on-line starting causes high inrush current and mechanical stress. This project builds a soft starter that gradually raises motor voltage by controlling thyristor firing angles, reducing current spikes and protecting equipment.",
+    "keywords": [
+      "Soft Starter",
+      "Induction Motor",
+      "Thyristor",
+      "PIC",
+      "Inrush Current",
+      "Phase Control",
+      "Motor Protection",
+      "Power Electronics"
+    ],
+    "project_description": "Zero-crossing detectors synchronise the microcontroller with mains. Firing angles ramp from late to early over a set time, increasing the RMS voltage applied to the motor. Current sensing compares starting current with and without the soft starter, and a bypass contactor engages after the ramp.",
+    "project_features": [
+      "Adjustable ramp-up time",
+      "Phase-angle firing control",
+      "Zero-cross synchronisation",
+      "Bypass contactor after ramp",
+      "Inrush current comparison",
+      "Overcurrent trip"
+    ],
+    "hardware_components": "PIC Microcontroller, Thyristors/SCRs, Zero-Cross Circuit, Opto-Isolated Drivers, Current Transformers, Contactor, Induction Motor",
+    "software_components": "MPLAB X, XC8, Proteus",
+    "applications": [
+      "Pumps and fans",
+      "Conveyors",
+      "Compressors",
+      "Motor-drive training"
+    ],
+    "advantages": [
+      "Lower starting current",
+      "Less mechanical stress",
+      "Extends motor life"
+    ],
+    "limitations": [
+      "Harmonics from phase control",
+      "Needs isolation and safety care",
+      "No speed control"
+    ],
+    "future_scope": [
+      "Closed-loop current limiting",
+      "Soft stop",
+      "IoT monitoring",
+      "Combined with VFD"
+    ],
+    "conclusion": "The Soft Starter for Three-Phase Induction Motor project shows how core electrical engineering principles can be turned into a working, testable prototype. Building and measuring it gives hands-on experience with design calculations, safe wiring practice, sensing, control and performance validation, and it provides a solid base for further extension.",
+    "reference": "https://microcontrollerslab.com/power-electronics-projects/",
+    "also_in": []
+  },
+  {
+    "product_name": "Regenerative Braking E-Bike with BMS",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "An e-bike that recovers braking energy into its battery while respecting battery-management limits.",
+    "tech": "BLDC Hub Motor, Motor Controller, Battery Management System, Regenerative Braking",
+    "abstract": "The project adds regenerative braking to an electric bike so kinetic energy is returned to the battery during deceleration. A BMS monitors cell voltages and limits regenerative current to safe values, demonstrating energy recovery and battery protection.",
+    "keywords": [
+      "Regenerative Braking",
+      "E-Bike",
+      "BMS",
+      "BLDC",
+      "EV",
+      "Energy Recovery",
+      "Battery",
+      "Motor Controller"
+    ],
+    "project_description": "When the brake lever is pulled, the motor controller switches the motor into generator mode and feeds current back to the pack. The BMS reports state of charge and allowed charge current so the controller does not exceed cell limits. Logging speed, current and energy before and after quantifies range improvement.",
+    "project_features": [
+      "Regenerative braking control",
+      "BMS charge-current limiting",
+      "Brake-lever sensing",
+      "Energy and range logging",
+      "Cell voltage monitoring",
+      "Safety cut-off"
+    ],
+    "hardware_components": "BLDC Hub Motor, Regen-Capable Controller, Li-ion Battery Pack with BMS, Brake Sensors, Current Sensor, Microcontroller Logger, E-Bike Frame",
+    "software_components": "Controller Configuration Tool, Arduino/ESP32 Logger Firmware",
+    "applications": [
+      "Electric two-wheelers",
+      "Scooters and carts",
+      "Energy-recovery research",
+      "EV education"
+    ],
+    "advantages": [
+      "Extends range",
+      "Reduces brake wear",
+      "Teaches EV energy flows"
+    ],
+    "limitations": [
+      "Little regen at low speed or full battery",
+      "Needs BMS compatibility",
+      "Tuning needed for feel"
+    ],
+    "future_scope": [
+      "Supercapacitor buffer",
+      "Blended braking",
+      "Wireless BMS",
+      "Range prediction app"
+    ],
+    "conclusion": "The Regenerative Braking E-Bike with BMS project shows how core electrical engineering principles can be turned into a working, testable prototype. Building and measuring it gives hands-on experience with design calculations, safe wiring practice, sensing, control and performance validation, and it provides a solid base for further extension.",
+    "reference": "https://zenodo.org/records/20621627",
+    "also_in": []
+  },
+  {
+    "product_name": "Wireless BMS for EV Battery Packs",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "A battery management prototype where cell sensor nodes talk to the master over short-range radio instead of wiring harnesses.",
+    "tech": "Battery Management, BLE/Wireless Communication, Cell Monitoring, Microcontroller",
+    "abstract": "Traditional BMS architectures use many wires between cells and the controller. This project prototypes wireless cell-monitoring nodes that report voltage and temperature to a master unit, reducing harness complexity and enabling flexible pack layouts.",
+    "keywords": [
+      "Wireless BMS",
+      "Battery Management",
+      "EV",
+      "BLE",
+      "Cell Monitoring",
+      "Li-ion",
+      "Battery Pack",
+      "Balancing"
+    ],
+    "project_description": "Each node measures a cell or module voltage and temperature and sends data over BLE or another short-range link. The master aggregates data, estimates state of charge, raises alarms and commands balancing. Tests evaluate latency, reliability and accuracy against wired measurement.",
+    "project_features": [
+      "Wireless cell sensor nodes",
+      "Voltage and temperature reporting",
+      "Master aggregation and alarms",
+      "State-of-charge estimate",
+      "Balancing command",
+      "Wired versus wireless comparison"
+    ],
+    "hardware_components": "Microcontroller Nodes with BLE (ESP32/nRF), Cell Voltage Measurement ICs or ADC, Thermistors, Li-ion Cells, Balancing Resistors, Master Board, Display",
+    "software_components": "Arduino IDE or ESP-IDF, BLE Stack, Dashboard",
+    "applications": [
+      "EV packs",
+      "Energy storage systems",
+      "E-bikes",
+      "Battery research"
+    ],
+    "advantages": [
+      "Less wiring",
+      "Flexible pack design",
+      "Modern BMS concept"
+    ],
+    "limitations": [
+      "Wireless reliability and security challenges",
+      "Node power use",
+      "Latency must be managed"
+    ],
+    "future_scope": [
+      "Secure encrypted links",
+      "Cloud health analytics",
+      "Fault prediction with ML",
+      "Automotive-grade standards"
+    ],
+    "conclusion": "The Wireless BMS for EV Battery Packs project shows how core electrical engineering principles can be turned into a working, testable prototype. Building and measuring it gives hands-on experience with design calculations, safe wiring practice, sensing, control and performance validation, and it provides a solid base for further extension.",
+    "reference": "https://www.srmtech.com/knowledge-base/blogs/next-generation-battery-management-systems-for-electric-vehicles/",
+    "also_in": [
+      "hardware"
+    ]
+  },
+  {
+    "product_name": "DIY Qi Wireless Charging Pad",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "A Qi-standard wireless charger pad built from a transmitter module and a wound coil.",
+    "tech": "Qi Wireless Charging, Inductive Coupling, Transmitter Module, Coil Winding",
+    "abstract": "This project builds a wireless phone-charging pad using a Qi transmitter module and a coil, then measures efficiency and alignment sensitivity. It teaches inductive power transfer and standard compliance.",
+    "keywords": [
+      "Qi",
+      "Wireless Charging",
+      "Inductive Power",
+      "Coil",
+      "Transmitter",
+      "Contactless",
+      "Charging Pad",
+      "Resonance"
+    ],
+    "project_description": "A transmitter IC drives a coil at about 100-200 kHz and communicates with a receiver via load modulation. Students wind or select a coil, assemble the module with a regulated supply, and measure charging current at different coil distances and misalignments.",
+    "project_features": [
+      "Qi-compatible transmission",
+      "Custom wound or selected coil",
+      "Efficiency versus distance test",
+      "Alignment tolerance test",
+      "Foreign-object awareness",
+      "LED charge indicator"
+    ],
+    "hardware_components": "Qi Transmitter Module, Transmitter Coil, 5V 2A Supply, Qi Receiver Coil, Ferrite Sheet, LEDs, Enclosure",
+    "software_components": "None required (module based); optional logger firmware",
+    "applications": [
+      "Phone charging pads",
+      "Furniture integration",
+      "Wearable charging",
+      "Teaching inductive coupling"
+    ],
+    "advantages": [
+      "Contactless charging",
+      "Easy build",
+      "Clear demonstration of induction"
+    ],
+    "limitations": [
+      "Lower efficiency than wired",
+      "Alignment sensitive",
+      "Heat in misalignment"
+    ],
+    "future_scope": [
+      "Higher-power Qi",
+      "Multi-coil free positioning",
+      "Efficiency optimisation",
+      "Through-surface charging"
+    ],
+    "conclusion": "The DIY Qi Wireless Charging Pad project shows how core electrical engineering principles can be turned into a working, testable prototype. Building and measuring it gives hands-on experience with design calculations, safe wiring practice, sensing, control and performance validation, and it provides a solid base for further extension.",
+    "reference": "https://zbotic.in/wireless-charging-module-qi-build-a-charging-pad-project/",
+    "also_in": []
+  },
+  {
+    "product_name": "ZVS Royer Wireless Power Transmitter",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "A resonant push-pull oscillator that wirelessly lights a lamp or powers a small load across an air gap.",
+    "tech": "ZVS Oscillator, Royer Circuit, Resonant Coils, MOSFETs",
+    "abstract": "The ZVS Royer oscillator creates a high-frequency resonant drive for a transmitting coil. A tuned receiver coil collects the energy and lights an LED bulb, illustrating resonant inductive coupling and zero-voltage switching.",
+    "keywords": [
+      "ZVS",
+      "Royer Oscillator",
+      "Wireless Power",
+      "Resonant",
+      "MOSFET",
+      "Induction",
+      "Coil",
+      "Energy Transfer"
+    ],
+    "project_description": "A self-oscillating push-pull MOSFET stage drives a tank formed by a coil and capacitor. The receiver has a tuned coil with rectifier. Students measure lamp brightness and power versus distance, and examine how tuning affects transfer.",
+    "project_features": [
+      "Self-oscillating ZVS driver",
+      "Tuned transmitter and receiver coils",
+      "Distance versus power measurement",
+      "LED lamp demonstration",
+      "Low switching loss",
+      "Simple part count"
+    ],
+    "hardware_components": "MOSFETs (IRFP250 style), Chokes, Resonant Capacitors, Copper Coils, Fast Diodes, Zener Clamps, DC Supply, LED Bulb, Heat Sink",
+    "software_components": "None (analog design); optional oscilloscope analysis",
+    "applications": [
+      "Teaching resonance",
+      "Wireless power demos",
+      "Induction heating basics",
+      "Science fairs"
+    ],
+    "advantages": [
+      "Simple and striking demo",
+      "Efficient soft switching",
+      "Low cost"
+    ],
+    "limitations": [
+      "Power decays quickly with distance",
+      "Needs heat sinking",
+      "EMI considerations"
+    ],
+    "future_scope": [
+      "Regulated output",
+      "Coil optimisation",
+      "Efficiency metering",
+      "Foreign-object detection"
+    ],
+    "conclusion": "The ZVS Royer Wireless Power Transmitter project shows how core electrical engineering principles can be turned into a working, testable prototype. Building and measuring it gives hands-on experience with design calculations, safe wiring practice, sensing, control and performance validation, and it provides a solid base for further extension.",
+    "reference": "https://www.hackster.io/electroniclovers/diy-wireless-power-transmission-system-4c0f94",
+    "also_in": []
+  },
+  {
+    "product_name": "ESP32 Power Monitor with Automatic Power Factor Correction",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "An ESP32 power-quality meter that measures power factor and switches capacitors to correct it.",
+    "tech": "ESP32, ATM90E36A/CT Sensors, Capacitor Bank, Relays, Blynk/Dashboard",
+    "abstract": "The project measures voltage, current, power factor, frequency and waveform metrics on an ESP32, then automatically switches a capacitor bank to improve poor power factor. Cloud dashboards display readings and savings.",
+    "keywords": [
+      "Power Factor Correction",
+      "ESP32",
+      "Power Quality",
+      "Capacitor Bank",
+      "Reactive Power",
+      "Energy Monitoring",
+      "IoT",
+      "Harmonics"
+    ],
+    "project_description": "Phase-accurate measurement is essential for power factor, so a metering IC or synchronous sampling is used. Firmware computes reactive power and selects the number of capacitor steps required. Zero-voltage switching of relays or thyristors avoids transients. Logs show PF before and after correction.",
+    "project_features": [
+      "Real-time power quality metrics",
+      "Automatic capacitor bank switching",
+      "Zero-voltage switching",
+      "Cloud dashboard",
+      "Before and after PF logging",
+      "Threshold alerts"
+    ],
+    "hardware_components": "ESP32, Metering IC or Voltage/Current Sensors, Capacitor Bank (multiple steps), Relays or Thyristor Switches, Zero-Cross Detector, Enclosure",
+    "software_components": "Arduino IDE, Blynk or Adafruit IO, Metering Libraries",
+    "applications": [
+      "Factories with inductive loads",
+      "Commercial buildings",
+      "Workshops",
+      "Power quality labs"
+    ],
+    "advantages": [
+      "Lower reactive power charges",
+      "Improved efficiency",
+      "Live visibility"
+    ],
+    "limitations": [
+      "Capacitor switching needs care",
+      "Mains safety",
+      "Sizing must match load"
+    ],
+    "future_scope": [
+      "Harmonic filtering",
+      "Predictive switching",
+      "Multi-phase support",
+      "Utility billing integration"
+    ],
+    "conclusion": "The ESP32 Power Monitor with Automatic Power Factor Correction project shows how core electrical engineering principles can be turned into a working, testable prototype. Building and measuring it gives hands-on experience with design calculations, safe wiring practice, sensing, control and performance validation, and it provides a solid base for further extension.",
+    "reference": "https://github.com/kumareshan3010/esp32-smart-power-monitor",
+    "also_in": [
+      "hardware"
+    ]
+  },
+  {
+    "product_name": "NILM Appliance Identifier from Harmonic Signatures",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "A non-intrusive load monitor that identifies appliances from the electrical signature of the whole-house current.",
+    "tech": "NILM, Harmonics, ESP32/ATM90E36A, Signal Processing, Machine Learning",
+    "abstract": "Instead of metering every appliance, NILM infers which devices are running from one measurement point. This project captures current harmonics and uses classification to identify appliances and estimate their energy use.",
+    "keywords": [
+      "NILM",
+      "Harmonics",
+      "Appliance Detection",
+      "Signal Processing",
+      "Machine Learning",
+      "Energy",
+      "ESP32",
+      "Smart Meter"
+    ],
+    "project_description": "A metering chip samples voltage and current at high rate. Features such as harmonic magnitudes, active and reactive power steps are extracted. A classifier trained on labelled events identifies appliance switching. Results are logged with per-appliance energy estimates.",
+    "project_features": [
+      "Single-point measurement",
+      "Harmonic feature extraction",
+      "Event detection",
+      "Appliance classification",
+      "Per-appliance energy estimates",
+      "Dataset logging"
+    ],
+    "hardware_components": "ESP32, ATM90E36A Metering IC, CT Sensors, Voltage Transformer, Logging PC or SD Card",
+    "software_components": "Arduino/ESP-IDF, Python, scikit-learn, Pandas",
+    "applications": [
+      "Home energy insights",
+      "Smart building analytics",
+      "Energy research",
+      "Demand-response"
+    ],
+    "advantages": [
+      "No per-appliance sensors",
+      "Rich energy insights",
+      "Research-level skills"
+    ],
+    "limitations": [
+      "Hard with similar loads",
+      "Needs training data",
+      "Accuracy varies"
+    ],
+    "future_scope": [
+      "Deep-learning classifiers",
+      "Edge inference on ESP32",
+      "Public dataset benchmarking",
+      "Fault detection"
+    ],
+    "conclusion": "The NILM Appliance Identifier from Harmonic Signatures project shows how core electrical engineering principles can be turned into a working, testable prototype. Building and measuring it gives hands-on experience with design calculations, safe wiring practice, sensing, control and performance validation, and it provides a solid base for further extension.",
+    "reference": "https://www.mdpi.com/1424-8220/25/15/4601",
+    "also_in": [
+      "hardware"
+    ]
+  },
+  {
+    "product_name": "LoRa-Based Transformer Health Monitoring",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "A long-range IoT monitor for distribution transformer load current, oil temperature and humidity.",
+    "tech": "LoRa, Arduino/ESP32, CT Sensor, Temperature and Humidity Sensors, IoT Dashboard",
+    "abstract": "Distribution transformers often fail without warning. This project monitors load current, winding or oil temperature and humidity and sends alerts over LoRa to a gateway and dashboard for remote diagnosis.",
+    "keywords": [
+      "Transformer Monitoring",
+      "LoRa",
+      "IoT",
+      "Predictive Maintenance",
+      "Sensors",
+      "Distribution",
+      "Alerts",
+      "Utility"
+    ],
+    "project_description": "Sensors at the transformer feed a microcontroller that packages readings and transmits over LoRa. A gateway forwards data to a cloud dashboard. Thresholds for overload and overtemperature trigger alerts. Low-power design lets the node run for long periods.",
+    "project_features": [
+      "Load current monitoring",
+      "Oil and ambient temperature sensing",
+      "Humidity sensing",
+      "LoRa long-range links",
+      "Threshold alerts",
+      "Cloud dashboard"
+    ],
+    "hardware_components": "ESP32 or Arduino, LoRa Module (SX1276), CT Sensor, DS18B20 Temperature Sensor, DHT22, Power Supply, Weatherproof Enclosure, LoRa Gateway",
+    "software_components": "Arduino IDE, LoRa Library, MQTT/Cloud Dashboard",
+    "applications": [
+      "Utility transformer monitoring",
+      "Industrial substations",
+      "Rural distribution",
+      "Predictive maintenance"
+    ],
+    "advantages": [
+      "Early fault warning",
+      "Long-range low-power links",
+      "Reduces inspection trips"
+    ],
+    "limitations": [
+      "LoRa has low data rate",
+      "Sensor placement challenges",
+      "Requires gateway infrastructure"
+    ],
+    "future_scope": [
+      "Dissolved-gas sensing",
+      "ML failure prediction",
+      "Solar-powered node",
+      "GIS mapping"
+    ],
+    "conclusion": "The LoRa-Based Transformer Health Monitoring project shows how core electrical engineering principles can be turned into a working, testable prototype. Building and measuring it gives hands-on experience with design calculations, safe wiring practice, sensing, control and performance validation, and it provides a solid base for further extension.",
+    "reference": "https://www.researchgate.net/publication/389707415_IoT_based_smart_Transformer_Monitoring_System_with_Sensor_Integration_and_Fault_Alert_over_Long_Range_Communication",
+    "also_in": [
+      "hardware"
+    ]
+  },
+  {
+    "product_name": "Smart IoT Earth Leakage Circuit Breaker with Auto Recloser",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "An ESP32-connected earth leakage breaker that trips on leakage and can be reset remotely or automatically.",
+    "tech": "ESP32, Residual Current Detection, Relay/Contactor, IoT, Auto Recloser",
+    "abstract": "Earth leakage breakers protect people but require manual reset after tripping. This project adds IoT monitoring and an auto recloser that restores power after a safe check, with remote notification and control.",
+    "keywords": [
+      "ELCB",
+      "Earth Leakage",
+      "Auto Recloser",
+      "IoT",
+      "ESP32",
+      "Protection",
+      "Safety",
+      "Circuit Breaker"
+    ],
+    "project_description": "A residual-current sensor detects leakage. Upon exceeding the threshold the ESP32 trips a relay and notifies the user. After a delay, the system tests insulation and recloses if safe, otherwise stays open. A transformerless or SMPS supply powers the electronics.",
+    "project_features": [
+      "Leakage detection and trip",
+      "Remote monitoring and control",
+      "Automatic safe reclosing",
+      "Notification on trip",
+      "Event logging",
+      "Manual override"
+    ],
+    "hardware_components": "ESP32, Residual Current Transformer, Relay/Contactor, Isolated SMPS, Indicator LEDs, Enclosure, MCB",
+    "software_components": "Arduino IDE, Blynk or MQTT Dashboard",
+    "applications": [
+      "Homes",
+      "Remote pumps",
+      "Farm installations",
+      "Unattended sites"
+    ],
+    "advantages": [
+      "Fast recovery from nuisance trips",
+      "Remote visibility",
+      "Added safety data"
+    ],
+    "limitations": [
+      "Safety-critical so requires rigorous testing",
+      "Must not override genuine faults",
+      "Regulatory approvals"
+    ],
+    "future_scope": [
+      "Self-test of insulation",
+      "Trip analytics",
+      "Arc detection add-on",
+      "Multi-circuit version"
+    ],
+    "conclusion": "The Smart IoT Earth Leakage Circuit Breaker with Auto Recloser project shows how core electrical engineering principles can be turned into a working, testable prototype. Building and measuring it gives hands-on experience with design calculations, safe wiring practice, sensing, control and performance validation, and it provides a solid base for further extension.",
+    "reference": "https://www.academia.edu/90136370/The_Smart_IOT_Earth_Leakage_Circuit_Breaker_with_Transformerless_And_SMPS_Auto_Recloser",
+    "also_in": [
+      "hardware"
+    ]
+  },
+  {
+    "product_name": "Series Arc Fault Detector",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "A detector that senses dangerous series arcing in wiring using a high-frequency current transformer.",
+    "tech": "Arc Fault Detection, High-Frequency CT, Signal Processing, Microcontroller",
+    "abstract": "Arc faults from damaged wiring or poor contacts are a major cause of electrical fires. This project builds a detector that looks for arc signatures in high-frequency current and trips a relay.",
+    "keywords": [
+      "Arc Fault",
+      "AFCI",
+      "Protection",
+      "Signal Processing",
+      "Current Transformer",
+      "Fire Safety",
+      "Detection",
+      "Electrical Safety"
+    ],
+    "project_description": "A high-frequency current transformer senses broadband noise superimposed on line current. A filter and envelope or FFT stage extracts arc features and the microcontroller decides when to trip. Tests use a controlled arc generator under supervision to tune thresholds.",
+    "project_features": [
+      "High-frequency current sensing",
+      "Arc signature detection",
+      "Relay trip output",
+      "Adjustable sensitivity",
+      "Nuisance-trip immunity",
+      "Event indicator"
+    ],
+    "hardware_components": "High-Frequency CT, Band-Pass Filter, Op-Amps, Microcontroller, Relay, Test Arc Setup (supervised), Isolated Supply",
+    "software_components": "Arduino/STM32 Firmware, MATLAB/Python for Signal Analysis",
+    "applications": [
+      "Residential wiring",
+      "Industrial panels",
+      "Solar DC systems",
+      "Fire prevention"
+    ],
+    "advantages": [
+      "Early fire prevention",
+      "Teaches signal processing",
+      "High safety value"
+    ],
+    "limitations": [
+      "False positives from appliances",
+      "Testing needs supervision",
+      "Complex tuning"
+    ],
+    "future_scope": [
+      "ML-based detection",
+      "DC arc detection for PV",
+      "Standards-based testing",
+      "Integrated breaker"
+    ],
+    "conclusion": "The Series Arc Fault Detector project shows how core electrical engineering principles can be turned into a working, testable prototype. Building and measuring it gives hands-on experience with design calculations, safe wiring practice, sensing, control and performance validation, and it provides a solid base for further extension.",
+    "reference": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6749491/",
+    "also_in": []
+  },
+  {
+    "product_name": "Ball and Beam PID Balancer",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "A classic control-lab rig that balances a ball on a beam using a servo, distance sensor and PID control.",
+    "tech": "Arduino, Servo Motor, Ultrasonic/ToF Sensor, PID Control",
+    "abstract": "The ball and beam is a standard control system demonstration. A distance sensor measures the ball position and a PID controller tilts the beam with a servo to hold the ball at a target position, showing feedback stability and tuning.",
+    "keywords": [
+      "Ball and Beam",
+      "PID",
+      "Control System",
+      "Arduino",
+      "Servo",
+      "Feedback",
+      "Stability",
+      "Tuning"
+    ],
+    "project_description": "The Arduino reads ball distance, computes the error from the set-point and outputs a servo angle using PID. Students derive or identify the plant model, tune gains, and record step responses, rise time and overshoot. Set-point can be changed from a potentiometer or serial input.",
+    "project_features": [
+      "PID position control",
+      "Distance sensing of ball",
+      "Servo-tilted beam",
+      "Adjustable set-point",
+      "Live serial plotting",
+      "Step-response analysis"
+    ],
+    "hardware_components": "Arduino Uno, Servo Motor, HC-SR04 or VL53L0X Sensor, Beam and Frame, Ball, Power Supply, Potentiometer",
+    "software_components": "Arduino IDE, PID Library, Serial Plotter, MATLAB (optional)",
+    "applications": [
+      "Control engineering labs",
+      "Teaching PID tuning",
+      "Robotics learning",
+      "Research prototypes"
+    ],
+    "advantages": [
+      "Clear visual control demo",
+      "Low cost",
+      "Good for theory-to-practice"
+    ],
+    "limitations": [
+      "Sensor noise affects control",
+      "Servo backlash",
+      "Needs tuning time"
+    ],
+    "future_scope": [
+      "State-space/LQR control",
+      "Camera-based sensing",
+      "Auto-tuning",
+      "Two-axis ball-on-plate"
+    ],
+    "conclusion": "The Ball and Beam PID Balancer project shows how core electrical engineering principles can be turned into a working, testable prototype. Building and measuring it gives hands-on experience with design calculations, safe wiring practice, sensing, control and performance validation, and it provides a solid base for further extension.",
+    "reference": "https://projecthub.arduino.cc/nihalsuri/24357c80-d6c4-4d8e-bfa4-f30d4444f096",
+    "also_in": [
+      "hardware"
+    ]
+  },
+  {
+    "product_name": "Inverted Pendulum Stabiliser",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "A feedback-controlled inverted pendulum that demonstrates stabilising an unstable system.",
+    "tech": "Microcontroller, Encoder/IMU, DC Motor Cart, PID/State Feedback",
+    "abstract": "Stabilising an inverted pendulum is a benchmark for digital control. The project builds a cart or rotary pendulum and uses sensor feedback and PID or state feedback control to keep the pendulum upright.",
+    "keywords": [
+      "Inverted Pendulum",
+      "Control System",
+      "PID",
+      "State Feedback",
+      "Stabilisation",
+      "Encoder",
+      "Robotics",
+      "Arduino"
+    ],
+    "project_description": "An encoder or IMU measures pendulum angle. The controller computes motor commands to move the cart or arm beneath the pendulum. Students model the system, tune PID gains and evaluate disturbance rejection.",
+    "project_features": [
+      "Unstable plant stabilisation",
+      "Angle sensing with encoder/IMU",
+      "PID or state-feedback control",
+      "Disturbance rejection tests",
+      "Live parameter tuning UI",
+      "Data logging"
+    ],
+    "hardware_components": "Microcontroller (Arduino/ESP32), Rotary Encoder or IMU, DC Motor and Driver, Cart/Rail or Rotary Arm, Power Supply",
+    "software_components": "Arduino IDE, PID Library, Python/MATLAB Analysis",
+    "applications": [
+      "Control education",
+      "Robotics balance research",
+      "Self-balancing vehicles",
+      "Rocket attitude concepts"
+    ],
+    "advantages": [
+      "Strong learning value",
+      "Impressive demonstration",
+      "Extensible to advanced control"
+    ],
+    "limitations": [
+      "Sensitive to tuning",
+      "Needs good sensors",
+      "Mechanical friction affects results"
+    ],
+    "future_scope": [
+      "LQR and swing-up control",
+      "Reinforcement learning",
+      "Two-link pendulum",
+      "Wireless tuning GUI"
+    ],
+    "conclusion": "The Inverted Pendulum Stabiliser project shows how core electrical engineering principles can be turned into a working, testable prototype. Building and measuring it gives hands-on experience with design calculations, safe wiring practice, sensing, control and performance validation, and it provides a solid base for further extension.",
+    "reference": "https://projecthub.arduino.cc/Arduino_Genuino/arduino-uno-q-inverted-pendulum-pid-ui-e8833f",
+    "also_in": [
+      "hardware"
+    ]
+  },
+  {
+    "product_name": "Smartphone ECG Monitor with AD8232 and ESP32",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "A wearable-style ECG acquisition system that shows heart rate and R-R intervals on a smartphone.",
+    "tech": "ESP32, AD8232, Bluetooth/WiFi, Biomedical Signal Processing",
+    "abstract": "The project acquires ECG with the AD8232 front end, digitises it on an ESP32, detects R-peaks and sends BPM and waveform data to a smartphone, demonstrating biomedical instrumentation and DSP.",
+    "keywords": [
+      "ECG",
+      "AD8232",
+      "ESP32",
+      "Biomedical",
+      "Signal Processing",
+      "Heart Rate",
+      "R-Peak",
+      "Wearable"
+    ],
+    "project_description": "Electrodes feed the AD8232 which amplifies and filters the signal. The ESP32 samples at a fixed rate, applies digital filtering and peak detection, and computes BPM and R-R intervals. Data stream to a phone app or browser for display and optional spectral analysis.",
+    "project_features": [
+      "ECG acquisition with AD8232",
+      "Real-time filtering",
+      "R-peak detection and BPM",
+      "R-R tachogram",
+      "Smartphone display",
+      "Data export"
+    ],
+    "hardware_components": "ESP32, AD8232 ECG Module, Electrodes and Leads, Battery, Enclosure",
+    "software_components": "Arduino IDE, Filtering/Peak Detection Code, Phone App or Web Dashboard",
+    "applications": [
+      "Personal heart monitoring demos",
+      "Biomedical engineering labs",
+      "Telemedicine prototypes",
+      "Signal processing education"
+    ],
+    "advantages": [
+      "Low cost",
+      "Good DSP learning",
+      "Wireless display"
+    ],
+    "limitations": [
+      "Not a medical device",
+      "Motion artefacts",
+      "Electrode quality dependent"
+    ],
+    "future_scope": [
+      "Arrhythmia classification with ML",
+      "Cloud storage",
+      "Multi-lead ECG",
+      "Battery-powered patch"
+    ],
+    "conclusion": "The Smartphone ECG Monitor with AD8232 and ESP32 project shows how core electrical engineering principles can be turned into a working, testable prototype. Building and measuring it gives hands-on experience with design calculations, safe wiring practice, sensing, control and performance validation, and it provides a solid base for further extension.",
+    "reference": "https://arxiv.org/pdf/2505.18173",
+    "also_in": [
+      "hardware"
+    ]
+  },
+  {
+    "product_name": "Real-Time FFT Spectrum Analyser on ESP32",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "An ESP32 audio spectrum analyser that computes and displays frequency content in real time.",
+    "tech": "ESP32, I2S Microphone, FFT, Display/LED Matrix, DSP",
+    "abstract": "This project samples audio or another signal on an ESP32 and applies the Fast Fourier Transform to display a live spectrum, teaching sampling, windowing and frequency-domain analysis.",
+    "keywords": [
+      "FFT",
+      "ESP32",
+      "DSP",
+      "Spectrum Analyser",
+      "Audio",
+      "I2S",
+      "Frequency Domain",
+      "Signal Processing"
+    ],
+    "project_description": "A microphone or ADC feeds samples into buffers. Windowing reduces leakage and an FFT library computes magnitudes per frequency bin. Results drive an LED matrix or TFT display. Students explore sampling rate, resolution and aliasing effects.",
+    "project_features": [
+      "Real-time FFT on ESP32",
+      "Windowing options",
+      "Adjustable sampling rate",
+      "LED or TFT spectrum display",
+      "Peak frequency readout",
+      "Aliasing demonstration"
+    ],
+    "hardware_components": "ESP32, I2S MEMS Microphone (INMP441), LED Matrix or TFT Display, Power Supply",
+    "software_components": "Arduino IDE, arduinoFFT or ESP-DSP Library",
+    "applications": [
+      "Audio visualisers",
+      "Vibration analysis",
+      "Teaching DSP",
+      "Instrument tuners"
+    ],
+    "advantages": [
+      "Clear DSP learning",
+      "Low cost",
+      "Immediate visual feedback"
+    ],
+    "limitations": [
+      "Limited by ESP32 resolution",
+      "Noise and leakage",
+      "Microphone frequency response"
+    ],
+    "future_scope": [
+      "Vibration monitoring of motors",
+      "Spectrogram display",
+      "Audio effects processing",
+      "Wireless streaming"
+    ],
+    "conclusion": "The Real-Time FFT Spectrum Analyser on ESP32 project shows how core electrical engineering principles can be turned into a working, testable prototype. Building and measuring it gives hands-on experience with design calculations, safe wiring practice, sensing, control and performance validation, and it provides a solid base for further extension.",
+    "reference": "https://www.elektormagazine.com/articles/fast-fourier-transform-fft-on-the-esp32",
+    "also_in": [
+      "hardware"
+    ]
+  },
+  {
+    "product_name": "IoT-Based DIY PLC System",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "A low-cost ladder-logic programmable logic controller on an ESP32 with remote monitoring and control.",
+    "tech": "ESP32, Ladder Logic, PLC, MQTT, Relay/Opto-Isolated I/O",
+    "abstract": "This project turns an ESP32 into a DIY programmable logic controller that runs ladder logic with isolated inputs and relay outputs, and adds WiFi and MQTT for remote monitoring. It shows industrial automation concepts at a fraction of commercial PLC cost.",
+    "keywords": [
+      "PLC",
+      "Ladder Logic",
+      "ESP32",
+      "IoT",
+      "Automation",
+      "MQTT",
+      "Industrial",
+      "DIY"
+    ],
+    "project_description": "Based on an open ESP32-PLC approach, a ladder-logic interpreter executes user programs in a scan cycle reading inputs, evaluating rungs and writing outputs. Optocoupler inputs and relay outputs interface with field devices. MQTT publishes I/O states and accepts remote commands, and a web or dashboard view supports monitoring.",
+    "project_features": [
+      "Ladder logic execution",
+      "Opto-isolated digital inputs",
+      "Relay outputs",
+      "WiFi and MQTT connectivity",
+      "Remote monitoring dashboard",
+      "Low-cost industrial-style design"
+    ],
+    "hardware_components": "ESP32, Opto-Isolators, Relay Module, Level Shifters, 24V Industrial Supply and Regulator, Terminal Blocks, DIN-Rail Enclosure",
+    "software_components": "ESP-IDF or Arduino Core, ESP32-PLC/ladder library, MQTT Broker, Dashboard",
+    "applications": [
+      "Small automation projects",
+      "Teaching PLC programming",
+      "Home automation",
+      "Pump and motor sequencing"
+    ],
+    "advantages": [
+      "Much cheaper than commercial PLCs",
+      "IoT-ready",
+      "Good automation learning"
+    ],
+    "limitations": [
+      "Not certified for industrial safety",
+      "Limited I/O",
+      "Needs robust enclosure"
+    ],
+    "future_scope": [
+      "OpenPLC (IEC 61131-3) support",
+      "Modbus/OPC-UA",
+      "Analog I/O expansion",
+      "HMI panel"
+    ],
+    "conclusion": "The IoT-Based DIY PLC System project shows how core electrical engineering principles can be turned into a working, testable prototype. Building and measuring it gives hands-on experience with design calculations, safe wiring practice, sensing, control and performance validation, and it provides a solid base for further extension.",
+    "reference": "https://github.com/hiperiondev/ESP32-PLC",
+    "also_in": [
+      "hardware"
+    ]
+  },
+  {
+    "product_name": "IoT Smart Grid Monitor",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "An IoT layer of meters and sensors that gives a live view of load, voltage and faults on a distribution feeder.",
+    "tech": "IoT, ESP32, Smart Meters, MQTT, Distribution Monitoring, Dashboard",
+    "abstract": "This project builds a small smart-grid monitoring system where sensor nodes measure voltage, current and status at several points of a distribution network and report to a central dashboard. It shows how IoT improves visibility, fault location and load management in modern grids.",
+    "keywords": [
+      "Smart Grid",
+      "IoT",
+      "Distribution",
+      "MQTT",
+      "Monitoring",
+      "ESP32",
+      "Fault Detection",
+      "Dashboard"
+    ],
+    "project_description": "Several nodes, each with a voltage sensor, current transformer and ESP32, are installed at feeder points of a laboratory or model network. Data are published over MQTT to a server that stores them and draws live load profiles. Rules flag under-voltage, overload or loss of a node, and the dashboard marks the affected section so the fault can be localised quickly.",
+    "project_features": [
+      "Multi-point voltage and current sensing",
+      "MQTT telemetry to a central server",
+      "Live load profile dashboard",
+      "Fault and outage alerts",
+      "Node-offline detection",
+      "Historical data storage"
+    ],
+    "hardware_components": "ESP32 Nodes, ZMPT101B Voltage Sensors, CT Sensors, Relays for Load Switching, Model Distribution Board, Wi-Fi Router, Server or Raspberry Pi",
+    "software_components": "Arduino IDE, MQTT Broker, Node-RED or Grafana, Database (InfluxDB/SQLite)",
+    "applications": [
+      "Utility distribution monitoring",
+      "Campus and industrial feeders",
+      "Fault localisation studies",
+      "Smart-grid teaching labs"
+    ],
+    "advantages": [
+      "Improves grid visibility",
+      "Faster fault localisation",
+      "Low-cost scalable nodes"
+    ],
+    "limitations": [
+      "Network dependence",
+      "Lab scale only",
+      "Sensor accuracy limits"
+    ],
+    "future_scope": [
+      "Automatic feeder reconfiguration",
+      "Edge analytics for anomaly detection",
+      "LoRa for remote nodes",
+      "Integration with SCADA"
+    ],
+    "conclusion": "The IoT Smart Grid Monitor project shows how core electrical engineering principles can be turned into a working, testable prototype or study. Designing and measuring it builds skill in calculation, safe practice, modelling and validation, and it provides a solid base for further extension.",
+    "reference": "https://www.finalyearprojects.org/electric-power-system-final-year-projects/",
+    "also_in": [
+      "hardware"
+    ]
+  },
+  {
+    "product_name": "Grid Stability Study with High Solar PV Share",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "A simulation study of voltage and stability effects of heavy solar PV on the IEEE 33-bus distribution network.",
+    "tech": "MATLAB/Simulink or Python (pandapower), IEEE 33-Bus, Load Flow, Solar PV",
+    "abstract": "The project models the IEEE 33-bus radial distribution feeder and adds solar PV at different buses and penetration levels. Load-flow analysis shows voltage rise, losses and reverse power flow, and helps find safe limits and mitigation options.",
+    "keywords": [
+      "Grid Stability",
+      "Solar PV",
+      "IEEE 33-Bus",
+      "Load Flow",
+      "Distribution Network",
+      "Voltage Rise",
+      "Simulation",
+      "Hosting Capacity"
+    ],
+    "project_description": "A standard 33-bus feeder is built in a power-system tool. PV generators with daily irradiance profiles are added at chosen buses. Load-flow runs over 24 hours compare voltage profiles and losses with and without PV, and scenarios test placement, sizing and reactive-power control by smart inverters.",
+    "project_features": [
+      "IEEE 33-bus feeder model",
+      "PV placement and sizing scenarios",
+      "24-hour load-flow simulation",
+      "Voltage rise and loss analysis",
+      "Smart inverter volt-var control",
+      "Hosting-capacity estimate"
+    ],
+    "hardware_components": "No hardware (simulation project): Computer with MATLAB/Simulink or Python",
+    "software_components": "MATLAB/Simulink or Python with pandapower, NumPy, Matplotlib",
+    "applications": [
+      "Utility planning studies",
+      "Rooftop solar integration",
+      "Distributed generation research",
+      "Academic coursework"
+    ],
+    "advantages": [
+      "No hardware cost",
+      "Quantifies grid impact",
+      "Directly relevant to modern grids"
+    ],
+    "limitations": [
+      "Results depend on model assumptions",
+      "Needs realistic profiles",
+      "Not validated on hardware"
+    ],
+    "future_scope": [
+      "Add battery storage",
+      "Optimisation of PV siting",
+      "Dynamic stability analysis",
+      "Real feeder data validation"
+    ],
+    "conclusion": "The Grid Stability Study with High Solar PV Share project shows how core electrical engineering principles can be turned into a working, testable prototype or study. Designing and measuring it builds skill in calculation, safe practice, modelling and validation, and it provides a solid base for further extension.",
+    "reference": "https://www.projectiumresearch.com/2026/03/50-electrical-engineering-project-ideas.html",
+    "also_in": []
+  },
+  {
+    "product_name": "Solar Microgrid with Load Prioritisation",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "A solar-plus-battery system for a small building that sheds non-critical loads automatically when energy runs low.",
+    "tech": "Solar PV, Battery, Microcontroller, Relays, Load Management",
+    "abstract": "This project powers a hostel or small building from solar and batteries and classifies loads as critical or non-critical. A controller watches battery state and solar input and switches off lower-priority loads in steps as energy falls, then restores them when it recovers.",
+    "keywords": [
+      "Microgrid",
+      "Load Shedding",
+      "Solar",
+      "Battery",
+      "Energy Management",
+      "Relay",
+      "Off-Grid",
+      "Microcontroller"
+    ],
+    "project_description": "Loads are connected through relays grouped by priority. The controller measures battery voltage, current and solar power to estimate state of charge and available energy. Thresholds with hysteresis decide when to shed or restore each group, and an LCD or app shows the current state. Logging shows how long critical loads stay on compared with no management.",
+    "project_features": [
+      "Load groups with priorities",
+      "Battery state-of-charge estimation",
+      "Step-wise load shedding with hysteresis",
+      "Automatic restore when energy recovers",
+      "Status display and logging",
+      "Manual override"
+    ],
+    "hardware_components": "Solar Panels, Charge Controller, Battery Bank, Inverter, Relay Board, Arduino/ESP32, Voltage and Current Sensors, LCD",
+    "software_components": "Arduino IDE, Simple Rule-Based Control Code, Data Logger",
+    "applications": [
+      "Hostels and small buildings",
+      "Off-grid homes",
+      "Rural clinics",
+      "Schools"
+    ],
+    "advantages": [
+      "Keeps critical loads on longer",
+      "Uses energy more wisely",
+      "Simple low-cost control"
+    ],
+    "limitations": [
+      "Needs correct load classification",
+      "State-of-charge estimate is approximate",
+      "Relay wear"
+    ],
+    "future_scope": [
+      "Forecast-based scheduling",
+      "Mobile app control",
+      "Smart plugs per load",
+      "Grid-hybrid mode"
+    ],
+    "conclusion": "The Solar Microgrid with Load Prioritisation project shows how core electrical engineering principles can be turned into a working, testable prototype or study. Designing and measuring it builds skill in calculation, safe practice, modelling and validation, and it provides a solid base for further extension.",
+    "reference": "https://www.projectiumresearch.com/2026/03/50-electrical-engineering-project-ideas.html",
+    "also_in": [
+      "hardware"
+    ]
+  },
+  {
+    "product_name": "Short-Circuit Current Predictor with Neural Networks",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "An ANN tool that quickly estimates fault currents in a power network with high renewable penetration.",
+    "tech": "Python, Neural Network, Power System Fault Analysis, Short-Circuit Calculation",
+    "abstract": "Fault levels change when inverter-based renewables are present, and repeated detailed simulations are slow. This project trains a neural network on simulated fault cases to predict short-circuit currents instantly for different operating conditions.",
+    "keywords": [
+      "Short Circuit",
+      "Fault Current",
+      "Neural Network",
+      "Renewable",
+      "Power System",
+      "Protection",
+      "Machine Learning",
+      "Simulation"
+    ],
+    "project_description": "Fault studies are run on a test network across many generation and load scenarios, recording the resulting fault currents. The data train a neural network that maps operating conditions to fault current. Accuracy is tested on unseen cases and compared with conventional calculation time and error.",
+    "project_features": [
+      "Dataset generation from fault simulations",
+      "ANN regression model",
+      "Accuracy versus conventional methods",
+      "Fast prediction for new scenarios",
+      "Renewable penetration sweeps",
+      "Error analysis by fault type"
+    ],
+    "hardware_components": "No hardware (simulation project): Computer",
+    "software_components": "Python, scikit-learn or TensorFlow, pandapower or MATLAB, Pandas",
+    "applications": [
+      "Protection setting studies",
+      "Planning with high renewables",
+      "Fast screening of scenarios",
+      "Research on data-driven power systems"
+    ],
+    "advantages": [
+      "Very fast predictions",
+      "Handles many scenarios",
+      "Good ML-in-power example"
+    ],
+    "limitations": [
+      "Needs large training data",
+      "Accuracy limited outside training range",
+      "Not a substitute for detailed studies"
+    ],
+    "future_scope": [
+      "Physics-informed networks",
+      "Real-time online use",
+      "Include inverter current limits",
+      "Protection coordination tool"
+    ],
+    "conclusion": "The Short-Circuit Current Predictor with Neural Networks project shows how core electrical engineering principles can be turned into a working, testable prototype or study. Designing and measuring it builds skill in calculation, safe practice, modelling and validation, and it provides a solid base for further extension.",
+    "reference": "https://www.finalyearprojects.org/electric-power-system-final-year-projects/",
+    "also_in": []
+  },
+  {
+    "product_name": "STATCOM for Power Quality Improvement",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "A modelled and controlled STATCOM that regulates bus voltage and compensates reactive power.",
+    "tech": "STATCOM, Voltage Source Converter, Reactive Power Compensation, MATLAB/Simulink",
+    "abstract": "The project designs a static synchronous compensator that injects or absorbs reactive power to hold voltage steady. A voltage-source converter with a DC capacitor is controlled to follow reactive-power references, and its effect on a weak or fluctuating bus is demonstrated.",
+    "keywords": [
+      "STATCOM",
+      "Reactive Power",
+      "Power Quality",
+      "VSC",
+      "FACTS",
+      "Voltage Regulation",
+      "Simulink",
+      "dq Control"
+    ],
+    "project_description": "A three-phase VSC connects to the bus through a coupling inductor. A controller measures voltage and uses a PI loop in the dq frame to set reactive current, while another loop holds the DC-link voltage. Simulations with switching loads and sags show voltage regulation and improved power factor, and harmonic content of the current is checked.",
+    "project_features": [
+      "VSC-based STATCOM model",
+      "dq-frame current control",
+      "DC-link voltage regulation",
+      "Voltage support during load changes",
+      "Power factor improvement",
+      "Harmonic analysis of injected current"
+    ],
+    "hardware_components": "No hardware (simulation project); optional small lab VSC",
+    "software_components": "MATLAB/Simulink, SimPowerSystems/Simscape Electrical",
+    "applications": [
+      "Weak-grid voltage support",
+      "Industrial arc-furnace flicker",
+      "Wind farm grid connection",
+      "Power-system teaching"
+    ],
+    "advantages": [
+      "Fast reactive compensation",
+      "Improves voltage stability",
+      "Compact versus capacitor banks"
+    ],
+    "limitations": [
+      "Converter cost and losses",
+      "Control tuning complexity",
+      "Simulation-only unless built"
+    ],
+    "future_scope": [
+      "Hardware prototype",
+      "Combined with battery storage",
+      "Unbalance compensation",
+      "Model predictive control"
+    ],
+    "conclusion": "The STATCOM for Power Quality Improvement project shows how core electrical engineering principles can be turned into a working, testable prototype or study. Designing and measuring it builds skill in calculation, safe practice, modelling and validation, and it provides a solid base for further extension.",
+    "reference": "https://www.projectiumresearch.com/2026/03/50-electrical-engineering-project-ideas.html",
+    "also_in": []
+  },
+  {
+    "product_name": "Open-Source Microgrid SCADA Testbed",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "A low-cost web SCADA that monitors a hybrid microgrid using Arduino and Raspberry Pi data acquisition.",
+    "tech": "Arduino, Raspberry Pi, Web SCADA, Modbus/Serial, Hybrid Microgrid",
+    "abstract": "This project builds a web-based supervisory system for a small microgrid with solar, wind and battery sources. Arduinos measure voltages and currents, a Raspberry Pi collects them and serves a dashboard, showing how open tools can replace expensive SCADA software for teaching and research.",
+    "keywords": [
+      "SCADA",
+      "Microgrid",
+      "Raspberry Pi",
+      "Arduino",
+      "Open Source",
+      "Monitoring",
+      "Dashboard",
+      "Hybrid Energy"
+    ],
+    "project_description": "Sensor boards measure source and load quantities and send data over serial or Modbus to a Raspberry Pi. The Pi stores time-series data and serves a web dashboard with single-line diagram, trends and alarms. Remote commands switch loads or sources through relays, and logs support later analysis of energy flows.",
+    "project_features": [
+      "Multi-source microgrid monitoring",
+      "Web dashboard with single-line view",
+      "Alarm and event log",
+      "Remote relay control",
+      "Time-series data storage",
+      "Open-source software stack"
+    ],
+    "hardware_components": "Arduino Boards, Current and Voltage Sensors, Relay Modules, Raspberry Pi, Small Solar Panel, Battery, Loads, Router",
+    "software_components": "Arduino IDE, Python/Flask or Node-RED, Grafana, SQLite/InfluxDB",
+    "applications": [
+      "Microgrid teaching labs",
+      "Research testbeds",
+      "Community energy systems",
+      "Low-cost SCADA prototypes"
+    ],
+    "advantages": [
+      "Much cheaper than commercial SCADA",
+      "Open and customisable",
+      "Hands-on skills"
+    ],
+    "limitations": [
+      "Not industrial-grade reliability",
+      "Cybersecurity must be added",
+      "Limited scale"
+    ],
+    "future_scope": [
+      "Modbus TCP integration",
+      "Secure remote access",
+      "Automatic control algorithms",
+      "Cloud analytics"
+    ],
+    "conclusion": "The Open-Source Microgrid SCADA Testbed project shows how core electrical engineering principles can be turned into a working, testable prototype or study. Designing and measuring it builds skill in calculation, safe practice, modelling and validation, and it provides a solid base for further extension.",
+    "reference": "https://github.com/ishandutta2007/Awesome-Microgrid-Management",
+    "also_in": [
+      "hardware"
+    ]
+  },
+  {
+    "product_name": "Microgrid Power Hardware-in-the-Loop Rig",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "A test rig that emulates batteries and the grid with programmable supplies to validate an energy management system.",
+    "tech": "Power Hardware-in-the-Loop, Programmable Power Supplies, Energy Management System, Microgrid",
+    "abstract": "Power hardware-in-the-loop lets engineers test controllers against emulated sources and loads safely. This project sets up a small rig where programmable supplies emulate a battery and grid, and an energy management controller is tested under varied scenarios before field use.",
+    "keywords": [
+      "Hardware-in-the-Loop",
+      "PHIL",
+      "Microgrid",
+      "Energy Management",
+      "Emulation",
+      "Testing",
+      "Battery",
+      "Grid"
+    ],
+    "project_description": "A real-time model computes battery or grid behaviour and commands programmable DC and AC supplies to reproduce it at the controller terminals. The energy management system under test sees realistic voltages and currents. Scenarios such as grid outage, price changes and load spikes are run repeatably and results are logged.",
+    "project_features": [
+      "Battery and grid emulation",
+      "Repeatable test scenarios",
+      "Real-time model interface",
+      "Energy management controller test",
+      "Safe fault injection",
+      "Data logging and reports"
+    ],
+    "hardware_components": "Programmable DC Supply, Programmable AC Source or Grid Simulator, Controller Under Test, Sensors, Real-Time Target or Microcontroller, Loads",
+    "software_components": "Simulink/Python Real-Time Interface, Scenario Scripts, Data Logger",
+    "applications": [
+      "Controller validation",
+      "Microgrid research",
+      "Education",
+      "Pre-commissioning tests"
+    ],
+    "advantages": [
+      "Safe repeatable testing",
+      "Finds bugs before field use",
+      "Flexible scenarios"
+    ],
+    "limitations": [
+      "Needs costly programmable equipment",
+      "Model fidelity limits",
+      "Complex setup"
+    ],
+    "future_scope": [
+      "Open-source low-cost emulator",
+      "Cloud-connected test bench",
+      "Automated regression tests",
+      "Multi-device networks"
+    ],
+    "conclusion": "The Microgrid Power Hardware-in-the-Loop Rig project shows how core electrical engineering principles can be turned into a working, testable prototype or study. Designing and measuring it builds skill in calculation, safe practice, modelling and validation, and it provides a solid base for further extension.",
+    "reference": "https://www.freedm.ncsu.edu/2019/12/13/open-source-microgrid-apps/",
+    "also_in": []
+  },
+  {
+    "product_name": "Teaching Microgrid Hardware Kit",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "Flexible low-cost hardware for teaching renewable energy and microgrid control in labs.",
+    "tech": "Microgrid Education Kit, Microcontroller, Power Converters, Sensors",
+    "abstract": "This project designs a modular kit with small sources, storage, converters and loads that students can reconfigure to learn microgrid operation and control. It supports hands-on experiments with droop control, battery charging and islanding at safe voltages.",
+    "keywords": [
+      "Microgrid",
+      "Education",
+      "Teaching Kit",
+      "Renewable Energy",
+      "Converters",
+      "Microcontroller",
+      "Lab",
+      "Droop Control"
+    ],
+    "project_description": "Modules for a PV emulator, battery, DC-DC converters, inverter and loads plug together on a common bus. A microcontroller board runs student-written control code and logs measurements. Experiments are documented step by step, from basic charging to multi-source coordination and islanded operation.",
+    "project_features": [
+      "Modular source, storage and load blocks",
+      "Student-programmable controllers",
+      "Safe low-voltage operation",
+      "Built-in measurement and logging",
+      "Guided experiment manual",
+      "Reconfigurable topology"
+    ],
+    "hardware_components": "Microcontroller Boards, DC-DC Converter Modules, Battery, PV Emulator or Small Panel, Loads, Current/Voltage Sensors, Connectors, Enclosures",
+    "software_components": "Arduino/STM32 Firmware, Python Logging Tools, Lab Manual",
+    "applications": [
+      "University teaching labs",
+      "Training institutes",
+      "Research prototyping",
+      "Outreach workshops"
+    ],
+    "advantages": [
+      "Affordable versus commercial trainers",
+      "Hands-on learning",
+      "Adaptable experiments"
+    ],
+    "limitations": [
+      "Small scale differs from utility systems",
+      "Needs maintenance",
+      "Design effort for modules"
+    ],
+    "future_scope": [
+      "Remote-access lab",
+      "AC inverter modules",
+      "Standardised experiment library",
+      "Student challenge competitions"
+    ],
+    "conclusion": "The Teaching Microgrid Hardware Kit project shows how core electrical engineering principles can be turned into a working, testable prototype or study. Designing and measuring it builds skill in calculation, safe practice, modelling and validation, and it provides a solid base for further extension.",
+    "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11987643",
+    "also_in": [
+      "hardware"
+    ]
+  },
+  {
+    "product_name": "Open-Source Residential Battery Management Controller",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "An adaptation of an MIT-licensed home battery management system for safe, long-lived storage.",
+    "tech": "Battery Management System, Li-ion/LiFePO4, Microcontroller, Open Source",
+    "abstract": "Residential batteries need cell monitoring, balancing and protection to be safe. This project studies and adapts an open-source BMS design, building a controller that measures cells, balances them and protects the pack.",
+    "keywords": [
+      "BMS",
+      "Battery",
+      "LiFePO4",
+      "Open Source",
+      "Cell Balancing",
+      "Protection",
+      "Energy Storage",
+      "Residential"
+    ],
+    "project_description": "Cell voltages and temperatures are measured by monitoring ICs and read by a microcontroller. The firmware estimates state of charge, enforces limits on voltage, current and temperature, balances cells, and opens a protection switch on faults. Communication reports status to an inverter or app.",
+    "project_features": [
+      "Cell voltage and temperature monitoring",
+      "Over/under-voltage and current protection",
+      "Passive cell balancing",
+      "State-of-charge estimation",
+      "Protection switch control",
+      "Status communication (CAN/serial)"
+    ],
+    "hardware_components": "Cell Monitoring ICs, Microcontroller, MOSFET or Contactor Protection Switch, Current Shunt, Thermistors, LiFePO4 Cells, Balancing Resistors, Enclosure",
+    "software_components": "Open-Source BMS Firmware, Arduino/STM32 Toolchain, Monitoring Software",
+    "applications": [
+      "Home energy storage",
+      "Solar battery banks",
+      "E-bikes and small EVs",
+      "Battery education"
+    ],
+    "advantages": [
+      "Open and adaptable",
+      "Improves safety and life",
+      "Good battery-systems learning"
+    ],
+    "limitations": [
+      "Battery safety is critical",
+      "Needs thorough testing",
+      "Accuracy of SoC estimate"
+    ],
+    "future_scope": [
+      "Active balancing",
+      "Cloud health analytics",
+      "Second-life battery support",
+      "Certification-oriented testing"
+    ],
+    "conclusion": "The Open-Source Residential Battery Management Controller project shows how core electrical engineering principles can be turned into a working, testable prototype or study. Designing and measuring it builds skill in calculation, safe practice, modelling and validation, and it provides a solid base for further extension.",
+    "reference": "https://solarbuildermag.com/news/digital-microgrid-initiative-makes-its-residential-battery-management-system-available/",
+    "also_in": [
+      "hardware"
+    ]
+  },
+  {
+    "product_name": "Solar Data Logger with Arduino",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "A logger that records panel voltage, current and temperature to SD card or cloud for performance analysis.",
+    "tech": "Arduino, INA219/ACS712, DS18B20, SD Card, RTC, Solar PV",
+    "abstract": "This project builds a data logger for a solar panel that records voltage, current, power and panel temperature with time stamps. The data reveal daily output, efficiency versus temperature and effects of shading or dust.",
+    "keywords": [
+      "Solar",
+      "Data Logger",
+      "Arduino",
+      "INA219",
+      "PV Monitoring",
+      "SD Card",
+      "Performance",
+      "Temperature"
+    ],
+    "project_description": "An Arduino reads a current sensor, voltage divider and temperature probe at fixed intervals. A real-time clock stamps each sample and the data are written to an SD card or sent to the cloud over Wi-Fi. Plots show power curves across the day and performance ratio compared with irradiance if a reference cell is added.",
+    "project_features": [
+      "Voltage, current and power logging",
+      "Panel temperature measurement",
+      "Real-time clock time stamps",
+      "SD card or cloud storage",
+      "Daily power curve plots",
+      "Low-power sleep between samples"
+    ],
+    "hardware_components": "Arduino Nano/Uno or ESP32, INA219 Current/Voltage Sensor, DS18B20 Temperature Sensor, RTC Module (DS3231), SD Card Module, Solar Panel, Load Resistor",
+    "software_components": "Arduino IDE, SD/RTC Libraries, Python or Excel for Plots",
+    "applications": [
+      "Solar performance studies",
+      "Shading and dust analysis",
+      "Education labs",
+      "Solar installations"
+    ],
+    "advantages": [
+      "Low cost",
+      "Real performance data",
+      "Easy to extend"
+    ],
+    "limitations": [
+      "Sensor accuracy limits",
+      "Needs irradiance reference for efficiency",
+      "Weatherproofing needed"
+    ],
+    "future_scope": [
+      "Wireless upload",
+      "Multi-panel logging",
+      "Fault detection from data",
+      "Solar dashboard app"
+    ],
+    "conclusion": "The Solar Data Logger with Arduino project shows how core electrical engineering principles can be turned into a working, testable prototype or study. Designing and measuring it builds skill in calculation, safe practice, modelling and validation, and it provides a solid base for further extension.",
+    "reference": "https://www.skyfilabs.com/final-year-projects-for-electrical-eee-engineering-students",
+    "also_in": [
+      "hardware"
+    ]
+  },
+  {
+    "product_name": "LabVIEW PV Monitoring with DAQ",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "A real-time LabVIEW application that monitors a solar cell using a data-acquisition card.",
+    "tech": "LabVIEW, NI DAQ, PV Module, Sensors, Real-Time Monitoring",
+    "abstract": "The project uses a data-acquisition device and LabVIEW to measure a PV module's voltage, current, irradiance and temperature and to plot I-V and P-V curves live, showing the maximum power point and how conditions change it.",
+    "keywords": [
+      "LabVIEW",
+      "DAQ",
+      "PV",
+      "I-V Curve",
+      "Solar",
+      "Instrumentation",
+      "Monitoring",
+      "MPP"
+    ],
+    "project_description": "Sensors feed a DAQ card read by a LabVIEW virtual instrument. A programmable load or resistor bank sweeps the operating point to trace the I-V curve, and the VI computes power, fill factor and efficiency. Data are logged and can be compared across irradiance and temperature conditions.",
+    "project_features": [
+      "Live I-V and P-V curve tracing",
+      "Maximum power point display",
+      "Fill factor and efficiency calculation",
+      "Irradiance and temperature logging",
+      "Data export",
+      "Alarm limits"
+    ],
+    "hardware_components": "PV Module, DAQ Card (NI USB-6008 or similar), Current and Voltage Sensors, Variable Load or Electronic Load, Pyranometer/Reference Cell, Thermocouple",
+    "software_components": "LabVIEW, NI-DAQmx",
+    "applications": [
+      "PV research and teaching",
+      "Module testing",
+      "Performance benchmarking",
+      "Education labs"
+    ],
+    "advantages": [
+      "Professional instrumentation experience",
+      "Clear visualisation",
+      "Accurate characterisation"
+    ],
+    "limitations": [
+      "Needs LabVIEW licence and DAQ hardware",
+      "Lab-bench oriented",
+      "Cost higher than Arduino"
+    ],
+    "future_scope": [
+      "Automated load sweeps",
+      "Web-based viewing",
+      "Multi-module comparison",
+      "Degradation tracking"
+    ],
+    "conclusion": "The LabVIEW PV Monitoring with DAQ project shows how core electrical engineering principles can be turned into a working, testable prototype or study. Designing and measuring it builds skill in calculation, safe practice, modelling and validation, and it provides a solid base for further extension.",
+    "reference": "https://www.skyfilabs.com/final-year-projects-for-electrical-eee-engineering-students",
+    "also_in": [
+      "hardware"
+    ]
+  },
+  {
+    "product_name": "Off-Grid Rural Power System Design",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "Sizing and designing a renewable off-grid supply for a village load profile.",
+    "tech": "Solar PV, Wind, Battery Storage, System Sizing, HOMER/Excel",
+    "abstract": "This design project surveys the electricity needs of a small village and sizes solar, wind and battery equipment to meet them reliably and economically, including cable sizing, protection and cost estimates.",
+    "keywords": [
+      "Off-Grid",
+      "Rural Electrification",
+      "System Sizing",
+      "Solar",
+      "Wind",
+      "Battery",
+      "HOMER",
+      "Design"
+    ],
+    "project_description": "Load profiles for households, lighting, pumps and a school are estimated. Resource data give solar and wind potential. Equipment is sized to meet demand with a chosen days of autonomy, and options are compared using a tool such as HOMER or a spreadsheet for cost of energy, reliability and emissions.",
+    "project_features": [
+      "Village load survey and profile",
+      "Resource assessment",
+      "PV, wind and battery sizing",
+      "Cable and protection design",
+      "Economic comparison",
+      "Reliability analysis"
+    ],
+    "hardware_components": "No mandatory hardware (design study); optional small pilot of panels, battery and inverter",
+    "software_components": "HOMER Pro or Excel/Python, Weather Datasets, AutoCAD (optional)",
+    "applications": [
+      "Rural electrification",
+      "NGO and government projects",
+      "Microgrid planning",
+      "Academic design projects"
+    ],
+    "advantages": [
+      "Real social impact",
+      "Teaches full system design",
+      "Comparable options"
+    ],
+    "limitations": [
+      "Depends on data quality",
+      "Community needs vary",
+      "Costs change over time"
+    ],
+    "future_scope": [
+      "Demand growth planning",
+      "Productive-use loads",
+      "Pay-as-you-go metering",
+      "Hybrid diesel back-up"
+    ],
+    "conclusion": "The Off-Grid Rural Power System Design project shows how core electrical engineering principles can be turned into a working, testable prototype or study. Designing and measuring it builds skill in calculation, safe practice, modelling and validation, and it provides a solid base for further extension.",
+    "reference": "https://powerintegrated.in/renewable-energy-projects/",
+    "also_in": []
+  },
+  {
+    "product_name": "Micro-Hydro Power Generator",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "A small turbine-generator set with regulated output for a remote stream or water flow.",
+    "tech": "Micro-Hydro, Turbine, Generator, Charge Regulator, Dump Load",
+    "abstract": "The project builds or models a small hydro generator that converts flowing water into electricity. It covers estimating head and flow, selecting a turbine, coupling a generator and regulating output with a charge controller and dump load.",
+    "keywords": [
+      "Micro-Hydro",
+      "Turbine",
+      "Generator",
+      "Renewable",
+      "Dump Load",
+      "Off-Grid",
+      "Hydropower",
+      "Charge Controller"
+    ],
+    "project_description": "Available head and flow set the potential power. A small turbine such as a Pelton or cross-flow type drives a permanent-magnet generator. A rectifier and charge controller feed a battery, and an electronic load controller diverts excess power to a dump load to keep voltage steady. Measurements compare power output with calculated values.",
+    "project_features": [
+      "Head and flow power estimation",
+      "Turbine and generator selection",
+      "Rectifier and charge controller",
+      "Dump load regulation",
+      "Output measurement",
+      "Efficiency calculation"
+    ],
+    "hardware_components": "Small Turbine (Pelton/Cross-flow), PM Generator or Alternator, Rectifier, Charge Controller, Battery, Dump Load, Penstock Pipe, Sensors",
+    "software_components": "Excel/Python for calculations, optional Microcontroller Logging",
+    "applications": [
+      "Remote villages near streams",
+      "Farm power",
+      "Research and demonstrations",
+      "Educational renewable labs"
+    ],
+    "advantages": [
+      "Continuous generation day and night",
+      "Long equipment life",
+      "Low running cost"
+    ],
+    "limitations": [
+      "Site dependent",
+      "Civil and mechanical work",
+      "Seasonal flow variation"
+    ],
+    "future_scope": [
+      "Electronic load controller design",
+      "Smart monitoring",
+      "Grid-tie operation",
+      "Turbine optimisation"
+    ],
+    "conclusion": "The Micro-Hydro Power Generator project shows how core electrical engineering principles can be turned into a working, testable prototype or study. Designing and measuring it builds skill in calculation, safe practice, modelling and validation, and it provides a solid base for further extension.",
+    "reference": "https://www.projectiumresearch.com/2026/03/50-electrical-engineering-project-ideas.html",
+    "also_in": []
+  },
+  {
+    "product_name": "Solar EV Charging Station",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "A solar-powered EV charging point with battery storage and smart load management.",
+    "tech": "Solar PV, EV Charger, Battery Storage, Energy Management, DC Bus",
+    "abstract": "This project designs a charging station for electric vehicles powered mainly by solar energy with a battery buffer and a grid connection as backup. A controller manages charging power according to sunlight, battery level and grid availability.",
+    "keywords": [
+      "EV Charging",
+      "Solar",
+      "Battery Storage",
+      "MPPT",
+      "Energy Management",
+      "DC Bus",
+      "Green Mobility",
+      "Charging Station"
+    ],
+    "project_description": "Solar panels feed a DC bus through MPPT converters with a battery connected through a bidirectional converter. A charger stage supplies the EV, and a controller limits charging current based on available solar plus storage, falling back to the grid when needed. Simulation or a small prototype with an e-bike battery verifies control logic.",
+    "project_features": [
+      "Solar MPPT input",
+      "Battery buffering",
+      "Smart charging current control",
+      "Grid backup",
+      "Energy flow monitoring",
+      "Safety interlocks"
+    ],
+    "hardware_components": "Solar Panels, MPPT Controllers, Battery, Bidirectional DC-DC Converter, EV Charger Module, Controller, Sensors, Protection Devices",
+    "software_components": "Simulink or Arduino/ESP32 Firmware, Monitoring Dashboard",
+    "applications": [
+      "Workplace and campus charging",
+      "Rural charging points",
+      "Green mobility demonstrations",
+      "Research on renewable EV charging"
+    ],
+    "advantages": [
+      "Lower grid demand",
+      "Clean charging energy",
+      "Teaches multi-source design"
+    ],
+    "limitations": [
+      "Charging depends on sunlight",
+      "Storage increases cost",
+      "Complex protection needs"
+    ],
+    "future_scope": [
+      "Vehicle-to-grid support",
+      "Payment integration",
+      "Forecast-based scheduling",
+      "Fast-charging stage"
+    ],
+    "conclusion": "The Solar EV Charging Station project shows how core electrical engineering principles can be turned into a working, testable prototype or study. Designing and measuring it builds skill in calculation, safe practice, modelling and validation, and it provides a solid base for further extension.",
+    "reference": "https://www.skyfilabs.com/final-year-projects-for-electrical-eee-engineering-students",
+    "also_in": []
+  },
+  {
+    "product_name": "Hybrid Battery-Supercapacitor Power Smoothing",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "A hybrid energy storage that uses a supercapacitor to absorb fast renewable power swings and a battery for slow energy.",
+    "tech": "Battery, Supercapacitor, Bidirectional Converters, Power Smoothing, Control",
+    "abstract": "Renewable power fluctuates quickly, which stresses batteries. This project combines a supercapacitor for fast transients with a battery for sustained energy, using a filter-based control to split power between them and smooth the output.",
+    "keywords": [
+      "Hybrid Storage",
+      "Supercapacitor",
+      "Battery",
+      "Power Smoothing",
+      "Bidirectional Converter",
+      "Renewable",
+      "Microgrid",
+      "Control"
+    ],
+    "project_description": "A low-pass filter separates the power reference into slow and fast parts. The battery converter follows the slow part while the supercapacitor converter handles the fast part. Simulation with solar or wind power data compares battery current stress, output smoothness and battery life estimates with and without the supercapacitor.",
+    "project_features": [
+      "Frequency-based power splitting",
+      "Two bidirectional converters",
+      "Reduced battery current stress",
+      "Smoothed output power",
+      "State-of-charge management of the supercapacitor",
+      "Battery life comparison"
+    ],
+    "hardware_components": "Supercapacitor Bank, Battery, Two Bidirectional DC-DC Converters, Controller, Sensors; or simulation only",
+    "software_components": "MATLAB/Simulink or Python, Power Profile Data",
+    "applications": [
+      "Solar and wind smoothing",
+      "EV regenerative braking buffers",
+      "Microgrid stabilisation",
+      "Battery life research"
+    ],
+    "advantages": [
+      "Extends battery life",
+      "Handles fast transients",
+      "Smoother grid injection"
+    ],
+    "limitations": [
+      "Extra converters and cost",
+      "Control complexity",
+      "Supercapacitor voltage swing"
+    ],
+    "future_scope": [
+      "Model predictive control",
+      "Hardware prototype",
+      "Optimal sizing study",
+      "Cost-benefit analysis"
+    ],
+    "conclusion": "The Hybrid Battery-Supercapacitor Power Smoothing project shows how core electrical engineering principles can be turned into a working, testable prototype or study. Designing and measuring it builds skill in calculation, safe practice, modelling and validation, and it provides a solid base for further extension.",
+    "reference": "https://www.projectiumresearch.com/2026/03/50-electrical-engineering-project-ideas.html",
+    "also_in": []
+  },
+  {
+    "product_name": "BQ24650 MPPT Charger PCB",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "A custom PCB MPPT solar charger built around the BQ24650 with self-written tracking firmware.",
+    "tech": "BQ24650, MPPT, Custom PCB, Microcontroller, Buck Charger",
+    "abstract": "The project designs and assembles a compact MPPT charger PCB using the BQ24650 controller, troubleshoots the hardware, and writes the maximum-power-point tracking firmware to connect a solar panel to a battery efficiently.",
+    "keywords": [
+      "BQ24650",
+      "MPPT",
+      "PCB",
+      "Solar Charger",
+      "Buck Converter",
+      "Battery",
+      "Firmware",
+      "Design"
+    ],
+    "project_description": "A schematic is drawn around the BQ24650 synchronous buck charger with external MOSFETs, inductor and sensing resistors. A PCB is laid out, fabricated and assembled. Firmware adjusts the input-voltage regulation setpoint to track the maximum power point, and tests compare harvest with a direct connection.",
+    "project_features": [
+      "BQ24650 synchronous buck charging",
+      "Custom PCB design and assembly",
+      "MPPT firmware",
+      "Battery charge termination",
+      "Troubleshooting and measurement",
+      "Efficiency test"
+    ],
+    "hardware_components": "BQ24650 IC, MOSFETs, Inductor, Sense Resistors, Capacitors, Microcontroller, Solar Panel, Battery, Custom PCB",
+    "software_components": "KiCad/Altium, Arduino or MCU Firmware, Oscilloscope Measurements",
+    "applications": [
+      "Small solar chargers",
+      "IoT node power",
+      "Portable solar kits",
+      "PCB design learning"
+    ],
+    "advantages": [
+      "Compact and efficient",
+      "Full design-to-test experience",
+      "Low part count"
+    ],
+    "limitations": [
+      "PCB layout sensitive",
+      "Limited power range",
+      "Needs lab instruments"
+    ],
+    "future_scope": [
+      "Telemetry and logging",
+      "Higher-power variant",
+      "Li-ion charging profiles",
+      "Enclosure and field test"
+    ],
+    "conclusion": "The BQ24650 MPPT Charger PCB project shows how core electrical engineering principles can be turned into a working, testable prototype or study. Designing and measuring it builds skill in calculation, safe practice, modelling and validation, and it provides a solid base for further extension.",
+    "reference": "https://www.classcentral.com/course/youtube-building-a-maximum-power-point-tracker-mppt-the-byte-sized-engineer-digikey-310466",
+    "also_in": [
+      "hardware"
+    ]
+  },
+  {
+    "product_name": "MPPT Design Walkthrough with Arduino",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "A step-by-step design calculation for an Arduino MPPT controller, from inductor sizing to code.",
+    "tech": "MPPT, Arduino, Buck Converter Design, Inductor and Capacitor Sizing",
+    "abstract": "This project follows a complete design procedure for an Arduino-based MPPT charge controller, calculating component values, selecting parts and writing code. It teaches how design equations connect to a working converter.",
+    "keywords": [
+      "MPPT",
+      "Arduino",
+      "Buck Converter",
+      "Design",
+      "Inductor",
+      "Solar",
+      "Charge Controller",
+      "Power Electronics"
+    ],
+    "project_description": "Given panel and battery specifications, the duty-cycle range, inductor, capacitor and MOSFET ratings are calculated. Current and voltage sensing circuits are designed and the Arduino code implements tracking and charging states. Bench tests compare measured ripple and efficiency against the calculations.",
+    "project_features": [
+      "Buck converter design equations",
+      "Component selection",
+      "Sensing circuit design",
+      "MPPT and charging code",
+      "Ripple and efficiency measurement",
+      "Design-versus-measurement comparison"
+    ],
+    "hardware_components": "Arduino, MOSFET and Driver, Inductor, Capacitors, Diode or Synchronous MOSFET, Current Sensor, Voltage Dividers, Solar Panel, Battery",
+    "software_components": "Arduino IDE, Spreadsheet for Design Calculations",
+    "applications": [
+      "Learning converter design",
+      "Custom solar chargers",
+      "Student projects",
+      "Prototype development"
+    ],
+    "advantages": [
+      "Clear learning path",
+      "Hands-on verification",
+      "Reusable design method"
+    ],
+    "limitations": [
+      "Arduino speed and ADC limits",
+      "Hand-wound inductor tolerance",
+      "Needs measurement tools"
+    ],
+    "future_scope": [
+      "Closed-loop current control",
+      "Higher-resolution ADC",
+      "Telemetry",
+      "PCB version"
+    ],
+    "conclusion": "The MPPT Design Walkthrough with Arduino project shows how core electrical engineering principles can be turned into a working, testable prototype or study. Designing and measuring it builds skill in calculation, safe practice, modelling and validation, and it provides a solid base for further extension.",
+    "reference": "https://how2electronics.com/designing-of-mppt-solar-charge-controller-using-arduino/",
+    "also_in": [
+      "hardware"
+    ]
+  },
+  {
+    "product_name": "Synchronous Buck MPPT Controller (Video Series Build)",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "A replica of a multi-video YouTube build of a high-efficiency synchronous buck MPPT controller.",
+    "tech": "Synchronous Buck, MPPT, Solar Charge Controller, Gate Driver, YouTube Series",
+    "abstract": "Following a structured video series, this project builds a solar charge controller with a synchronous buck stage for high efficiency, learning each subsystem and then integrating and testing the whole controller.",
+    "keywords": [
+      "Synchronous Buck",
+      "MPPT",
+      "Solar",
+      "YouTube Series",
+      "Charge Controller",
+      "Gate Driver",
+      "Efficiency",
+      "Power Electronics"
+    ],
+    "project_description": "The build covers the power stage, gate driving, sensing, the MPPT algorithm and protection in sequence. Each block is built and tested separately, then combined. Final testing measures efficiency across input conditions and verifies protections such as reverse current and over-temperature.",
+    "project_features": [
+      "Synchronous rectification for efficiency",
+      "Gate driver and dead-time",
+      "Sensing and calibration",
+      "MPPT algorithm implementation",
+      "Protection features",
+      "Staged build and test"
+    ],
+    "hardware_components": "Microcontroller, MOSFETs, Gate Driver, Inductor, Capacitors, Current/Voltage Sensors, Solar Panel, Battery, Heat Sink",
+    "software_components": "Arduino IDE/MCU Toolchain, Serial Monitor",
+    "applications": [
+      "Off-grid solar systems",
+      "Learning power electronics",
+      "Portable power",
+      "Maker projects"
+    ],
+    "advantages": [
+      "Structured learning path",
+      "High efficiency design",
+      "Modular testing"
+    ],
+    "limitations": [
+      "Time-consuming build",
+      "Needs careful layout",
+      "Requires bench tools"
+    ],
+    "future_scope": [
+      "Telemetry",
+      "Higher power",
+      "Multi-phase interleaving",
+      "Custom PCB"
+    ],
+    "conclusion": "The Synchronous Buck MPPT Controller (Video Series Build) project shows how core electrical engineering principles can be turned into a working, testable prototype or study. Designing and measuring it builds skill in calculation, safe practice, modelling and validation, and it provides a solid base for further extension.",
+    "reference": "https://www.youtube.com/playlist?list=PLKKWqRHaIB22U4T864YoIUH2t9smU1MOK",
+    "also_in": [
+      "hardware"
+    ]
+  },
+  {
+    "product_name": "PV Power Forecasting with LSTM",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "A neural network that predicts solar output from weather data using an LSTM model.",
+    "tech": "Python, LSTM, Time-Series Forecasting, Solar Irradiance, TensorFlow/PyTorch",
+    "abstract": "Solar output varies with weather, making forecasting valuable for grid and storage operation. This project trains an LSTM on historical irradiance, temperature and power data to forecast PV output hours ahead and compares it with simple baselines.",
+    "keywords": [
+      "Solar Forecasting",
+      "LSTM",
+      "Machine Learning",
+      "Time Series",
+      "PV",
+      "Irradiance",
+      "Prediction",
+      "Python"
+    ],
+    "project_description": "Historical weather and PV output are cleaned and windowed into sequences. An LSTM network is trained to predict the next hours of power, and performance is measured by RMSE and MAE against persistence and regression baselines. Results are plotted for clear and cloudy days.",
+    "project_features": [
+      "Data cleaning and windowing",
+      "LSTM forecasting model",
+      "Baseline model comparison",
+      "RMSE and MAE evaluation",
+      "Clear versus cloudy day analysis",
+      "Forecast plots"
+    ],
+    "hardware_components": "No hardware (software project); optional PV logger as data source",
+    "software_components": "Python, TensorFlow or PyTorch, Pandas, scikit-learn, Matplotlib",
+    "applications": [
+      "Grid operation planning",
+      "Battery scheduling",
+      "Solar plant management",
+      "Energy research"
+    ],
+    "advantages": [
+      "Improves planning",
+      "Practical ML skills",
+      "Uses public datasets"
+    ],
+    "limitations": [
+      "Accuracy depends on weather data quality",
+      "Needs training data",
+      "Sudden cloud events hard to predict"
+    ],
+    "future_scope": [
+      "Sky-image inputs",
+      "Probabilistic forecasts",
+      "Edge deployment",
+      "Integration with energy management"
+    ],
+    "conclusion": "The PV Power Forecasting with LSTM project shows how core electrical engineering principles can be turned into a working, testable prototype or study. Designing and measuring it builds skill in calculation, safe practice, modelling and validation, and it provides a solid base for further extension.",
+    "reference": "https://www.projectiumresearch.com/2026/03/50-electrical-engineering-project-ideas.html",
+    "also_in": []
+  },
+  {
+    "product_name": "PWM vs MPPT Charge Controller Comparison",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "A side-by-side build and measurement of PWM and MPPT solar charge controllers on the same panel.",
+    "tech": "PWM Charge Controller, MPPT, Solar Panel, Energy Harvest Measurement",
+    "abstract": "This project builds or uses both controller types and measures how much energy each harvests from the same panel and battery under identical conditions, quantifying the benefit of MPPT.",
+    "keywords": [
+      "PWM",
+      "MPPT",
+      "Solar",
+      "Charge Controller",
+      "Comparison",
+      "Energy Harvest",
+      "Battery",
+      "Testing"
+    ],
+    "project_description": "A panel feeds two controllers in turn, or two matched panels feed one each. Voltage, current and energy delivered to the battery are logged over several hours at different irradiance and battery states. Results show when MPPT gives the largest gain, such as with cold panels or low battery voltage.",
+    "project_features": [
+      "Two controller types under test",
+      "Matched test conditions",
+      "Energy harvest logging",
+      "Gain versus battery voltage",
+      "Temperature effects",
+      "Comparison report"
+    ],
+    "hardware_components": "Solar Panels, PWM Controller, MPPT Controller (DIY or module), Battery, Data Logger (Arduino/INA219), Loads",
+    "software_components": "Arduino IDE, Spreadsheet/Python for Analysis",
+    "applications": [
+      "Choosing charge controllers",
+      "Solar system design",
+      "Education labs",
+      "Product evaluation"
+    ],
+    "advantages": [
+      "Clear evidence for design choices",
+      "Simple measurement setup",
+      "Practical insight"
+    ],
+    "limitations": [
+      "Weather variability needs careful control",
+      "Needs long logging",
+      "Result depends on panel and battery"
+    ],
+    "future_scope": [
+      "Add partial-shading tests",
+      "Cost-benefit analysis",
+      "Seasonal tests",
+      "Automatic test rig"
+    ],
+    "conclusion": "The PWM vs MPPT Charge Controller Comparison project shows how core electrical engineering principles can be turned into a working, testable prototype or study. Designing and measuring it builds skill in calculation, safe practice, modelling and validation, and it provides a solid base for further extension.",
+    "reference": "https://www.youtube.com/watch?v=t7lguYUiey4",
+    "also_in": [
+      "hardware"
+    ]
+  },
+  {
+    "product_name": "Energy-Efficient Street Lighting",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "LED street lights that dim according to traffic and ambient light to save energy.",
+    "tech": "LED Driver, LDR, PIR/Radar Sensor, Microcontroller, PWM Dimming",
+    "abstract": "This project creates a street-lighting controller that switches lights on at dusk and dims them when no vehicles or pedestrians are nearby, brightening when motion is detected. Energy savings are measured against always-full-brightness lighting.",
+    "keywords": [
+      "Street Lighting",
+      "LED",
+      "Energy Saving",
+      "PIR",
+      "LDR",
+      "PWM Dimming",
+      "Smart City",
+      "Microcontroller"
+    ],
+    "project_description": "An LDR senses ambient light and PIR or radar sensors detect movement. The microcontroller sets PWM brightness levels through an LED driver and communicates with neighbouring poles so lights ahead of a vehicle brighten in advance. Energy metering compares consumption with a fixed-brightness reference.",
+    "project_features": [
+      "Dusk-to-dawn automatic switching",
+      "Motion-based brightness control",
+      "PWM LED dimming",
+      "Neighbour pole coordination",
+      "Energy savings measurement",
+      "Fault reporting"
+    ],
+    "hardware_components": "LED Street Light Module, LED Driver with PWM Input, Arduino/ESP32, LDR, PIR or Radar Sensors, Energy Meter Module, Power Supply",
+    "software_components": "Arduino IDE, Simple Control Code, Optional MQTT Dashboard",
+    "applications": [
+      "Municipal street lighting",
+      "Campus roads",
+      "Highways and parking lots",
+      "Smart-city pilots"
+    ],
+    "advantages": [
+      "Significant energy savings",
+      "Longer LED life",
+      "Reduced light pollution"
+    ],
+    "limitations": [
+      "Sensor placement matters",
+      "Safety standards for minimum light",
+      "Installation cost"
+    ],
+    "future_scope": [
+      "Solar powering",
+      "City-wide IoT management",
+      "Adaptive scheduling",
+      "Fault detection"
+    ],
+    "conclusion": "The Energy-Efficient Street Lighting project shows how core electrical engineering principles can be turned into a working, testable prototype or study. Designing and measuring it builds skill in calculation, safe practice, modelling and validation, and it provides a solid base for further extension.",
+    "reference": "https://www.projectiumresearch.com/2026/03/50-electrical-engineering-project-ideas.html",
+    "also_in": [
+      "hardware"
+    ]
+  },
+  {
+    "product_name": "DC-DC Boost Converter for Solar Charger",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "A boost converter design that steps low panel voltage up to charge a higher-voltage battery.",
+    "tech": "Boost Converter, Solar Charger, PWM Control, Inductor Design",
+    "abstract": "This project designs, simulates and builds a boost converter that raises the voltage from a small solar panel to charge a battery, studying duty cycle, inductor ripple and efficiency.",
+    "keywords": [
+      "Boost Converter",
+      "DC-DC",
+      "Solar Charger",
+      "Power Electronics",
+      "Inductor",
+      "PWM",
+      "Battery",
+      "Design"
+    ],
+    "project_description": "Design equations give duty cycle, inductor and capacitor values for the chosen input and output. The converter is simulated first, then built with a PWM controller and feedback for voltage or current regulation. Measured efficiency and ripple are compared with simulation across loads.",
+    "project_features": [
+      "Design equation calculations",
+      "Simulation before building",
+      "PWM feedback control",
+      "Efficiency measurement",
+      "Ripple analysis",
+      "Battery charging demonstration"
+    ],
+    "hardware_components": "Boost Converter Components (MOSFET, Diode, Inductor, Capacitors), PWM Controller IC or Microcontroller, Solar Panel, Battery, Load, Heat Sink",
+    "software_components": "LTspice or Proteus, Arduino IDE (optional)",
+    "applications": [
+      "Low-voltage solar charging",
+      "Portable chargers",
+      "LED drivers",
+      "Power-electronics education"
+    ],
+    "advantages": [
+      "Simple basic topology",
+      "Good learning foundation",
+      "Low cost"
+    ],
+    "limitations": [
+      "Efficiency drops at high boost ratios",
+      "Inductor saturation risk",
+      "Needs MPPT for best use"
+    ],
+    "future_scope": [
+      "Add MPPT",
+      "Interleaved boost",
+      "Digital control",
+      "Higher power version"
+    ],
+    "conclusion": "The DC-DC Boost Converter for Solar Charger project shows how core electrical engineering principles can be turned into a working, testable prototype or study. Designing and measuring it builds skill in calculation, safe practice, modelling and validation, and it provides a solid base for further extension.",
+    "reference": "https://microcontrollerslab.com/power-electronics-projects/",
+    "also_in": []
+  },
+  {
+    "product_name": "Bidirectional DC-DC Converter for Energy Storage",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "A converter that controls power flow in both directions between a battery and a DC bus.",
+    "tech": "Bidirectional Converter, Buck-Boost, Battery Storage, Control Loops",
+    "abstract": "This project designs a bidirectional DC-DC converter that charges a battery from a DC bus and discharges it back to the bus, using control loops for current and voltage. It is a core block for microgrids and EVs.",
+    "keywords": [
+      "Bidirectional Converter",
+      "DC-DC",
+      "Energy Storage",
+      "Battery",
+      "Microgrid",
+      "Power Electronics",
+      "Control",
+      "EV"
+    ],
+    "project_description": "A half-bridge topology with an inductor works as a buck in one direction and a boost in the other. Current-mode control regulates battery charge and discharge, with an outer loop for bus voltage. Simulation and a small prototype demonstrate smooth transitions between modes and efficiency in both directions.",
+    "project_features": [
+      "Two-way power flow",
+      "Current and voltage control loops",
+      "Seamless mode transition",
+      "Battery charge and discharge control",
+      "Efficiency in both directions",
+      "Protection limits"
+    ],
+    "hardware_components": "Half-Bridge MOSFETs, Gate Driver, Inductor, Capacitors, Current and Voltage Sensors, Microcontroller/DSP, Battery, DC Supply and Load",
+    "software_components": "MATLAB/Simulink, PLECS or LTspice, Microcontroller Firmware",
+    "applications": [
+      "Microgrid storage interfaces",
+      "EV powertrains",
+      "Regenerative systems",
+      "UPS systems"
+    ],
+    "advantages": [
+      "Single converter for both directions",
+      "Key storage building block",
+      "Teaches control design"
+    ],
+    "limitations": [
+      "Control complexity",
+      "Needs careful dead-time",
+      "Component stress in boost mode"
+    ],
+    "future_scope": [
+      "Isolated dual active bridge",
+      "Digital control on DSP",
+      "V2G application",
+      "Interleaving"
+    ],
+    "conclusion": "The Bidirectional DC-DC Converter for Energy Storage project shows how core electrical engineering principles can be turned into a working, testable prototype or study. Designing and measuring it builds skill in calculation, safe practice, modelling and validation, and it provides a solid base for further extension.",
+    "reference": "https://microcontrollerslab.com/power-electronics-projects/",
+    "also_in": []
+  },
+  {
+    "product_name": "Resonant LLC DC-DC Converter",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "An LLC or series-resonant converter designed for soft switching and high efficiency.",
+    "tech": "LLC Resonant Converter, Soft Switching, ZVS, Transformer Design",
+    "abstract": "This project designs a resonant DC-DC converter that achieves zero-voltage switching over a range of loads, studying gain curves, resonant tank design and efficiency improvements over hard-switched converters.",
+    "keywords": [
+      "LLC",
+      "Resonant Converter",
+      "ZVS",
+      "Soft Switching",
+      "DC-DC",
+      "Transformer",
+      "Efficiency",
+      "Power Electronics"
+    ],
+    "project_description": "The resonant tank (series inductor, magnetising inductance and capacitor) is designed with first-harmonic analysis to give the required gain range. Frequency control regulates the output, and simulation shows ZVS operation. A small prototype or detailed simulation compares losses with a hard-switched design.",
+    "project_features": [
+      "Resonant tank design",
+      "Frequency-controlled regulation",
+      "Zero-voltage switching",
+      "Gain curve analysis",
+      "Efficiency comparison",
+      "Transformer design"
+    ],
+    "hardware_components": "MOSFET Half-Bridge, Resonant Inductor and Capacitor, Transformer, Rectifier, Gate Driver, Controller (LLC IC or MCU), DC Supply",
+    "software_components": "LTspice/PLECS, MATLAB, Microcontroller Firmware",
+    "applications": [
+      "Server and telecom power supplies",
+      "EV on-board chargers",
+      "LED drivers",
+      "High-efficiency adapters"
+    ],
+    "advantages": [
+      "High efficiency",
+      "Low switching loss and EMI",
+      "Compact high-frequency design"
+    ],
+    "limitations": [
+      "Complex design process",
+      "Wide frequency range needed for wide input",
+      "Magnetics design effort"
+    ],
+    "future_scope": [
+      "Digital frequency control",
+      "Synchronous rectification",
+      "GaN devices",
+      "Full prototype testing"
+    ],
+    "conclusion": "The Resonant LLC DC-DC Converter project shows how core electrical engineering principles can be turned into a working, testable prototype or study. Designing and measuring it builds skill in calculation, safe practice, modelling and validation, and it provides a solid base for further extension.",
+    "reference": "https://microcontrollerslab.com/power-electronics-projects/",
+    "also_in": []
+  },
+  {
+    "product_name": "Grid-Tied Three-Phase Inverter",
+    "prodid": 0,
+    "category_slug": "electrical",
+    "highlighttitle": "A current-controlled three-phase inverter designed and simulated to synchronise with the grid.",
+    "tech": "Three-Phase Inverter, PLL, Current Control, Grid Synchronisation, MATLAB/Simulink",
+    "abstract": "This project designs a grid-connected inverter that uses a phase-locked loop to synchronise with the grid and a current controller to inject the desired real and reactive power, examining harmonics and grid-code behaviour.",
+    "keywords": [
+      "Grid-Tied Inverter",
+      "PLL",
+      "dq Control",
+      "LCL Filter",
+      "Three-Phase",
+      "Solar",
+      "Synchronisation",
+      "Power Electronics"
+    ],
+    "project_description": "A three-phase voltage-source inverter connects through an LCL filter. A PLL tracks grid phase, and dq-frame PI controllers regulate injected current. Simulation shows step changes in power, response to voltage sags and current THD, and the filter is checked for resonance and attenuation.",
+    "project_features": [
+      "Three-phase VSI with LCL filter",
+      "PLL grid synchronisation",
+      "dq current control",
+      "Active and reactive power control",
+      "THD analysis",
+      "Sag response"
+    ],
+    "hardware_components": "No hardware (simulation project); optional lab inverter with DSP",
+    "software_components": "MATLAB/Simulink, PLECS, C Code for DSP (optional)",
+    "applications": [
+      "Solar PV inverters",
+      "Wind converters",
+      "Battery storage inverters",
+      "Grid integration research"
+    ],
+    "advantages": [
+      "Core skill for renewable systems",
+      "Clear controller design workflow",
+      "Measurable power quality"
+    ],
+    "limitations": [
+      "Simulation-based unless hardware built",
+      "Filter and control tuning complexity",
+      "Grid-code details are extensive"
+    ],
+    "future_scope": [
+      "Low-voltage ride-through",
+      "Grid-forming control",
+      "Hardware implementation",
+      "Harmonic compensation"
+    ],
+    "conclusion": "The Grid-Tied Three-Phase Inverter project shows how core electrical engineering principles can be turned into a working, testable prototype or study. Designing and measuring it builds skill in calculation, safe practice, modelling and validation, and it provides a solid base for further extension.",
+    "reference": "https://instrumentationtools.com/top-100-power-electronics-projects-for-engineering-students/",
+    "also_in": []
+  }
+]

@@ -1,0 +1,3186 @@
+[
+ {
+  "table": "Project_Software",
+  "prodid": 1,
+  "productname": "Automated Malware Detection System",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "computer-it",
+   "ai-ds"
+  ],
+  "project_types": [],
+  "difficulty": "advanced",
+  "est_time_hours": "40-60 hrs",
+  "reason": "ML malware classifier plus app front-end; needs feature engineering and model evaluation"
+ },
+ {
+  "table": "Project_Software",
+  "prodid": 3,
+  "productname": "Secure Email Communication Platform",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "computer-it"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "30-40 hrs",
+  "reason": "End-to-end encrypted mail web app; applied cryptography with standard libraries"
+ },
+ {
+  "table": "Project_Software",
+  "prodid": 4,
+  "productname": "Network Traffic Analysis and Anomaly Detection",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "computer-it",
+   "ai-ds"
+  ],
+  "project_types": [],
+  "difficulty": "advanced",
+  "est_time_hours": "40-60 hrs",
+  "reason": "Packet capture + ML anomaly detection; networking and data-science depth"
+ },
+ {
+  "table": "Project_Software",
+  "prodid": 5,
+  "productname": "Password Manager with Two-Factor Authentication",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "computer-it"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "20-30 hrs",
+  "reason": "CRUD web app with encryption and OTP-based 2FA; well-scoped"
+ },
+ {
+  "table": "Project_Software",
+  "prodid": 6,
+  "productname": "Cybersecurity Risk Assessment Tool",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "computer-it"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "25-35 hrs",
+  "reason": "Fuzzy-logic risk scoring tool; modest maths, web UI"
+ },
+ {
+  "table": "Project_Software",
+  "prodid": 7,
+  "productname": "Remote Work Security Toolkit",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "computer-it"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "30-40 hrs",
+  "reason": "Multi-layer security toolkit; breadth of modules rather than depth"
+ },
+ {
+  "table": "Project_Software",
+  "prodid": 8,
+  "productname": "AI-Driven Cybersecurity Threat Hunting Tool",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "final-year",
+   "pg"
+  ],
+  "branches": [
+   "computer-it",
+   "ai-ds"
+  ],
+  "project_types": [],
+  "difficulty": "advanced",
+  "est_time_hours": "50-70 hrs",
+  "reason": "AI-driven threat hunting on network data; research-style ML pipeline"
+ },
+ {
+  "table": "Project_Software",
+  "prodid": 25,
+  "productname": "Resume Parser : AI Project",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "computer-it",
+   "ai-ds"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "20-30 hrs",
+  "reason": "Tagged mini project: NLP/GenAI resume scoring web app"
+ },
+ {
+  "table": "Project_Software",
+  "prodid": 26,
+  "productname": "AI Video Summarization and Quiz Generation Project",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "ai-ds",
+   "computer-it"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "25-35 hrs",
+  "reason": "GenAI summaries and quiz generation from videos; API orchestration"
+ },
+ {
+  "table": "Project_Software",
+  "prodid": 27,
+  "productname": "AI-Powered Recommendation System",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "ai-ds",
+   "computer-it"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "25-35 hrs",
+  "reason": "Multi-user recommender with NLP/GenAI; standard techniques"
+ },
+ {
+  "table": "Project_Software",
+  "prodid": 28,
+  "productname": "Question and Answering System using RAG : AI",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "ai-ds",
+   "computer-it"
+  ],
+  "project_types": [],
+  "difficulty": "advanced",
+  "est_time_hours": "30-40 hrs",
+  "reason": "RAG pipeline with retrieval, chunking and generation; current GenAI stack"
+ },
+ {
+  "table": "Project_Software",
+  "prodid": 29,
+  "productname": "AI based Content Planner",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "computer-it",
+   "ai-ds"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "25-35 hrs",
+  "reason": "Django + GenAI content planner; collaborative CRUD plus AI features"
+ },
+ {
+  "table": "Project_Software",
+  "prodid": 30,
+  "productname": "Keyword Research using Genai",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "computer-it",
+   "ai-ds"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "20-30 hrs",
+  "reason": "Tagged mini project: keyword/trend analysis web app"
+ },
+ {
+  "table": "Project_Software",
+  "prodid": 31,
+  "productname": "PicQuery: Reverse Image Search and Insight Engine",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "ai-ds",
+   "computer-it"
+  ],
+  "project_types": [],
+  "difficulty": "advanced",
+  "est_time_hours": "40-60 hrs",
+  "reason": "Tagged major project: reverse image search with CV + GenAI"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 2,
+  "productname": "Anti-theft Flooring System",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "extc-ece",
+   "computer-it"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "15-20 hrs",
+  "reason": "ESP32-CAM + piezo tile with web upload; few subsystems"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 9,
+  "productname": "Robotic ARM for Material Segregation",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "extc-ece",
+   "mechanical"
+  ],
+  "project_types": [],
+  "difficulty": "advanced",
+  "est_time_hours": "30-40 hrs",
+  "reason": "Servo robotic arm with material sensing and backend; mechanism + control"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 10,
+  "productname": "SALTO - The Jumping Robot",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "mechanical",
+   "extc-ece"
+  ],
+  "project_types": [],
+  "difficulty": "advanced",
+  "est_time_hours": "25-35 hrs",
+  "reason": "Jumping robot inspired by research platform; mechanics-heavy"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 11,
+  "productname": "MIT Transform Smart Desk",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "extc-ece",
+   "computer-it"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "15-25 hrs",
+  "reason": "ESP32 desk with servos, LEDs and web visuals; demo-style build"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 12,
+  "productname": "IoT Interactive Aquarium",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "extc-ece",
+   "computer-it"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "15-25 hrs",
+  "reason": "ESP32 lights/feeder control with app and QR info"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 13,
+  "productname": "Smart Locker System",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "extc-ece",
+   "computer-it"
+  ],
+  "project_types": [],
+  "difficulty": "advanced",
+  "est_time_hours": "30-40 hrs",
+  "reason": "Four-factor locker (fingerprint, RFID, OTP, web); integration-heavy"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 14,
+  "productname": "Smart Vending Machine",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "extc-ece",
+   "computer-it"
+  ],
+  "project_types": [],
+  "difficulty": "advanced",
+  "est_time_hours": "30-40 hrs",
+  "reason": "Vendor registration + online payment + dispensing; full-stack IoT"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 15,
+  "productname": "Smart Pill Reminder and Automatic Medicine Dispensing System",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "extc-ece",
+   "biomedical",
+   "computer-it"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "25-35 hrs",
+  "reason": "Pill dispenser with Nano + ESP32 + app; healthcare IoT"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 16,
+  "productname": "EBike Speed Controller System",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "extc-ece",
+   "automobile",
+   "electrical"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "15-25 hrs",
+  "reason": "ESP32 e-bike motor speed control with display"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 17,
+  "productname": "Weather Station",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "extc-ece",
+   "instrumentation"
+  ],
+  "project_types": [],
+  "difficulty": "beginner",
+  "est_time_hours": "8-12 hrs",
+  "reason": "DHT11 + OLED + ThingSpeak; classic first IoT build"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 18,
+  "productname": "Smart Home Controlling System",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "extc-ece",
+   "computer-it",
+   "electrical"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "15-20 hrs",
+  "reason": "Appliance control via relays with app and web dashboard"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 19,
+  "productname": "Radar System",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "extc-ece"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "12-18 hrs",
+  "reason": "Ultrasonic radar sweep with servo and logging"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 20,
+  "productname": "Smart Irrigation System",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "extc-ece",
+   "computer-it"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "12-18 hrs",
+  "reason": "Soil-moisture relay irrigation with cloud logging"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 21,
+  "productname": "Smart Parking System",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "extc-ece",
+   "computer-it",
+   "civil"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "25-35 hrs",
+  "reason": "Slot detection, gate, booking and test payments"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 22,
+  "productname": "Smart Attendence System",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "extc-ece",
+   "computer-it"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "15-25 hrs",
+  "reason": "Keypad/OLED attendance with web registration and timetable"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 23,
+  "productname": "Transmission Line Fault Detection",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "electrical",
+   "extc-ece"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "20-30 hrs",
+  "reason": "Line fault detection with auto cut-off and alerts; power-system concept"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 32,
+  "productname": "IoT-Enabled Smart Object Sorting Machine with Real-Time Monitoring",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "extc-ece",
+   "mechanical",
+   "instrumentation"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "25-35 hrs",
+  "reason": "Conveyor sorter by colour and magnetism with IoT logging"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 33,
+  "productname": "iBin: IoT-Based Smart Waste Sorting and Monitoring System",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "extc-ece",
+   "computer-it",
+   "civil"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "15-25 hrs",
+  "reason": "Wet/dry dustbin with servo, level sensing and cloud"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 34,
+  "productname": "Smart Biometric Door Access System with IoT Integration",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "extc-ece",
+   "computer-it"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "15-20 hrs",
+  "reason": "Fingerprint door lock with app and cloud log"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 35,
+  "productname": "Smart IoT-Based Door Access and Monitoring System",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "extc-ece",
+   "computer-it"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "15-20 hrs",
+  "reason": "RFID door lock with app and cloud log"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 36,
+  "productname": "Smart IoT-Enabled Bluetooth Car with Remote Monitoring",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "extc-ece",
+   "automobile"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "15-20 hrs",
+  "reason": "Bluetooth car with sensors and cloud telemetry"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 37,
+  "productname": "Guardian Briefcase: An Intelligent Human-Following & Security System",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "extc-ece",
+   "mechanical"
+  ],
+  "project_types": [],
+  "difficulty": "advanced",
+  "est_time_hours": "30-40 hrs",
+  "reason": "Human-following briefcase with tracking and security; control + mechanics"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 38,
+  "productname": "Smart Firefighting Robot with Dual Mode Operation",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "extc-ece",
+   "mechanical"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "25-30 hrs",
+  "reason": "Flame-sensing robot with pump, auto/manual modes"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 39,
+  "productname": "Smart IoT-Based Automated Pet Feeder with Real-Time Monitoring",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "extc-ece",
+   "computer-it"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "12-18 hrs",
+  "reason": "Servo food dispenser with app scheduling and logs"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 40,
+  "productname": "Autonomous Mini Car for Ultrasonic Collision Avoidance",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "extc-ece",
+   "automobile"
+  ],
+  "project_types": [],
+  "difficulty": "beginner",
+  "est_time_hours": "8-12 hrs",
+  "reason": "Arduino Nano + HC-SR04 + L298N obstacle avoider"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 41,
+  "productname": "Automatic Rain-Sensing Cloth Shade System",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "extc-ece"
+  ],
+  "project_types": [],
+  "difficulty": "beginner",
+  "est_time_hours": "6-10 hrs",
+  "reason": "Rain sensor + servo cardboard model"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 42,
+  "productname": "Smart Auto Door System Using Motion Detection",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "extc-ece"
+  ],
+  "project_types": [],
+  "difficulty": "beginner",
+  "est_time_hours": "5-8 hrs",
+  "reason": "PIR + servo cardboard door model"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 43,
+  "productname": "Smart Waste Segregation Bin",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "extc-ece",
+   "civil"
+  ],
+  "project_types": [],
+  "difficulty": "beginner",
+  "est_time_hours": "8-12 hrs",
+  "reason": "IR + moisture sensor wet/dry bin model"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 44,
+  "productname": "Smart Gas Leakage Detector with Safety Alert System",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "extc-ece",
+   "instrumentation"
+  ],
+  "project_types": [],
+  "difficulty": "beginner",
+  "est_time_hours": "8-12 hrs",
+  "reason": "MQ sensor gas alarm with exhaust fan"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 45,
+  "productname": "Smart Plant Irrigation and Humidity Control System",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "extc-ece",
+   "instrumentation"
+  ],
+  "project_types": [],
+  "difficulty": "beginner",
+  "est_time_hours": "10-14 hrs",
+  "reason": "Soil moisture pump + DHT11 mist control"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 46,
+  "productname": "Smart Automatic Street Light System",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "extc-ece",
+   "electrical",
+   "civil"
+  ],
+  "project_types": [],
+  "difficulty": "beginner",
+  "est_time_hours": "5-8 hrs",
+  "reason": "LDR + relay automatic street light"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 47,
+  "productname": "Smart 1-Axis Solar Tracker System",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "extc-ece",
+   "electrical"
+  ],
+  "project_types": [],
+  "difficulty": "beginner",
+  "est_time_hours": "8-12 hrs",
+  "reason": "Two-LDR single-servo solar tracker"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 48,
+  "productname": "Smart Dual-Axis Solar Tracker System",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "extc-ece",
+   "electrical",
+   "mechanical"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "12-16 hrs",
+  "reason": "Four-LDR two-servo tracker; adds mechanical alignment"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 49,
+  "productname": "Smart Touchless Water Dispenser",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "extc-ece"
+  ],
+  "project_types": [],
+  "difficulty": "beginner",
+  "est_time_hours": "6-10 hrs",
+  "reason": "IR sensor + relay pump touchless tap"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 50,
+  "productname": "Smart Water Level Indicator Using Arduino",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "extc-ece",
+   "civil"
+  ],
+  "project_types": [],
+  "difficulty": "beginner",
+  "est_time_hours": "5-8 hrs",
+  "reason": "Water level sensor with LEDs and buzzer"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 51,
+  "productname": "Smart Rain-Activated Car Wiper",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "extc-ece",
+   "automobile"
+  ],
+  "project_types": [],
+  "difficulty": "beginner",
+  "est_time_hours": "8-12 hrs",
+  "reason": "Rain sensor driving a servo wiper"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 52,
+  "productname": "Smart Staircase Lighting System",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "extc-ece",
+   "electrical"
+  ],
+  "project_types": [],
+  "difficulty": "beginner",
+  "est_time_hours": "5-8 hrs",
+  "reason": "IR-triggered LED staircase lighting"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 53,
+  "productname": "Mini Wireless Power Transfer Module",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "electrical",
+   "extc-ece"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "8-12 hrs",
+  "reason": "Coil + MOSFET inductive power transfer; needs coil tuning"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 54,
+  "productname": "LiFi Audio Transmission Mini System",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "extc-ece"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "8-12 hrs",
+  "reason": "LiFi audio over LED to solar panel with amplifier"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 55,
+  "productname": "BLE-Controlled Smart Car Using ESP32",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "extc-ece",
+   "automobile"
+  ],
+  "project_types": [],
+  "difficulty": "beginner",
+  "est_time_hours": "10-14 hrs",
+  "reason": "ESP32 BLE four-wheel car with phone control"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 57,
+  "productname": "AI-Based Smart Medicine Reminder and Dispensing System",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "extc-ece",
+   "biomedical",
+   "computer-it"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "25-35 hrs",
+  "reason": "RTC-scheduled dispenser with IoT cloud; healthcare"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 58,
+  "productname": "AI-Based Fall Detection and Alert System for Senior Citizens",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "extc-ece",
+   "biomedical",
+   "ai-ds"
+  ],
+  "project_types": [],
+  "difficulty": "advanced",
+  "est_time_hours": "35-45 hrs",
+  "reason": "MPU6050 fall-detection ML model with GPS/GSM alerts"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 59,
+  "productname": "Smart Respiratory Monitoring System using IoT Sensors",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "biomedical",
+   "extc-ece",
+   "instrumentation"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "25-35 hrs",
+  "reason": "Airflow sensing respiratory monitor with IoT dashboard"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 60,
+  "productname": "Smart Soil Quality Analysis and Automated Fertilizer Recommendation System",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "extc-ece",
+   "instrumentation",
+   "computer-it"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "25-35 hrs",
+  "reason": "NPK/pH/moisture sensing with fertilizer recommendation"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 61,
+  "productname": "IoT-Based Smart Greenhouse Monitoring and Climate Control System",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "extc-ece",
+   "instrumentation",
+   "computer-it"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "18-25 hrs",
+  "reason": "DHT22/soil/LDR greenhouse with relays and dashboard"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 62,
+  "productname": "Automated Seed Sowing Robot for Precision Farming",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "mechanical",
+   "extc-ece"
+  ],
+  "project_types": [],
+  "difficulty": "advanced",
+  "est_time_hours": "35-45 hrs",
+  "reason": "Seed-sowing robot with metering, navigation and GPS"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 63,
+  "productname": "Smart Agricultural Weather Prediction and Decision Support System",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "extc-ece",
+   "computer-it",
+   "ai-ds"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "25-35 hrs",
+  "reason": "Weather sensing + cloud analytics for farm decisions"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 64,
+  "productname": "Smart Kitchen Safety Monitoring and Automation System",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "extc-ece",
+   "instrumentation"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "15-20 hrs",
+  "reason": "Gas/flame/temperature kitchen safety with relays and alerts"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 65,
+  "productname": "Smart Waste Segregation System for Residential Applications",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "extc-ece",
+   "mechanical",
+   "computer-it"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "25-35 hrs",
+  "reason": "Conveyor + camera waste segregation for homes"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 66,
+  "productname": "Smart Water Consumption Monitoring System for Homes",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "extc-ece",
+   "civil",
+   "instrumentation"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "15-25 hrs",
+  "reason": "Flow sensor + ultrasonic level + solenoid with IoT cloud"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 67,
+  "productname": "Autonomous Fire Detection and Rescue Robot",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "extc-ece",
+   "mechanical"
+  ],
+  "project_types": [],
+  "difficulty": "advanced",
+  "est_time_hours": "35-45 hrs",
+  "reason": "Autonomous fire robot with ESP32-CAM, gas and pump"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 68,
+  "productname": "Hybrid Renewable Energy Monitoring and Control System",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "electrical",
+   "extc-ece"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "25-35 hrs",
+  "reason": "Solar + wind monitoring and source switching with IoT"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 69,
+  "productname": "Smart Parking Slot Detection and Reservation System",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "extc-ece",
+   "computer-it",
+   "civil"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "25-35 hrs",
+  "reason": "Slot detection, RFID and Firebase reservations"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 70,
+  "productname": "IoT-Based Smart Street Lighting Monitoring and Adaptive Control System",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "extc-ece",
+   "computer-it",
+   "civil"
+  ],
+  "project_types": [],
+  "difficulty": "advanced",
+  "est_time_hours": "35-45 hrs",
+  "reason": "Adaptive street lighting with custom Flask server and mobile app"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 71,
+  "productname": "Smart Pollution Monitoring and Prediction System",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "extc-ece",
+   "instrumentation",
+   "computer-it"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "20-30 hrs",
+  "reason": "MQ135/dust/DHT sensing with AQI prediction"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 72,
+  "productname": "Automated Inventory Management System using RFID and IoT",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "extc-ece",
+   "computer-it"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "18-25 hrs",
+  "reason": "RFID inventory tracking with database backend"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 73,
+  "productname": "IoT-Based Noise Pollution Monitoring System",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "extc-ece",
+   "instrumentation"
+  ],
+  "project_types": [],
+  "difficulty": "beginner",
+  "est_time_hours": "10-15 hrs",
+  "reason": "Sound sensor decibel logging to cloud"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 74,
+  "productname": "Smart Forest Fire Detection and Alert System",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "extc-ece",
+   "instrumentation"
+  ],
+  "project_types": [],
+  "difficulty": "advanced",
+  "est_time_hours": "30-40 hrs",
+  "reason": "Sensor fusion with LoRa/GSM and GPS for remote areas"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 75,
+  "productname": "Smart RFID-Based Attendance and Access Management System",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "extc-ece",
+   "computer-it"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "15-20 hrs",
+  "reason": "RFID attendance + servo lock with database"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 76,
+  "productname": "IoT-Based Smart Locker System with Remote Access",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "extc-ece",
+   "computer-it"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "25-30 hrs",
+  "reason": "RFID + fingerprint + keypad locker with remote access"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 77,
+  "productname": "Smart Wearable Navigation Assistant for Blind People",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "extc-ece",
+   "biomedical",
+   "computer-it"
+  ],
+  "project_types": [],
+  "difficulty": "advanced",
+  "est_time_hours": "35-45 hrs",
+  "reason": "Wearable obstacle belt with haptics, app and AI voice guidance"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 78,
+  "productname": "Smart IV Drip Rate Monitoring and Alert System",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "biomedical",
+   "extc-ece",
+   "instrumentation"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "20-30 hrs",
+  "reason": "Drop counting + load cell IV monitor with alerts"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 79,
+  "productname": "Wearable Health Vitals Monitoring Band with Emergency SOS",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "biomedical",
+   "extc-ece"
+  ],
+  "project_types": [],
+  "difficulty": "advanced",
+  "est_time_hours": "30-40 hrs",
+  "reason": "Wrist vitals band with MAX30102, GPS, GSM and BLE"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 80,
+  "productname": "Automated Poultry Farm Climate and Feed Monitoring System",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "extc-ece",
+   "instrumentation"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "18-25 hrs",
+  "reason": "Poultry shed climate + ammonia sensing with feeding servos"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 81,
+  "productname": "Smart Drip Irrigation Control System based on Soil Moisture and Weather Forecast",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "extc-ece",
+   "computer-it",
+   "civil"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "15-25 hrs",
+  "reason": "Soil moisture + weather API driven drip valve"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 82,
+  "productname": "IoT-Based Smart Fire Extinguisher Cabinet with Auto Alert",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "extc-ece",
+   "instrumentation",
+   "computer-it"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "25-30 hrs",
+  "reason": "Pressure/presence/tamper monitoring with cloud alerts"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 83,
+  "productname": "Smart Home Intrusion Detection and Automated Response System",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "extc-ece",
+   "computer-it"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "25-35 hrs",
+  "reason": "Multi-sensor intrusion detection with camera and GSM"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 84,
+  "productname": "Solar-Powered Smart Dustbin with Fill-Level Monitoring",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "extc-ece",
+   "civil",
+   "electrical"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "20-30 hrs",
+  "reason": "Solar-powered fill-level bins for collection routing"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 85,
+  "productname": "IoT-Based Smart Helmet for Rider Safety and Accident Alert",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "extc-ece",
+   "automobile"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "25-35 hrs",
+  "reason": "Helmet + alcohol interlock with accident GPS/GSM alert"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 86,
+  "productname": "Smart Library Book Tracking and Automated Return System using RFID",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "extc-ece",
+   "computer-it"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "25-35 hrs",
+  "reason": "RFID library issue/return with MySQL backend"
+ },
+ {
+  "table": "Project_Hardware",
+  "prodid": 87,
+  "productname": "AI-Based Smart Traffic Signal Control System for Congestion Management",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "extc-ece",
+   "civil",
+   "ai-ds"
+  ],
+  "project_types": [],
+  "difficulty": "advanced",
+  "est_time_hours": "40-60 hrs",
+  "reason": "Vehicle-density sensing + CV model for adaptive signals"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 1,
+  "productname": "IoT Smart Energy Meter with ESP32 and Blynk",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "electrical",
+   "extc-ece"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "15-20 hrs",
+  "reason": "Mains V/I sensing and kWh on ESP32; needs safe AC handling"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 2,
+  "productname": "PZEM-004T MQTT Energy Meter with SMS Alerts",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "electrical",
+   "extc-ece",
+   "computer-it"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "12-18 hrs",
+  "reason": "PZEM module + MQTT/Node-RED + SMS; module-based"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 3,
+  "productname": "Arduino MPPT Solar Charge Controller",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "electrical",
+   "extc-ece"
+  ],
+  "project_types": [],
+  "difficulty": "advanced",
+  "est_time_hours": "30-40 hrs",
+  "reason": "Buck converter MPPT with P&O; power-electronics design"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 4,
+  "productname": "DIY 1 kW ESP32 MPPT Solar Charge Controller",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "final-year",
+   "pg"
+  ],
+  "branches": [
+   "electrical",
+   "extc-ece"
+  ],
+  "project_types": [],
+  "difficulty": "advanced",
+  "est_time_hours": "50-70 hrs",
+  "reason": "1 kW synchronous buck MPPT; high-power hardware"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 5,
+  "productname": "Automatic Solar Tracker",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "electrical",
+   "extc-ece"
+  ],
+  "project_types": [],
+  "difficulty": "beginner",
+  "est_time_hours": "8-12 hrs",
+  "reason": "LDR + servo tracker; basic control"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 6,
+  "productname": "Solar UPS with Automatic Changeover",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "electrical"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "20-30 hrs",
+  "reason": "Solar/grid/battery changeover UPS with controller"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 7,
+  "productname": "Solar Water Pumping System",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "electrical",
+   "mechanical"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "25-35 hrs",
+  "reason": "PV pump sizing, motor control and optional Simulink"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 8,
+  "productname": "Hybrid Wind-Solar Power Generator",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "electrical"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "25-35 hrs",
+  "reason": "Wind + solar battery system with charge control"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 9,
+  "productname": "Microgrid Energy Manager (Islanded / Grid-Connected)",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "final-year",
+   "pg"
+  ],
+  "branches": [
+   "electrical"
+  ],
+  "project_types": [],
+  "difficulty": "advanced",
+  "est_time_hours": "40-60 hrs",
+  "reason": "Islanded/grid-connected microgrid energy management"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 10,
+  "productname": "Sine Wave Inverter with PIC and SG3524",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "electrical",
+   "extc-ece"
+  ],
+  "project_types": [],
+  "difficulty": "advanced",
+  "est_time_hours": "30-40 hrs",
+  "reason": "SPWM sine inverter with MOSFETs and transformer"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 11,
+  "productname": "Three-Phase Sine Inverter with Arduino",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "final-year",
+   "pg"
+  ],
+  "branches": [
+   "electrical"
+  ],
+  "project_types": [],
+  "difficulty": "advanced",
+  "est_time_hours": "40-50 hrs",
+  "reason": "Three-phase SPWM inverter driving an induction motor"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 12,
+  "productname": "SimpleFOC BLDC Servo Drive",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "final-year",
+   "pg"
+  ],
+  "branches": [
+   "electrical",
+   "extc-ece"
+  ],
+  "project_types": [],
+  "difficulty": "advanced",
+  "est_time_hours": "35-45 hrs",
+  "reason": "Field-oriented control of BLDC with encoder"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 13,
+  "productname": "Soft Starter for Three-Phase Induction Motor",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "electrical"
+  ],
+  "project_types": [],
+  "difficulty": "advanced",
+  "est_time_hours": "30-40 hrs",
+  "reason": "Thyristor phase-control soft starter on three-phase motor"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 14,
+  "productname": "Regenerative Braking E-Bike with BMS",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "electrical",
+   "automobile"
+  ],
+  "project_types": [],
+  "difficulty": "advanced",
+  "est_time_hours": "40-60 hrs",
+  "reason": "Regenerative braking with BMS limits on an e-bike"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 15,
+  "productname": "Wireless BMS for EV Battery Packs",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "final-year",
+   "pg"
+  ],
+  "branches": [
+   "electrical",
+   "automobile",
+   "extc-ece"
+  ],
+  "project_types": [],
+  "difficulty": "advanced",
+  "est_time_hours": "45-60 hrs",
+  "reason": "Wireless cell-monitoring BMS nodes; research prototype"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 16,
+  "productname": "DIY Qi Wireless Charging Pad",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "electrical",
+   "extc-ece"
+  ],
+  "project_types": [],
+  "difficulty": "beginner",
+  "est_time_hours": "6-10 hrs",
+  "reason": "Qi transmitter module + coil; module-based build"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 17,
+  "productname": "ZVS Royer Wireless Power Transmitter",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "electrical",
+   "extc-ece"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "8-12 hrs",
+  "reason": "ZVS Royer resonant oscillator; high-current care needed"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 18,
+  "productname": "ESP32 Power Monitor with Automatic Power Factor Correction",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "electrical",
+   "extc-ece"
+  ],
+  "project_types": [],
+  "difficulty": "advanced",
+  "est_time_hours": "30-40 hrs",
+  "reason": "Power-quality metering with automatic capacitor switching"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 19,
+  "productname": "NILM Appliance Identifier from Harmonic Signatures",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "final-year",
+   "pg"
+  ],
+  "branches": [
+   "electrical",
+   "ai-ds"
+  ],
+  "project_types": [],
+  "difficulty": "advanced",
+  "est_time_hours": "50-70 hrs",
+  "reason": "NILM harmonic signatures with ML classification"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 20,
+  "productname": "LoRa-Based Transformer Health Monitoring",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "electrical",
+   "extc-ece",
+   "instrumentation"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "25-35 hrs",
+  "reason": "LoRa transformer load/temperature monitoring"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 21,
+  "productname": "Smart IoT Earth Leakage Circuit Breaker with Auto Recloser",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "electrical",
+   "extc-ece"
+  ],
+  "project_types": [],
+  "difficulty": "advanced",
+  "est_time_hours": "25-35 hrs",
+  "reason": "Residual-current trip with IoT auto-recloser; safety-critical"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 22,
+  "productname": "Series Arc Fault Detector",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "final-year",
+   "pg"
+  ],
+  "branches": [
+   "electrical",
+   "extc-ece",
+   "instrumentation"
+  ],
+  "project_types": [],
+  "difficulty": "advanced",
+  "est_time_hours": "40-50 hrs",
+  "reason": "High-frequency CT arc-fault signal detection"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 23,
+  "productname": "Ball and Beam PID Balancer",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "electrical",
+   "instrumentation"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "15-25 hrs",
+  "reason": "Ball and beam PID control rig"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 24,
+  "productname": "Inverted Pendulum Stabiliser",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "final-year",
+   "pg"
+  ],
+  "branches": [
+   "electrical",
+   "instrumentation",
+   "mechanical"
+  ],
+  "project_types": [],
+  "difficulty": "advanced",
+  "est_time_hours": "35-45 hrs",
+  "reason": "Inverted pendulum with state feedback"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 25,
+  "productname": "Smartphone ECG Monitor with AD8232 and ESP32",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "biomedical",
+   "extc-ece",
+   "electrical"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "15-25 hrs",
+  "reason": "AD8232 ECG acquisition with R-peak detection"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 26,
+  "productname": "Real-Time FFT Spectrum Analyser on ESP32",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "extc-ece",
+   "electrical"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "12-18 hrs",
+  "reason": "Real-time FFT on ESP32 with I2S microphone"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 27,
+  "productname": "IoT-Based DIY PLC System",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "electrical",
+   "instrumentation",
+   "extc-ece"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "25-35 hrs",
+  "reason": "ESP32 ladder-logic PLC with isolated I/O and MQTT"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 28,
+  "productname": "IoT Smart Grid Monitor",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "electrical",
+   "extc-ece"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "25-35 hrs",
+  "reason": "Distribution feeder sensor nodes with MQTT dashboard"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 29,
+  "productname": "Grid Stability Study with High Solar PV Share",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "final-year",
+   "pg"
+  ],
+  "branches": [
+   "electrical"
+  ],
+  "project_types": [],
+  "difficulty": "advanced",
+  "est_time_hours": "40-60 hrs",
+  "reason": "IEEE 33-bus load-flow study with high PV share"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 30,
+  "productname": "Solar Microgrid with Load Prioritisation",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "electrical"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "25-35 hrs",
+  "reason": "Solar-battery building supply with load shedding"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 31,
+  "productname": "Short-Circuit Current Predictor with Neural Networks",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "final-year",
+   "pg"
+  ],
+  "branches": [
+   "electrical",
+   "ai-ds"
+  ],
+  "project_types": [],
+  "difficulty": "advanced",
+  "est_time_hours": "40-50 hrs",
+  "reason": "ANN fault-current estimation trained on simulations"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 32,
+  "productname": "STATCOM for Power Quality Improvement",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "final-year",
+   "pg"
+  ],
+  "branches": [
+   "electrical"
+  ],
+  "project_types": [],
+  "difficulty": "advanced",
+  "est_time_hours": "40-60 hrs",
+  "reason": "STATCOM VSC with dq control in Simulink"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 33,
+  "productname": "Open-Source Microgrid SCADA Testbed",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "electrical",
+   "extc-ece",
+   "computer-it"
+  ],
+  "project_types": [],
+  "difficulty": "advanced",
+  "est_time_hours": "35-45 hrs",
+  "reason": "Arduino + Raspberry Pi web SCADA for a microgrid"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 34,
+  "productname": "Microgrid Power Hardware-in-the-Loop Rig",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "final-year",
+   "pg"
+  ],
+  "branches": [
+   "electrical"
+  ],
+  "project_types": [],
+  "difficulty": "advanced",
+  "est_time_hours": "60-80 hrs",
+  "reason": "Power hardware-in-the-loop rig with programmable supplies"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 35,
+  "productname": "Teaching Microgrid Hardware Kit",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "final-year",
+   "pg"
+  ],
+  "branches": [
+   "electrical"
+  ],
+  "project_types": [],
+  "difficulty": "advanced",
+  "est_time_hours": "50-70 hrs",
+  "reason": "Reconfigurable microgrid teaching kit with droop control"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 36,
+  "productname": "Open-Source Residential Battery Management Controller",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "final-year",
+   "pg"
+  ],
+  "branches": [
+   "electrical",
+   "extc-ece"
+  ],
+  "project_types": [],
+  "difficulty": "advanced",
+  "est_time_hours": "40-60 hrs",
+  "reason": "Residential LiFePO4 BMS with balancing and protection"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 37,
+  "productname": "Solar Data Logger with Arduino",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "electrical",
+   "instrumentation"
+  ],
+  "project_types": [],
+  "difficulty": "beginner",
+  "est_time_hours": "10-14 hrs",
+  "reason": "INA219/DS18B20 solar data logger to SD/cloud"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 38,
+  "productname": "LabVIEW PV Monitoring with DAQ",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "electrical",
+   "instrumentation"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "15-25 hrs",
+  "reason": "LabVIEW + DAQ live I-V/P-V curves"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 39,
+  "productname": "Off-Grid Rural Power System Design",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "electrical",
+   "civil"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "20-30 hrs",
+  "reason": "Village off-grid sizing with HOMER/Excel; design study"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 40,
+  "productname": "Micro-Hydro Power Generator",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "electrical",
+   "mechanical",
+   "civil"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "30-40 hrs",
+  "reason": "Micro-hydro turbine-generator with dump-load regulation"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 41,
+  "productname": "Solar EV Charging Station",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "electrical",
+   "automobile"
+  ],
+  "project_types": [],
+  "difficulty": "advanced",
+  "est_time_hours": "40-50 hrs",
+  "reason": "Solar + battery EV charging with energy management"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 42,
+  "productname": "Hybrid Battery-Supercapacitor Power Smoothing",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "final-year",
+   "pg"
+  ],
+  "branches": [
+   "electrical"
+  ],
+  "project_types": [],
+  "difficulty": "advanced",
+  "est_time_hours": "40-60 hrs",
+  "reason": "Battery-supercapacitor hybrid storage with filter control"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 43,
+  "productname": "BQ24650 MPPT Charger PCB",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "final-year",
+   "pg"
+  ],
+  "branches": [
+   "electrical",
+   "extc-ece"
+  ],
+  "project_types": [],
+  "difficulty": "advanced",
+  "est_time_hours": "35-45 hrs",
+  "reason": "Custom BQ24650 MPPT PCB plus own tracking firmware"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 44,
+  "productname": "MPPT Design Walkthrough with Arduino",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "electrical",
+   "extc-ece"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "20-30 hrs",
+  "reason": "Step-by-step MPPT component sizing and code"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 45,
+  "productname": "Synchronous Buck MPPT Controller (Video Series Build)",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "electrical",
+   "extc-ece"
+  ],
+  "project_types": [],
+  "difficulty": "advanced",
+  "est_time_hours": "35-45 hrs",
+  "reason": "Synchronous buck MPPT following a video series"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 46,
+  "productname": "PV Power Forecasting with LSTM",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "electrical",
+   "ai-ds"
+  ],
+  "project_types": [],
+  "difficulty": "advanced",
+  "est_time_hours": "30-40 hrs",
+  "reason": "LSTM solar output forecasting in Python"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 47,
+  "productname": "PWM vs MPPT Charge Controller Comparison",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "electrical"
+  ],
+  "project_types": [],
+  "difficulty": "beginner",
+  "est_time_hours": "10-15 hrs",
+  "reason": "Side-by-side PWM vs MPPT energy measurement"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 48,
+  "productname": "Energy-Efficient Street Lighting",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "electrical",
+   "extc-ece",
+   "civil"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "12-18 hrs",
+  "reason": "LDR/PIR dimming LED street light controller"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 49,
+  "productname": "DC-DC Boost Converter for Solar Charger",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "electrical",
+   "extc-ece"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "15-25 hrs",
+  "reason": "Boost converter design, simulation and build"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 50,
+  "productname": "Bidirectional DC-DC Converter for Energy Storage",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "final-year",
+   "pg"
+  ],
+  "branches": [
+   "electrical",
+   "automobile"
+  ],
+  "project_types": [],
+  "difficulty": "advanced",
+  "est_time_hours": "35-45 hrs",
+  "reason": "Bidirectional buck-boost with current/voltage loops"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 51,
+  "productname": "Resonant LLC DC-DC Converter",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "final-year",
+   "pg"
+  ],
+  "branches": [
+   "electrical"
+  ],
+  "project_types": [],
+  "difficulty": "advanced",
+  "est_time_hours": "40-60 hrs",
+  "reason": "LLC resonant converter with ZVS tank design"
+ },
+ {
+  "table": "Project_Electrical",
+  "prodid": 52,
+  "productname": "Grid-Tied Three-Phase Inverter",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "final-year",
+   "pg"
+  ],
+  "branches": [
+   "electrical"
+  ],
+  "project_types": [],
+  "difficulty": "advanced",
+  "est_time_hours": "40-60 hrs",
+  "reason": "Grid-tied three-phase inverter with PLL and LCL filter"
+ },
+ {
+  "table": "Project_Mechanical",
+  "prodid": 1,
+  "productname": "Smart Solar-Powered Grass Cutting Machine",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "mechanical",
+   "electrical"
+  ],
+  "project_types": [],
+  "difficulty": "beginner",
+  "est_time_hours": "20-30 hrs",
+  "reason": "Solar DC motor rotary cutter on a fabricated frame"
+ },
+ {
+  "table": "Project_Mechanical",
+  "prodid": 2,
+  "productname": "Automatic Pneumatic Can Crusher",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "mechanical"
+  ],
+  "project_types": [],
+  "difficulty": "beginner",
+  "est_time_hours": "15-25 hrs",
+  "reason": "Pneumatic cylinder can crusher; standard fabrication"
+ },
+ {
+  "table": "Project_Mechanical",
+  "prodid": 3,
+  "productname": "Multi-Purpose Agricultural Seeder Machine",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "mechanical"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "25-35 hrs",
+  "reason": "Ground-wheel seed metering with adjustable depth"
+ },
+ {
+  "table": "Project_Mechanical",
+  "prodid": 4,
+  "productname": "Hydraulic Scissor Lift Platform",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "mechanical",
+   "civil"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "30-40 hrs",
+  "reason": "Hydraulic scissor lift with structural design"
+ },
+ {
+  "table": "Project_Mechanical",
+  "prodid": 5,
+  "productname": "Gearless Power Transmission Using Elbow Mechanism",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "mechanical"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "15-25 hrs",
+  "reason": "Elbow-mechanism gearless transmission; precise bending of pins"
+ },
+ {
+  "table": "Project_Mechanical",
+  "prodid": 6,
+  "productname": "Automatic Conveyor Sorting System",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "mechanical"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "20-30 hrs",
+  "reason": "Conveyor with mechanical size/weight sorting guides"
+ },
+ {
+  "table": "Project_Mechanical",
+  "prodid": 7,
+  "productname": "Portable Manual Sheet Metal Bending Machine",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "mechanical"
+  ],
+  "project_types": [],
+  "difficulty": "beginner",
+  "est_time_hours": "15-25 hrs",
+  "reason": "Manual lever sheet-metal bender"
+ },
+ {
+  "table": "Project_Mechanical",
+  "prodid": 8,
+  "productname": "Pedal Operated Water Pump",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "mechanical",
+   "civil"
+  ],
+  "project_types": [],
+  "difficulty": "beginner",
+  "est_time_hours": "15-25 hrs",
+  "reason": "Pedal-driven reciprocating pump"
+ },
+ {
+  "table": "Project_Mechanical",
+  "prodid": 9,
+  "productname": "Automatic Material Handling Trolley",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "mechanical",
+   "automobile",
+   "electrical"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "25-35 hrs",
+  "reason": "Battery motorised trolley with drive and steering"
+ },
+ {
+  "table": "Project_Mechanical",
+  "prodid": 10,
+  "productname": "Plastic Bottle Crushing Machine",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "mechanical"
+  ],
+  "project_types": [],
+  "difficulty": "beginner",
+  "est_time_hours": "15-20 hrs",
+  "reason": "Rotary blade bottle crusher with enclosure"
+ },
+ {
+  "table": "Project_Mechanical",
+  "prodid": 11,
+  "productname": "Automatic Sand Sieving Machine",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "mechanical",
+   "civil"
+  ],
+  "project_types": [],
+  "difficulty": "beginner",
+  "est_time_hours": "15-25 hrs",
+  "reason": "Eccentric-cam vibratory sand sieve"
+ },
+ {
+  "table": "Project_Mechanical",
+  "prodid": 12,
+  "productname": "Mini Hydraulic Press",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "mechanical"
+  ],
+  "project_types": [],
+  "difficulty": "beginner",
+  "est_time_hours": "10-15 hrs",
+  "reason": "Bottle-jack benchtop press demonstrating Pascal's law"
+ },
+ {
+  "table": "Project_Mechanical",
+  "prodid": 13,
+  "productname": "Automatic Floor Cleaning Machine",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "mechanical",
+   "extc-ece"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "15-25 hrs",
+  "reason": "Battery sweeper + mop with pump and motor driver"
+ },
+ {
+  "table": "Project_Mechanical",
+  "prodid": 14,
+  "productname": "Chainless Bicycle Drive Mechanism",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "mechanical",
+   "automobile"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "25-35 hrs",
+  "reason": "Bevel-gear shaft-drive bicycle"
+ },
+ {
+  "table": "Project_Mechanical",
+  "prodid": 15,
+  "productname": "Mini Belt Conveyor with Loading Mechanism",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "mechanical",
+   "extc-ece"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "15-25 hrs",
+  "reason": "PWM-controlled mini conveyor with IR loading chute"
+ },
+ {
+  "table": "Project_Mechanical",
+  "prodid": 16,
+  "productname": "Solar Water Heating System",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "mechanical",
+   "civil"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "25-35 hrs",
+  "reason": "Evacuated-tube thermosyphon water heater"
+ },
+ {
+  "table": "Project_Mechanical",
+  "prodid": 17,
+  "productname": "Automatic Pneumatic Hacksaw Machine",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "mechanical"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "15-25 hrs",
+  "reason": "Pneumatic reciprocating hacksaw with valve control"
+ },
+ {
+  "table": "Project_Mechanical",
+  "prodid": 18,
+  "productname": "Four-Wheel Steering Demonstration Vehicle",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "mechanical",
+   "automobile"
+  ],
+  "project_types": [],
+  "difficulty": "advanced",
+  "est_time_hours": "35-45 hrs",
+  "reason": "Synchronised four-wheel steering prototype vehicle"
+ },
+ {
+  "table": "Project_Mechanical",
+  "prodid": 19,
+  "productname": "Dual Axis Solar Tracking System",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "be",
+   "final-year"
+  ],
+  "branches": [
+   "mechanical",
+   "electrical",
+   "extc-ece"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "25-35 hrs",
+  "reason": "Worm-gear dual-axis tracker with LDR control"
+ },
+ {
+  "table": "Project_Mechanical",
+  "prodid": 20,
+  "productname": "Automatic Pipe Cutting Machine",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "mechanical"
+  ],
+  "project_types": [],
+  "difficulty": "intermediate",
+  "est_time_hours": "20-30 hrs",
+  "reason": "Lead-screw fed motorised pipe cutter with safety shield"
+ },
+ {
+  "table": "Project_Simulation",
+  "prodid": 56,
+  "productname": "Automated Parking Gate Controller",
+  "audience": [
+   "college"
+  ],
+  "levels": [
+   "diploma",
+   "be"
+  ],
+  "branches": [
+   "extc-ece",
+   "computer-it"
+  ],
+  "project_types": [],
+  "difficulty": "beginner",
+  "est_time_hours": "6-10 hrs",
+  "reason": "Proteus-only Arduino gate simulation; no hardware"
+ },
+ {
+  "table": "Project_Craft",
+  "prodid": 24,
+  "productname": "Orgami Parrot",
+  "audience": [
+   "school"
+  ],
+  "levels": [
+   "class-1-4",
+   "class-5-7"
+  ],
+  "branches": [],
+  "project_types": [
+   "craft-art"
+  ],
+  "difficulty": "beginner",
+  "est_time_hours": "1-2 hrs",
+  "reason": "Simple origami parrot; paper folding for young students"
+ }
+]

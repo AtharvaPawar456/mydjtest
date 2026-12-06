@@ -10,7 +10,6 @@ from ..models import (
     EarnTask,
     Homeimgs,
     YTvideos,
-    Contactus,
     ProductCategory,
 )
 from ..product_catalog import get_product_model
@@ -143,16 +142,6 @@ def make_video(**overrides):
     }
     defaults.update(overrides)
     return YTvideos.objects.create(**defaults)
-
-
-def make_contact_message(**overrides):
-    defaults = {
-        "name": "Tester",
-        "emailid": "tester@example.com",
-        "msg": "Hello",
-    }
-    defaults.update(overrides)
-    return Contactus.objects.create(**defaults)
 
 
 def make_admin_user(username="atharva", password="test-pass-123"):

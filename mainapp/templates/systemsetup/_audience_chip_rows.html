@@ -1,0 +1,46 @@
+{% comment %}
+Facet chip rows used twice by _audience_filter_bar.html (desktop bar + mobile sheet).
+Context: facets (see audience_query.audience_facets), audience_filter, chip_layout ("scroll" | "wrap").
+Each facet item: {slug, label, icon, count, active, url}. Zero-count chips are
+rendered disabled (aria-disabled) rather than hidden, so the layout stays stable.
+{% endcomment %}
+{% load audience_tags %}
+{% with aud=audience_filter.aud|default:"college" %}
+{% audience_chip_rows aud as chip_rows %}
+{% for key, title in chip_rows %}
+  {% with items=facets|get_item:key %}
+  {% if items %}
+  <div class="chip-row min-w-0 max-w-full {% if chip_layout == 'scroll' %}{% if key == 'branch' or key == 'ptype' %}md:basis-full{% else %}md:shrink-0{% endif %}{% endif %}" data-chip-row="{{ key }}">
+    <p class="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500">{{ title }}</p>
+    <div class="relative {% if chip_layout == 'scroll' %}chip-scroll-fade{% if key == 'branch' or key == 'ptype' %} chip-fade-md-off{% endif %}{% endif %}">
+      <div class="flex gap-2 {% if chip_layout == 'scroll' %}overflow-x-auto no-scrollbar scroll-px-4 pb-1{% if key == 'branch' or key == 'ptype' %} md:flex-wrap md:overflow-visible{% endif %}{% else %}flex-wrap{% endif %}" role="group" aria-label="{{ title }}">
+        {% for item in items %}
+          {% if key != 'level' or item.active or item.slug|level_audience == aud %}
+          {% if item.count or item.active %}
+          <a href="{{ item.url }}"
+             data-filter-chip
+             aria-pressed="{% if item.active %}true{% else %}false{% endif %}"
+             class="filter-chip shrink-0 inline-flex min-h-[44px] md:min-h-[36px] items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold whitespace-nowrap transition
+                    {% if item.active %}border-brand-600 bg-brand-600 text-white hover:bg-brand-700 dark:border-brand-500 dark:bg-brand-500{% else %}border-slate-200 bg-white text-slate-700 hover:border-brand-300 hover:text-brand-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-brand-500 dark:hover:text-brand-300{% endif %}">
+            {% if item.icon %}<i class="{{ item.icon }} text-[11px] opacity-80" aria-hidden="true"></i>{% endif %}
+            <span{% if chip_layout == 'scroll' %} title="{{ item.label }}"{% endif %}>{% if chip_layout == 'scroll' and key == 'level' %}{{ item.slug|short_level_label }}{% elif chip_layout == 'scroll' and key == 'branch' %}{{ item.slug|short_branch_label }}{% else %}{{ item.label }}{% endif %}</span>
+            <span class="rounded-full px-1.5 py-0.5 text-[10px] font-bold {% if item.active %}bg-white/20 text-white{% else %}bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400{% endif %}">{{ item.count }}</span>
+          </a>
+          {% else %}
+          <span aria-disabled="true"
+                title="No projects yet"
+                class="filter-chip shrink-0 inline-flex min-h-[44px] md:min-h-[36px] cursor-not-allowed items-center gap-1.5 rounded-full border border-dashed border-slate-200 px-3.5 text-xs font-semibold whitespace-nowrap text-slate-400 dark:border-slate-700 dark:text-slate-600">
+            {% if item.icon %}<i class="{{ item.icon }} text-[11px] opacity-60" aria-hidden="true"></i>{% endif %}
+            <span>{% if chip_layout == 'scroll' and key == 'level' %}{{ item.slug|short_level_label }}{% elif chip_layout == 'scroll' and key == 'branch' %}{{ item.slug|short_branch_label }}{% else %}{{ item.label }}{% endif %}</span>
+            <span class="text-[10px] font-bold">0</span>
+          </span>
+          {% endif %}
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  {% endif %}
+  {% endwith %}
+{% endfor %}
+{% endwith %}

@@ -54,9 +54,10 @@ class ModelCreationTests(TestCase):
         v = factories.make_video()
         self.assertTrue(v.ytid)
 
-    def test_contact_message(self):
-        c = factories.make_contact_message()
-        self.assertTrue(c.cid)
+    def test_contactus_model_removed(self):
+        """Task 15 removed the orphaned Contactus model (its form was gone)."""
+        from .. import models
+        self.assertFalse(hasattr(models, "Contactus"))
 
     def test_user_details_and_fav_projects_models_removed(self):
         """Task 7 I3 removed the dead-end user-account subsystem entirely."""

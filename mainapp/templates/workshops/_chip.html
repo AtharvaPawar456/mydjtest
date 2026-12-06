@@ -1,0 +1,16 @@
+{% comment %}Filter chip. Context: c = {label, icon, count, active, url}.{% endcomment %}
+{% if c.count or c.active %}
+<a href="{{ c.url }}" aria-pressed="{% if c.active %}true{% else %}false{% endif %}"
+   class="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold transition
+          {% if c.active %}border-brand-600 bg-brand-600 text-white hover:bg-brand-700 dark:border-brand-500 dark:bg-brand-500{% else %}border-slate-200 bg-white text-slate-700 hover:border-brand-300 hover:text-brand-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-brand-500 dark:hover:text-brand-300{% endif %}">
+  {% if c.icon %}<i class="{{ c.icon }} text-[11px] opacity-80" aria-hidden="true"></i>{% endif %}
+  <span>{{ c.label }}</span>
+  <span class="rounded-full px-1.5 py-0.5 text-[10px] font-bold {% if c.active %}bg-white/20 text-white{% else %}bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300{% endif %}">{{ c.count }}</span>
+</a>
+{% else %}
+<span aria-disabled="true" title="No workshops yet"
+      class="inline-flex min-h-[40px] cursor-not-allowed items-center gap-1.5 rounded-full border border-dashed border-slate-200 px-3.5 text-xs font-semibold text-slate-500 dark:border-slate-700 dark:text-slate-500">
+  {% if c.icon %}<i class="{{ c.icon }} text-[11px] opacity-60" aria-hidden="true"></i>{% endif %}
+  <span>{{ c.label }}</span><span class="text-[10px] font-bold">0</span>
+</span>
+{% endif %}

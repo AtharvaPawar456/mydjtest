@@ -40,3 +40,33 @@ def contact_info(request):
         "contact_whatsapp_alt_url": alternate["whatsapp_url"],
         "contact_numbers": [primary, alternate],
     }
+
+
+def site_admin(request):
+    """`is_site_admin` for templates — shows owner-only controls (add/edit links)."""
+    from .views._shared import is_site_admin
+
+    return {"is_site_admin": is_site_admin(getattr(request, "user", None))}
+
+
+def seo_context(request):
+    """
+    Task 18: page number for paginated <title>s, search-engine verification /
+    GA4 ids, and lazily computed live stats + section visibility (only hit the
+    DB/cache when a template actually reads them).
+    """
+    from django.utils.functional import SimpleLazyObject
+    from .site_stats import live_sections, live_stats
+
+    try:
+        page = int(request.GET.get("page") or 0)
+    except (TypeError, ValueError, AttributeError):
+        page = 0
+    return {
+        "seo_page": page if page > 1 else "",
+        "google_site_verification": getattr(settings, "GOOGLE_SITE_VERIFICATION", ""),
+        "bing_site_verification": getattr(settings, "BING_SITE_VERIFICATION", ""),
+        "ga4_measurement_id": getattr(settings, "GA4_MEASUREMENT_ID", ""),
+        "live_sections": SimpleLazyObject(live_sections),
+        "site_stats": SimpleLazyObject(live_stats),
+    }

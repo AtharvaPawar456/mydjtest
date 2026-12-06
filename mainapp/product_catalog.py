@@ -1,5 +1,5 @@
 """
-Catalog helpers for the six per-category project models.
+Catalog helpers for the seven per-category project models.
 
 Use this instead of querying a single mixed ProductInfo table.
 """
@@ -10,6 +10,7 @@ from django.shortcuts import get_object_or_404
 
 from .models import (
     Project_Craft,
+    Project_Electrical,
     Project_Hardware,
     Project_Mechanical,
     Project_Science,
@@ -22,6 +23,7 @@ from .product_categories_data import canonical_slug
 CATEGORY_PRODUCT_MODELS = {
     Project_Software.category_slug: Project_Software,
     Project_Hardware.category_slug: Project_Hardware,
+    Project_Electrical.category_slug: Project_Electrical,
     Project_Mechanical.category_slug: Project_Mechanical,
     Project_Simulation.category_slug: Project_Simulation,
     Project_Science.category_slug: Project_Science,
@@ -90,22 +92,29 @@ def search_filter_q(search_query: str) -> Q:
     )
 
 
+# Large text columns the catalog cards never render. prodinfo alone is ~1 MB
+# across the catalog; loading it for every card made /productlist/ slow.
+LISTING_DEFERRED_FIELDS = ("prodinfo", "gallery", "components", "documents", "ytlinks")
+
+
 def list_products(*, category_slug: str | None = None, search_query: str = ""):
     """
     Return a list of product instances sorted by timestamp desc.
     Suitable for catalogs of this site's size; paginate in the view.
     """
-    models = []
+    home = None
     if category_slug:
-        Model = get_product_model(category_slug)
-        if Model is not None:
-            models = [Model]
+        home = get_product_model(category_slug)
+        # Own table plus projects from other tables cross-listed into this category.
+        models = ALL_PRODUCT_MODELS if home is not None else []
     else:
         models = ALL_PRODUCT_MODELS
 
     items = []
     for Model in models:
-        qs = Model.objects.all()
+        qs = Model.objects.defer(*LISTING_DEFERRED_FIELDS)
+        if home is not None and Model is not home:
+            qs = qs.filter(also_in_categories__icontains=home.category_slug)
         if search_query:
             qs = qs.filter(search_filter_q(search_query))
         items.extend(list(qs))
@@ -115,8 +124,15 @@ def list_products(*, category_slug: str | None = None, search_query: str = ""):
 
 def count_products(*, category_slug: str | None = None) -> int:
     if category_slug:
-        Model = get_product_model(category_slug)
-        return Model.objects.count() if Model else 0
+        home = get_product_model(category_slug)
+        if home is None:
+            return 0
+        extra = sum(
+            M.objects.filter(also_in_categories__icontains=home.category_slug).count()
+            for M in ALL_PRODUCT_MODELS
+            if M is not home
+        )
+        return home.objects.count() + extra
     return sum(M.objects.count() for M in ALL_PRODUCT_MODELS)
 
 
