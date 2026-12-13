@@ -1,0 +1,29 @@
+{% extends "systemsetup/base.html" %}
+{% load crumb_tags seo_tags %}
+{% block title %}{{ collection.title }} — list by branch | HandMadeProjects{% endblock %}
+{% block metaDescription %}{{ total }} final-year engineering project titles for {{ year_label }}, grouped by branch (EXTC, electrical, computer, mechanical and more), each with a free build guide.{% endblock %}
+{% block content %}
+{% breadcrumbs "Projects" "/productlist/" "Collections" "/collections/" collection.title %}
+<header class="mb-8 max-w-3xl">
+  <h1 class="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">{{ collection.title }}</h1>
+  <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">Academic year {{ year_label }} · <span data-year-total>{{ total }}</span> titles · updated <time datetime="{{ updated|date:'Y-m-d' }}">{{ updated|date:"j M Y" }}</time></p>
+  {% if collection.intro %}<p class="mt-3 text-slate-600 dark:text-slate-300">{{ collection.intro }}</p>{% endif %}
+  {% if groups|length > 1 %}
+  <nav aria-label="Branches" class="mt-4 flex flex-wrap gap-2 text-sm">
+    {% for g in groups %}<a href="#{{ g.slug }}" class="rounded-full bg-slate-100 dark:bg-slate-800 px-3 py-1 font-medium text-slate-700 dark:text-slate-200 hover:text-brand-700">{{ g.label }} ({{ g.items|length }})</a>{% endfor %}
+  </nav>
+  {% endif %}
+</header>
+<div class="grid gap-6 md:grid-cols-2">
+  {% for g in groups %}
+  <section id="{{ g.slug }}" class="scroll-mt-24 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-5">
+    <h2 class="text-lg font-semibold text-slate-900 dark:text-white">{{ g.label }} <span class="text-sm font-normal text-slate-500 dark:text-slate-400">· {{ g.items|length }}</span></h2>
+    <ol class="mt-3 list-decimal pl-5 space-y-1.5 text-sm text-slate-700 dark:text-slate-200">
+      {% for p in g.items %}<li><a href="{{ p.get_absolute_url }}" class="hover:text-brand-700 hover:underline dark:hover:text-brand-300">{{ p.productname|smart_title }}</a> <span class="text-xs text-slate-500 dark:text-slate-400">· {{ p.get_difficulty_display }}</span></li>{% endfor %}
+    </ol>
+  </section>
+  {% empty %}
+  <p class="text-slate-500 dark:text-slate-400">No titles yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -22,3 +22,9 @@
 | 18 | [Trust and SEO quick wins (review items 1, 2, 3, 16, 17, 18)](archive-task/task-18.md) | done |
 | 19 | [Short, single-topic workshops (40–60 min)](archive-task/task-19.md) | done |
 | 20 | [Workshop thumbnail images (mycrome Gemini pipeline)](archive-task/task-20.md) | done |
+| 21 | [Gap analysis — lightweight features (strategy/gap-analysis.md)](archive-task/task-21.md) | done |
+| 22 | [Implement shortlisted gap-analysis features](archive-task/task-22.md) | done |
+| 23 | [Route audit, origami images in Craft, new Model Craft category](archive-task/task-23.md) | done |
+| 24 | [Rotating audience cards + visible Model Craft category button](archive-task/task-24.md) | done |
+| 25 | [Remove the Science experiment school category and its projects](archive-task/task-25.md) | done |
+| 26 | [Label, organise and publish the 64 AI thumbnails for diploma projects](archive-task/task-26.md) | done |

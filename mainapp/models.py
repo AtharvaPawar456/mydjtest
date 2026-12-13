@@ -87,6 +87,10 @@ class InternOpportunity(models.Model):
         default=True,
         help_text="If unchecked, hidden from the public list. In intern-ops.txt: | = visible, - = hide.",
     )
+    # Task 22 (IN-01) decision fields; blank = not shown.
+    fee = models.CharField(max_length=80, blank=True, default="", help_text='e.g. "Free" or "₹1,500".')
+    apply_by = models.DateField(null=True, blank=True)
+    seats = models.PositiveSmallIntegerField(null=True, blank=True)
     timestamp = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -291,10 +295,66 @@ class ProductBase(models.Model):
         blank=True,
         default="",
         help_text=(
-            "School projects only, comma-separated: science-experiment, working-model, "
-            "craft-art, simple-electronics, coding-for-kids."
+            "School projects only, comma-separated: working-model, craft-art, "
+            "simple-electronics, coding-for-kids."
         ),
     )
+
+    # --- Task 22: "menu card" detail fields. All optional; blank = derived default / hidden.
+    OFFERING_GUIDE = "guide"
+    OFFERING_KIT = "kit"
+    OFFERING_CHOICES = [
+        (OFFERING_GUIDE, "Guide only"),
+        (OFFERING_KIT, "Kit + guide"),
+    ]
+    offering = models.CharField(
+        max_length=8, choices=OFFERING_CHOICES, default=OFFERING_GUIDE,
+        help_text="Guide only (default) or a ready kit is supplied with the guide.",
+    )
+    included = models.CharField(
+        max_length=200, blank=True, default="",
+        help_text=(
+            "Comma-separated 'what's included' slugs: kit, source-code, circuit, report, ppt, "
+            "video, support, viva-help. Blank = derived from the project's files."
+        ),
+    )
+    abstract = models.TextField(blank=True, default="", help_text="3–4 line problem statement / summary.")
+    applications = models.TextField(blank=True, default="", help_text="Real-world uses, one per line.")
+    bom = models.TextField(
+        blank=True, default="",
+        help_text="Components table, one per line: qty | part | purpose | approx price | acc:<accessory id> (last two optional).",
+    )
+    circuit_diagram = models.TextField(blank=True, default="", help_text="Circuit diagram image URL.")
+    in_use_photo = models.TextField(blank=True, default="", help_text="Photo of the build in hand / on a desk (URL).")
+    simulation_url = models.URLField(max_length=500, blank=True, default="", help_text="Wokwi / Tinkercad simulation link.")
+    viva_qa = models.TextField(
+        blank=True, default="",
+        help_text="Viva questions, one per line: Question? | Answer. Blank = category defaults.",
+    )
+    faq = models.TextField(
+        blank=True, default="",
+        help_text="Project FAQ, one per line: Question? | Answer. Blank = standard FAQ.",
+    )
+    price_note = models.CharField(
+        max_length=160, blank=True, default="",
+        help_text='Optional pricing line, e.g. "₹2,400 with kit · ₹600 guide only".',
+    )
+    build_type = models.CharField(
+        max_length=12, blank=True, default="",
+        choices=[("hardware", "Hardware"), ("software", "Software"), ("hybrid", "Hybrid"), ("simulation", "Simulation")],
+        help_text="Blank = derived from category and tags.",
+    )
+    scale = models.CharField(
+        max_length=8, blank=True, default="",
+        choices=[("mini", "Mini project"), ("major", "Major / final-year project")],
+        help_text="Blank = derived from levels (final-year → major).",
+    )
+    curriculum = models.CharField(
+        max_length=200, blank=True, default="",
+        help_text='School curriculum mapping, comma-separated, e.g. "CBSE Class 8 Science – Ch. 14".',
+    )
+    featured = models.BooleanField(default=False, help_text="Show in 'Featured this month' on the homepage.")
+    updated_at = models.DateTimeField(auto_now=True, null=True)
 
     timestamp = models.DateTimeField(auto_now_add=True)
 
@@ -374,6 +434,95 @@ class ProductBase(models.Model):
     @property
     def is_school(self) -> bool:
         return "school" in self.audience_list
+
+    # --- Task 22 derived "menu card" facts (see menu_card.py)
+    @property
+    def technology_list(self) -> list:
+        from . import menu_card
+        return menu_card.technologies(self)
+
+    @property
+    def build_type_value(self) -> str:
+        from . import menu_card
+        return menu_card.build_type(self)
+
+    @property
+    def build_type_label(self) -> str:
+        from . import menu_card
+        return menu_card.BUILD_TYPE_LABELS.get(self.build_type_value, "")
+
+    @property
+    def scale_value(self) -> str:
+        from . import menu_card
+        return menu_card.scale(self)
+
+    @property
+    def scale_label(self) -> str:
+        from . import menu_card
+        return menu_card.SCALE_LABELS.get(self.scale_value, "")
+
+    @property
+    def price_value(self):
+        from . import menu_card
+        return menu_card.price_value(self)
+
+    @property
+    def price_label(self) -> str:
+        from . import menu_card
+        return menu_card.price_label(self)
+
+    @property
+    def offering_label(self) -> str:
+        return "Kit + guide" if self.offering == self.OFFERING_KIT else "Guide only"
+
+    @property
+    def included_list(self) -> list:
+        """[{'slug','label','icon'}] in display order."""
+        from . import menu_card
+        have = set(menu_card.included(self))
+        return [{"slug": s, "label": l, "icon": i} for s, l, i in menu_card.INCLUDED_CHOICES if s in have]
+
+    @property
+    def build_hours(self):
+        from . import menu_card
+        return menu_card.parse_hours(self.est_time_hours)
+
+    @property
+    def build_time_label(self) -> str:
+        return "" if self.est_time_hours in (None, "", "*") else str(self.est_time_hours)
+
+    @property
+    def application_list(self) -> list:
+        from . import menu_card
+        return menu_card.parse_lines(self.applications)
+
+    @property
+    def bom_rows(self) -> list:
+        from . import menu_card
+        return menu_card.parse_bom(self.bom)
+
+    @property
+    def faq_list(self) -> list:
+        from . import menu_card
+        return menu_card.parse_pairs(self.faq)
+
+    @property
+    def viva_list(self) -> list:
+        from . import menu_card
+        return menu_card.parse_pairs(self.viva_qa)
+
+    @property
+    def curriculum_list(self) -> list:
+        return [c.strip() for c in (self.curriculum or "").split(",") if c.strip()]
+
+    @property
+    def last_updated(self):
+        return self.updated_at or self.timestamp
+
+    @property
+    def ref(self) -> str:
+        """Stable cross-table reference '<category>:<id>' (compare, shortlist, collections)."""
+        return f"{self.category_slug}:{self.prodid}"
 
     # --- Main image with branded-cover fallback (Task 18)
     @property
@@ -546,6 +695,9 @@ class AccessoriesProd(models.Model):
     apsale      = models.TextField(default="*")
     apimglink   = models.TextField(default="*")
     aptag       = models.TextField(default="*")
+    STOCK_CHOICES = [("in-stock", "In stock"), ("on-order", "On order"), ("out", "Out of stock")]
+    stock_status = models.CharField(max_length=10, choices=STOCK_CHOICES, default="on-order")
+    ships_in_days = models.PositiveSmallIntegerField(default=3)
 
     timestamp   = models.DateTimeField(auto_now_add=True)
 
@@ -673,6 +825,7 @@ class Workshop(models.Model):
     faq = models.JSONField(default=list, blank=True, help_text='List of {"q", "a"}.')
     image = models.URLField(max_length=500, blank=True, default="")
     is_published = models.BooleanField(default=True)
+    featured = models.BooleanField(default=False, help_text="Show in 'Featured this month' on the homepage.")
     sort_order = models.PositiveIntegerField(default=100)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -811,3 +964,232 @@ class WorkshopProgram(models.Model):
     @property
     def is_free_open(self) -> bool:
         return self.free_sessions_left > 0
+
+
+# --------------------------------------------------------------------------
+# Task 22: trust, sessions, site settings and content models.
+# Every public block built on these hides itself when there is no real data.
+# --------------------------------------------------------------------------
+
+AUDIENCE_CHOICES = [("college", "College"), ("school", "School"), ("business", "Business"), ("other", "Other")]
+
+
+class Testimonial(models.Model):
+    """A real quote from a student, teacher or customer (TR-01). Never invent these."""
+    name = models.CharField(max_length=80)
+    role = models.CharField(max_length=120, blank=True, default="", help_text='e.g. "BE EXTC student" or "Science teacher".')
+    institution = models.CharField(max_length=160, blank=True, default="")
+    city = models.CharField(max_length=80, blank=True, default="")
+    item_title = models.CharField(max_length=160, blank=True, default="", help_text="What they built / attended.")
+    item_url = models.CharField(max_length=300, blank=True, default="")
+    quote = models.TextField()
+    photo_url = models.URLField(max_length=500, blank=True, default="")
+    audience = models.CharField(max_length=10, choices=AUDIENCE_CHOICES, default="college")
+    is_published = models.BooleanField(default=True)
+    sort_order = models.PositiveIntegerField(default=100)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["sort_order", "-created_at"]
+
+    def __str__(self):
+        return f"{self.name} — {self.item_title or self.institution}"
+
+    @property
+    def byline(self) -> str:
+        return " · ".join(p for p in (self.role, self.institution, self.city) if p)
+
+
+class WorkshopSession(models.Model):
+    """A delivered or scheduled workshop session (WS-06, HM-06, Event JSON-LD)."""
+    workshop = models.ForeignKey(Workshop, null=True, blank=True, on_delete=models.SET_NULL, related_name="sessions")
+    title = models.CharField(max_length=160, blank=True, default="", help_text="Blank = the workshop's title.")
+    institution = models.CharField(max_length=160)
+    city = models.CharField(max_length=80, blank=True, default="")
+    date = models.DateField()
+    start_time = models.TimeField(null=True, blank=True)
+    venue_address = models.CharField(max_length=300, blank=True, default="")
+    photos = models.TextField(blank=True, default="", help_text="Semicolon-separated photo URLs.")
+    attendees = models.PositiveIntegerField(null=True, blank=True)
+    is_public = models.BooleanField(default=False, help_text="Open to the public (not just the host institution's students).")
+    booking_url = models.URLField(max_length=500, blank=True, default="", help_text="Public booking/registration page. Required for Event markup.")
+    show_institution = models.BooleanField(default=True, help_text="Untick if the institution hasn't agreed to be named.")
+    is_published = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-date"]
+
+    def __str__(self):
+        return f"{self.date} | {self.display_title} @ {self.institution}"
+
+    @property
+    def display_title(self) -> str:
+        return self.title or (self.workshop.title if self.workshop_id else "Workshop")
+
+    @property
+    def photo_list(self) -> list:
+        return [u.strip() for u in (self.photos or "").split(";") if u.strip() and u.strip() != "*"]
+
+    @property
+    def is_upcoming(self) -> bool:
+        from django.utils import timezone
+        return self.date >= timezone.localdate()
+
+    @property
+    def is_event_eligible(self) -> bool:
+        """Google Event rich results: public, dated, in-person, with a public booking page."""
+        return bool(self.is_published and self.is_public and self.booking_url and self.is_upcoming
+                    and (self.venue_address or self.city))
+
+
+class SiteAnnouncement(models.Model):
+    """Rotating top-bar message (GS-06)."""
+    text = models.CharField(max_length=140)
+    url = models.CharField(max_length=300, blank=True, default="")
+    is_active = models.BooleanField(default=True)
+    starts_on = models.DateField(null=True, blank=True)
+    ends_on = models.DateField(null=True, blank=True)
+    sort_order = models.PositiveIntegerField(default=100)
+
+    class Meta:
+        ordering = ["sort_order", "pk"]
+
+    def __str__(self):
+        return self.text
+
+    @classmethod
+    def live(cls):
+        from django.db.models import Q
+        from django.utils import timezone
+        today = timezone.localdate()
+        return cls.objects.filter(is_active=True).filter(
+            Q(starts_on__isnull=True) | Q(starts_on__lte=today)
+        ).filter(Q(ends_on__isnull=True) | Q(ends_on__gte=today))
+
+
+class SiteSettings(models.Model):
+    """Single row of editable site-wide values (policy numbers, founder video, office hours)."""
+    refund_policy = models.CharField(max_length=200, default="No refunds once work has started or a kit has been dispatched.")
+    delivery_time = models.CharField(max_length=80, default="5–7 working days")
+    support_days = models.PositiveSmallIntegerField(default=30)
+    workshop_reschedule = models.CharField(max_length=200, default="A booked workshop can be rescheduled once, free of charge.")
+    office_hours = models.CharField(max_length=120, default="Mon–Sat, 10 am – 7 pm IST")
+    reply_time = models.CharField(max_length=80, default="usually within a few hours")
+    founder_video_url = models.URLField(max_length=300, blank=True, default="", help_text="YouTube URL; the homepage block hides when blank.")
+    founded_year = models.PositiveSmallIntegerField(default=2022)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = "site settings"
+        verbose_name_plural = "site settings"
+
+    def __str__(self):
+        return "Site settings"
+
+    @classmethod
+    def current(cls) -> "SiteSettings":
+        """The saved row, or unsaved defaults (never writes on a page view)."""
+        return cls.objects.order_by("pk").first() or cls()
+
+    @property
+    def support_label(self) -> str:
+        return f"{self.support_days} days WhatsApp support"
+
+
+class Guide(models.Model):
+    """Short how-to article (CT-01). Body is trusted admin HTML."""
+    slug = models.SlugField(max_length=120, unique=True)
+    title = models.CharField(max_length=160)
+    summary = models.CharField(max_length=300)
+    body = models.TextField(help_text="HTML (admin-only content).")
+    audience = models.CharField(max_length=10, choices=AUDIENCE_CHOICES, default="college")
+    reading_minutes = models.PositiveSmallIntegerField(default=5)
+    is_published = models.BooleanField(default=True)
+    sort_order = models.PositiveIntegerField(default=100)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["sort_order", "-created_at"]
+
+    def __str__(self):
+        return self.title
+
+    def get_absolute_url(self):
+        return reverse("guide_detail", kwargs={"slug": self.slug})
+
+
+class GlossaryTerm(models.Model):
+    """One-line explanation of a technical term (CT-06)."""
+    term = models.CharField(max_length=80, unique=True)
+    slug = models.SlugField(max_length=90, unique=True)
+    short = models.CharField(max_length=300)
+    detail = models.TextField(blank=True, default="")
+    related_url = models.CharField(max_length=300, blank=True, default="")
+
+    class Meta:
+        ordering = ["term"]
+
+    def __str__(self):
+        return self.term
+
+
+class Collection(models.Model):
+    """Curated / rule-based project list (PL-07, PL-08, SE-05)."""
+    KIND_CHOICES = [("curated", "Curated list"), ("year", "Academic-year titles")]
+    slug = models.SlugField(max_length=120, unique=True)
+    title = models.CharField(max_length=160)
+    intro = models.TextField(blank=True, default="")
+    kind = models.CharField(max_length=8, choices=KIND_CHOICES, default="curated")
+    # Rules (all optional, combined with AND)
+    category = models.CharField(max_length=40, blank=True, default="", help_text="Category slug.")
+    audience = models.CharField(max_length=10, blank=True, default="")
+    level = models.CharField(max_length=40, blank=True, default="")
+    branch = models.CharField(max_length=40, blank=True, default="")
+    tag_contains = models.CharField(max_length=200, blank=True, default="", help_text="Comma-separated; any match in title/tags.")
+    difficulty = models.CharField(max_length=16, blank=True, default="")
+    max_price = models.PositiveIntegerField(null=True, blank=True, help_text="Rupees; projects with a numeric price ≤ this.")
+    items = models.TextField(blank=True, default="", help_text="Explicit picks, one per line: <category>:<id>. Shown first.")
+    limit = models.PositiveSmallIntegerField(default=12)
+    is_published = models.BooleanField(default=True)
+    sort_order = models.PositiveIntegerField(default=100)
+
+    class Meta:
+        ordering = ["sort_order", "title"]
+
+    def __str__(self):
+        return self.title
+
+    def get_absolute_url(self):
+        return reverse("collection_detail", kwargs={"slug": self.slug})
+
+
+class LearningPath(models.Model):
+    """Ordered beginner → advanced journey across projects/workshops/guides (CT-05)."""
+    slug = models.SlugField(max_length=120, unique=True)
+    title = models.CharField(max_length=160)
+    intro = models.TextField(blank=True, default="")
+    audience = models.CharField(max_length=10, choices=AUDIENCE_CHOICES, default="college")
+    steps = models.TextField(help_text="One per line: Title | /url/ | short note")
+    is_published = models.BooleanField(default=True)
+    sort_order = models.PositiveIntegerField(default=100)
+
+    class Meta:
+        ordering = ["sort_order", "title"]
+
+    def __str__(self):
+        return self.title
+
+    def get_absolute_url(self):
+        return reverse("learning_path_detail", kwargs={"slug": self.slug})
+
+    @property
+    def step_list(self) -> list:
+        out = []
+        for line in (self.steps or "").splitlines():
+            parts = [p.strip() for p in line.split("|")]
+            if parts and parts[0]:
+                out.append({"title": parts[0], "url": parts[1] if len(parts) > 1 else "",
+                            "note": parts[2] if len(parts) > 2 else ""})
+        return out

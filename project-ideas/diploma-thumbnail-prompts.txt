@@ -1,0 +1,196 @@
+Thumbnail image prompts — all 64 projects on /college/diploma/ (2026-12-13)
+Each block below is: one ID line (number · table-id · project name) and then the one-paragraph prompt to paste into the image model.
+When you send the images back, name each file by its number (e.g. 01.jpg) so it can be matched to the right project.
+=====
+01 · software-30 · Keyword Research using Genai
+A natural, realistic photo of an Indian college student's study desk in a hostel room in Pune, a mid-range laptop open on a wooden table showing a clean web dashboard with keyword trend line charts, a word-cloud panel and colourful bar graphs in a light theme, a spiral notebook with handwritten keyword lists, a steel water bottle and a cup of cutting chai beside it, warm evening tube-light and window light mix, shallow depth of field with focus on the laptop screen, professional DSLR photography, 4:3 landscape, realistic colours, no readable brand logos, no watermark, no CGI look.
+=====
+02 · software-25 · Resume Parser : AI Project
+A realistic photo of a small Indian placement-cell office in an engineering college, a laptop on a desk showing a resume-screening dashboard with a parsed CV on the left, skill tags highlighted in coloured chips and a candidate score bar on the right, a neat stack of printed resumes in plastic folders and a college ID lanyard on the table, soft daylight from a window with green trees outside, calm professional atmosphere, focus on the screen, DSLR photography, 4:3 landscape, natural colours, no readable names or logos, no watermark, no CGI look.
+=====
+03 · software-5 · Password Manager with Two-Factor Authentication
+A realistic close-up photo of an Indian student's desk with a laptop showing a dark-themed password vault app with masked password rows and a padlock icon, and an Android phone in the foreground displaying a six-digit one-time code screen for two-factor login, a mechanical keyboard edge and a small potted money plant beside it, soft cool daylight, clean modern but homely setting typical of a Bengaluru apartment, shallow depth of field, professional DSLR photography, 4:3 landscape, realistic colours, no readable brand logos, no watermark, no CGI look.
+=====
+04 · hardware-81 · Smart Drip Irrigation Control System based on Soil Moisture and Weather Forecast
+A realistic photo of a working prototype in a small Indian vegetable farm plot in Nashik, black drip-irrigation pipes with emitters running along rows of young tomato and chilli plants, a soil moisture probe pushed into red soil, a weatherproof plastic junction box on a wooden stake holding an ESP32 board, a relay module and a small brass solenoid valve connected to the drip line, a smartphone resting on the box showing a weather and moisture dashboard, bright morning sunlight, natural earthy colours, DSLR photography, 4:3 landscape, no people, no readable logos, no watermark, no CGI look.
+=====
+05 · hardware-80 · Automated Poultry Farm Climate and Feed Monitoring System
+A realistic photo of a small rural Indian poultry shed with white broiler chickens on rice-husk bedding, a hand-built control box mounted on a wooden pillar holding an ESP32 board, a DHT22 sensor, an MQ135 gas sensor and an LCD showing temperature and humidity, a servo-operated feeder hopper above a red plastic feeding tray and a small exhaust fan on the mesh wall, warm natural daylight through the side netting, authentic farm atmosphere in Maharashtra, DSLR photography, 4:3 landscape, realistic colours, no people, no watermark, no CGI look.
+=====
+06 · hardware-75 · Smart RFID-Based Attendance and Access Management System
+A realistic photo of a student project mounted beside a classroom door in an Indian engineering college corridor, an acrylic panel holding an ESP32 board, an RC522 RFID reader, a 16x2 I2C LCD showing a green access message and a small servo-driven latch, an Indian student's hand tapping a blue RFID college ID card on the reader, painted cream wall and notice board slightly blurred in the background, soft daylight, DSLR photography, 4:3 landscape, realistic colours, no readable names or logos, no watermark, no CGI look.
+=====
+07 · hardware-73 · IoT-Based Noise Pollution Monitoring System
+A realistic photo of a compact noise-monitoring prototype fixed on a balcony railing overlooking a busy Indian city street with auto-rickshaws, buses and two-wheelers softly blurred below, a clear acrylic box holding an ESP32 board, a sound-sensor microphone module and a small OLED showing a decibel reading and bar graph, wires neatly tied, late afternoon golden light with slight haze, documentary-style DSLR photography, 4:3 landscape, realistic colours, focus on the device, no readable logos, no watermark, no CGI look.
+=====
+08 · hardware-72 · Automated Inventory Management System using RFID and IoT
+A realistic photo of a small Indian kirana-style storeroom with steel racks of labelled cardboard boxes and rice and dal packets, a student-built RFID station on the front shelf with an ESP32 board, an RC522 reader and an OLED showing stock count, a hand holding a box tagged with a white RFID sticker over the reader, a laptop on a side table showing a simple stock table, warm tube-light lighting, DSLR photography, 4:3 landscape, realistic colours, no readable brand names, no watermark, no CGI look.
+=====
+09 · hardware-66 · Smart Water Consumption Monitoring System for Homes
+A realistic photo of an Indian home bathroom-utility area with a blue PVC water line and a black YF-S201 flow sensor fitted inline, a small solenoid valve after it, and a wall-mounted acrylic box holding an ESP32 board and an I2C LCD showing litres used today, a Sintex-style black overhead tank visible through a small window, a steel bucket and mug on the tiled floor, soft daylight, DSLR photography, 4:3 landscape, realistic colours, no people, no readable brand logos, no watermark, no CGI look.
+=====
+10 · hardware-64 · Smart Kitchen Safety Monitoring and Automation System
+A realistic photo of a typical Indian home kitchen with a granite platform, a two-burner gas stove and a red LPG cylinder below, a student-built safety unit mounted on the tiled wall near the stove with an ESP32 board, an MQ-2 gas sensor, a flame sensor, a small buzzer and a relay connected to a compact exhaust fan, an LCD showing "SAFE" in green, steel utensils and a pressure cooker on the counter, warm natural light, DSLR photography, 4:3 landscape, realistic colours, no people, no readable brand logos, no watermark, no CGI look.
+=====
+11 · hardware-61 · IoT-Based Smart Greenhouse Monitoring and Climate Control System
+A realistic photo inside a small polyhouse greenhouse on an Indian farm with rows of capsicum and leafy greens in grow bags, white polythene roof diffusing sunlight, a student-built control box on a bamboo pole with an ESP32 board, DHT22 sensor, LDR and relay module, thin drip pipes and a small misting nozzle spraying fine water, a smartphone on the box showing temperature and humidity graphs, soft bright diffused light, DSLR photography, 4:3 landscape, realistic green tones, no people, no watermark, no CGI look.
+=====
+12 · hardware-55 · BLE-Controlled Smart Car Using ESP32
+A realistic photo of a four-wheel robot car prototype on a polished Indian college lab floor, a clear acrylic chassis with four yellow DC gear motors and black wheels, an ESP32 board, an L298N motor driver and a lithium battery pack wired with colourful jumper wires, an Indian student's hand in the foreground holding an Android phone with a simple joystick control app, blurred lab benches and a green chalkboard in the background, bright tube-light lighting, DSLR photography, 4:3 landscape, realistic colours, no readable logos, no watermark, no CGI look.
+=====
+13 · hardware-54 · LiFi Audio Transmission Mini System
+A realistic photo of a LiFi demonstration on an Indian college electronics lab bench, a bright white LED transmitter on a small stand connected to a phone playing music through an aux cable, a small solar panel receiver facing it about 30 cm away wired to an audio amplifier board and a small speaker, a thin beam of light suggested by slight dust in the air, breadboards, a multimeter and a soldering iron on the wooden bench, dim room with focused light on the setup, DSLR photography, 4:3 landscape, realistic colours, no watermark, no CGI look.
+=====
+14 · hardware-53 · Mini Wireless Power Transfer Module
+A realistic close-up photo of a wireless power transfer demo on a lab bench in an Indian polytechnic, a copper transmitter coil wound on a round former connected to a small MOSFET driver board and a DC adapter, and a separate receiver coil a few centimetres above it lighting up a cluster of white LEDs without any wires between them, a ruler showing the air gap, multimeter and jumper wires around, soft workshop lighting with the glowing LEDs as the focus, DSLR macro photography, 4:3 landscape, realistic colours, no watermark, no CGI look.
+=====
+15 · hardware-52 · Smart Staircase Lighting System
+A realistic photo of a narrow staircase inside an Indian apartment building at night with a terrazzo or granite steps, warm LED strip lights glowing under each step in sequence from bottom to top, small IR sensor modules fixed at the bottom and top steps, an Arduino Nano control box neatly mounted on the wall, steel railing on the side, slight ambient light from a doorway, moody but clear night photography with DSLR, 4:3 landscape, realistic warm colours, no people, no watermark, no CGI look.
+=====
+16 · hardware-51 · Smart Rain-Activated Car Wiper
+A realistic photo of a tabletop car wiper prototype in an Indian college workshop, a clear acrylic sheet angled like a windscreen with fresh water droplets on it, a small servo motor driving a black wiper blade mid-sweep, a rain sensor plate on the glass and an Arduino Nano on a breadboard wired below, a toy car model and a small spray bottle beside it, bright natural daylight from the side, DSLR photography, 4:3 landscape, realistic colours, no people, no watermark, no CGI look.
+=====
+17 · hardware-50 · Smart Water Level Indicator Using Arduino
+A realistic photo of a demonstration model on a classroom bench in an Indian polytechnic, a transparent plastic water tank half filled with slightly blue water, a water level sensor strip dipped inside, a small panel in front with red, yellow and green LEDs showing the level and a piezo buzzer, an Arduino Nano on a breadboard with neat jumper wires, a steel jug pouring water into the tank from the side, soft daylight, DSLR photography, 4:3 landscape, realistic colours, no watermark, no CGI look.
+=====
+18 · hardware-49 · Smart Touchless Water Dispenser
+A realistic photo of a touchless tap prototype set up near a wash basin in an Indian school or college corridor, a white PVC pipe frame with a small tap nozzle, an IR sensor below the nozzle and an Indian student's hands held under it as a clean stream of water flows out, a small acrylic box holding an Arduino Nano, relay module and DC pump beside a water container, tiled wall in the background, bright natural light, DSLR photography, 4:3 landscape, realistic colours, no readable logos, no watermark, no CGI look.
+=====
+19 · hardware-48 · Smart Dual-Axis Solar Tracker System
+A realistic photo of a dual-axis solar tracker prototype on an Indian rooftop terrace with a water tank and clothesline softly blurred behind, a small solar panel on a pan-and-tilt bracket driven by two servo motors, four LDR sensors in a cross-shaped divider on the panel edge, an Arduino Nano in a small box on the base, the panel clearly tilted toward the low afternoon sun, warm golden light and long shadows, DSLR photography, 4:3 landscape, realistic colours, no people, no watermark, no CGI look.
+=====
+20 · hardware-47 · Smart 1-Axis Solar Tracker System
+A realistic photo of a single-axis solar tracker model on a wooden base placed on a sunny terrace parapet in an Indian town, a small solar panel rotating on one horizontal shaft driven by a servo motor, two LDR sensors on either side of a small divider, an Arduino Nano and wiring visible on the base, a small multimeter showing panel voltage, clear blue sky with bright morning sun, DSLR photography, 4:3 landscape, realistic colours, no people, no watermark, no CGI look.
+=====
+21 · hardware-46 · Smart Automatic Street Light System
+A realistic photo of a miniature street model at dusk on a table, a small road made of black chart paper with white lane markings, three model street lamps with warm white LEDs switched on, tiny model houses and trees, an LDR sensor on top of a pole and an Arduino Nano with a relay module on a breadboard at the side, a real Indian window behind showing an orange evening sky, moody evening light with the LEDs glowing, DSLR photography, 4:3 landscape, realistic colours, no people, no watermark, no CGI look.
+=====
+22 · hardware-45 · Smart Plant Irrigation and Humidity Control System
+A realistic photo on an Indian home balcony with terracotta pots of tulsi, money plant and a small chilli plant, a soil moisture sensor in one pot, a thin pipe from a small DC pump in a water bottle feeding the soil, an ultrasonic mist maker releasing gentle white mist into a bowl beside the plants, an Arduino Nano, DHT11 sensor and relay neatly fixed on a small board, soft morning sunlight through grill bars, DSLR photography, 4:3 landscape, realistic green tones, no people, no watermark, no CGI look.
+=====
+23 · hardware-44 · Smart Gas Leakage Detector with Safety Alert System
+A realistic photo of a gas leakage detector demo in an Indian kitchen corner, a red LPG cylinder with regulator and rubber pipe, a compact acrylic box on the wall holding an Arduino Nano, an MQ-6 gas sensor and a red LED glowing with a buzzer, a small exhaust fan above it spinning, a steel kadhai and spice box on the counter, slightly tense but clean warm lighting, DSLR photography, 4:3 landscape, realistic colours, no people, no readable brand logos, no watermark, no CGI look.
+=====
+24 · hardware-43 · Smart Waste Segregation Bin
+A realistic photo of a student-built smart dustbin prototype on a classroom floor in an Indian college, a cardboard and acrylic bin with a servo-driven flap on top tilting toward one of two compartments labelled with green and blue colour bands, an IR sensor and a soil moisture sensor plate on the flap, an Arduino Nano and wires visible on the side, a banana peel falling into the wet section and a crushed paper ball in the dry section, bright natural light, DSLR photography, 4:3 landscape, realistic colours, no readable text, no watermark, no CGI look.
+=====
+25 · hardware-42 · Smart Auto Door System Using Motion Detection
+A realistic photo of a tabletop automatic door model made from cardboard and acrylic like a small shop entrance, a PIR motion sensor above the door frame, a servo motor swinging the door open, an Arduino Nano with LEDs and a buzzer on a breadboard beside it, an Indian student's hand approaching the doorway to trigger it, college lab bench with tools in the background, soft daylight, DSLR photography, 4:3 landscape, realistic colours, no watermark, no CGI look.
+=====
+26 · hardware-41 · Automatic Rain-Sensing Cloth Shade System
+A realistic photo of a working model of an Indian house terrace made from cardboard, a mini clothesline with small colourful cloth pieces like a saree strip and a kurta, a servo-driven sliding plastic shade halfway over the clothes, a rain sensor plate on the parapet wet with water drops from a spray bottle, an Arduino Nano, buzzer and LED on the side, cloudy grey light from a real window behind, DSLR photography, 4:3 landscape, realistic colours, no people, no watermark, no CGI look.
+=====
+27 · hardware-40 · Autonomous Mini Car for Ultrasonic Collision Avoidance
+A realistic photo of a small two-wheel robot car on a tiled corridor floor of an Indian college, an HC-SR04 ultrasonic sensor mounted at the front like two eyes, an Arduino Nano, an L298N motor driver and a battery holder on an acrylic chassis, the car stopped a short distance before a stack of textbooks used as an obstacle, low camera angle at floor level, bright natural light from a corridor window, DSLR photography, 4:3 landscape, realistic colours, no people, no watermark, no CGI look.
+=====
+28 · hardware-39 · Smart IoT-Based Automated Pet Feeder with Real-Time Monitoring
+A realistic photo in an Indian apartment living room with a friendly Indian street-dog (desi indie) waiting beside a steel food bowl, a student-built pet feeder with a clear plastic food container, a servo-driven chute dropping dry kibble into the bowl, an ESP32 board, a small OLED showing feeding time and an LED on the front, a smartphone on the floor nearby showing a feeding log app, warm afternoon light through curtains, DSLR photography, 4:3 landscape, realistic colours, no readable logos, no watermark, no CGI look.
+=====
+29 · hardware-36 · Smart IoT-Enabled Bluetooth Car with Remote Monitoring
+A realistic photo of a DIY smart car on an outdoor concrete pathway of an Indian college campus, a four-wheel acrylic chassis with an ESP32 board, motor driver, small OLED showing speed and distance, an ultrasonic sensor on a servo at the front and a buzzer, a student's hand holding a phone with a control app and live sensor readings, neem trees and a college building softly blurred behind, bright daylight, DSLR photography, 4:3 landscape, realistic colours, no readable logos, no watermark, no CGI look.
+=====
+30 · hardware-35 · Smart IoT-Based Door Access and Monitoring System
+A realistic photo of a wooden main door of an Indian flat with a brass name-plate area left blank, a student-built smart lock unit mounted beside the door with an ESP32 board inside a clear acrylic case, an RFID reader, a small OLED showing "Access granted" and a servo latch on the door edge, a hand holding a phone with an unlock app in the foreground, a pair of chappals and a shoe rack on the floor, warm indoor light, DSLR photography, 4:3 landscape, realistic colours, no readable names, no watermark, no CGI look.
+=====
+31 · hardware-34 · Smart Biometric Door Access System with IoT Integration
+A realistic close-up photo of an Indian college lab door with a student-built biometric lock, an R307-style fingerprint sensor glowing blue under a fingertip, an ESP32 board and OLED display showing a tick mark in a neat acrylic enclosure, a servo motor sliding a metal bolt, a phone in the background showing an entry log, painted cream door frame, soft daylight, shallow depth of field on the fingerprint sensor, DSLR photography, 4:3 landscape, realistic colours, no readable names or logos, no watermark, no CGI look.
+=====
+32 · hardware-33 · iBin: IoT-Based Smart Waste Sorting and Monitoring System
+A realistic photo of a smart dustbin prototype placed at the corner of an Indian housing society compound, a sturdy bin with two compartments in green and blue, an ultrasonic sensor under the lid measuring fill level, a moisture sensor plate on a servo flap, an ESP32 board and OLED showing fill percentage in a weatherproof box on the side, a phone resting on top showing a cloud dashboard, potted plants and a parked scooter softly blurred behind, daylight, DSLR photography, 4:3 landscape, realistic colours, no watermark, no CGI look.
+=====
+33 · hardware-22 · Smart Attendence System
+A realistic photo of an Indian classroom teacher's desk with a compact handheld attendance device built by students, an ESP32 board inside a 3D-printed case with a 4x4 keypad and a small OLED showing roll number and "Present", a rechargeable battery pack, a laptop beside it showing an attendance website with a timetable and percentage table, a printed register and a chalk box on the desk, rows of wooden benches softly blurred, bright daylight, DSLR photography, 4:3 landscape, realistic colours, no readable names, no watermark, no CGI look.
+=====
+34 · hardware-20 · Smart Irrigation System
+A realistic photo of a small backyard kitchen garden in an Indian village home with brinjal and okra plants, a soil moisture sensor pushed into the soil, a relay-controlled submersible pump in a blue plastic drum delivering water through a hose, an ESP32 board in a small waterproof box tied to a bamboo stick, a smartphone on a plastic chair showing a moisture chart and pump status, bright morning sun and soft shadows, DSLR photography, 4:3 landscape, realistic earthy colours, no people, no watermark, no CGI look.
+=====
+35 · hardware-19 · Radar System
+A realistic photo of an ultrasonic radar prototype on a dark lab bench in an Indian college, an HC-SR04 sensor mounted on a servo motor sweeping side to side on a small 3D-printed stand, a second servo holding a small toy foam-dart launcher pointing at a target, an ESP32 board and wiring on a breadboard, a laptop behind showing a green semicircular radar sweep display with a detected object dot, dim room lit by the green screen glow and a desk lamp, DSLR photography, 4:3 landscape, realistic colours, no watermark, no CGI look.
+=====
+36 · hardware-18 · Smart Home Controlling System
+A realistic photo of a modest Indian living room with a ceiling fan, a tube light and a table lamp, a student-built control board mounted near the wall switchboard holding an ESP32 board, a four-channel relay module and a DHT11 sensor inside a clear acrylic cover, a hand holding a phone with a simple app showing four appliance switches and room temperature, sofa with a cotton cover and a TV unit blurred behind, warm evening light, DSLR photography, 4:3 landscape, realistic colours, no readable brand logos, no watermark, no CGI look.
+=====
+37 · hardware-17 · Weather Station
+A realistic photo of a compact DIY weather station on the terrace of an Indian college building, a white PVC pipe pole holding a small cup anemometer turned by a motor sensor, a DHT11 sensor under a ventilated plastic shield, an ESP32 board and OLED showing temperature and humidity in a small box, overcast monsoon sky with dramatic grey clouds and a distant water tank, soft diffused light, DSLR photography, 4:3 landscape, realistic colours, no people, no watermark, no CGI look.
+=====
+38 · hardware-16 · EBike Speed Controller System
+A realistic photo of an ordinary Indian bicycle converted into an e-bike, parked in a college parking shed, a hub motor on the rear wheel, a battery pack strapped to the frame, a handlebar-mounted 3D-printed box holding an ESP32 board and an OLED showing speed in km/h, a thumb throttle on the handle, wires neatly zip-tied along the frame, other cycles and scooters blurred behind, bright daylight, DSLR photography, 4:3 landscape, realistic colours, no people, no readable logos, no watermark, no CGI look.
+=====
+39 · hardware-12 · IoT Interactive Aquarium
+A realistic photo of a medium glass aquarium in an Indian home with goldfish and guppies, green plants and pebbles, blue-white LED strip lighting on top, a small servo-driven fish feeder dropping flakes into the water, an ESP32 board in a neat box at the side, a printed QR code card stuck on the glass, a phone in front showing the fish information screen, wooden cabinet and a family photo frame softly blurred behind, calm evening light, DSLR photography, 4:3 landscape, realistic colours, no watermark, no CGI look.
+=====
+40 · hardware-11 · MIT Transform Smart Desk
+A realistic photo of a creative interactive desk prototype in an Indian college innovation lab, a wooden desk top with a grid of LED bars rising like a live bar graph and a small 8x8 LED matrix showing a smiling emoji face, an ESP32 board, servos and a buzzer visible under a clear acrylic panel, a laptop at the side showing matching profit charts, students' sticky notes on a whiteboard behind, cool lab lighting with glowing LEDs, DSLR photography, 4:3 landscape, realistic colours, no people, no readable text, no watermark, no CGI look.
+=====
+41 · hardware-2 · Anti-theft Flooring System
+A realistic photo of an anti-theft floor model in an Indian college lab, a small mock room floor made of square tiles on a raised wooden board with piezo sensors hidden under one highlighted tile, an ESP32-CAM camera module on a servo mount in the corner pointed at that tile, a shoe-shaped foot stepping on the tile, a laptop beside showing a website with a captured photo and timestamp, dim security-style lighting with a soft red alert LED glowing, DSLR photography, 4:3 landscape, realistic colours, no faces, no watermark, no CGI look.
+=====
+42 · electrical-48 · Energy-Efficient Street Lighting
+A realistic photo of a tabletop smart road model at night, a dark grey road with model LED street lights, the lamps near a small toy auto-rickshaw glowing bright while the farther lamps are dimmed, PIR sensors on each pole and an LDR on top, a microcontroller board and LED driver on a side panel, real Indian city lights softly blurred through a window behind, moody night light with warm glow, DSLR photography, 4:3 landscape, realistic colours, no people, no watermark, no CGI look.
+=====
+43 · electrical-47 · PWM vs MPPT Charge Controller Comparison
+A realistic photo of a side-by-side test setup on an Indian college terrace, two identical small solar panels on angled stands in strong sunlight, each wired to a different charge controller box (one labelled with a plain "PWM" sticker, one with "MPPT"), two 12V lead-acid batteries and two digital meters showing different wattage readings, a clipboard with a handwritten comparison table, bright noon light, DSLR photography, 4:3 landscape, realistic colours, no people, no brand logos, no watermark, no CGI look.
+=====
+44 · electrical-37 · Solar Data Logger with Arduino
+A realistic photo of a solar monitoring setup on an Indian rooftop, a small solar panel on a metal stand with a DS18B20 temperature probe taped to its back, an Arduino board with an INA219 current sensor, an RTC module and an SD card module inside a clear weatherproof box, a laptop on a plastic chair showing a daily power curve graph, water tank and blue sky behind, bright midday sun, DSLR photography, 4:3 landscape, realistic colours, no people, no watermark, no CGI look.
+=====
+45 · electrical-17 · ZVS Royer Wireless Power Transmitter
+A realistic close-up photo of a ZVS Royer oscillator on a heat-resistant lab bench in an Indian college, a thick hand-wound copper transmitter coil connected to a driver board with two MOSFETs on aluminium heat sinks, a separate receiver coil held a few centimetres above it lighting an LED bulb brightly with no wires between, a bench power supply in the background, dark room with the glowing bulb and copper coils lit warmly, DSLR macro photography, 4:3 landscape, realistic colours, no watermark, no CGI look.
+=====
+46 · electrical-16 · DIY Qi Wireless Charging Pad
+A realistic photo of a homemade wireless charging pad on an Indian student's wooden desk, a round flat copper coil visible through a clear acrylic top with a small transmitter module and USB cable underneath, an Android phone placed on top showing a charging animation, a USB power meter displaying current, a ruler and notebook with efficiency readings beside it, soft daylight, DSLR photography, 4:3 landscape, realistic colours, no readable brand logos, no watermark, no CGI look.
+=====
+47 · electrical-5 · Automatic Solar Tracker
+A realistic photo of an automatic solar tracker model on the open terrace of an Indian college, a solar panel on a motorised stand turned to face the morning sun, LDR sensors on a small divider at the top edge of the panel, an Arduino board and motor driver in a box on the base, a fixed comparison panel beside it pointing straight up, saffron-tinted sunrise sky, DSLR photography, 4:3 landscape, realistic colours, no people, no watermark, no CGI look.
+=====
+48 · electrical-2 · PZEM-004T MQTT Energy Meter with SMS Alerts
+A realistic photo of a home electrical distribution board in an Indian house with MCBs, a student-built grey plastic enclosure fitted beside it holding a PZEM-004T module with its current-transformer ring around a wire, an ESP32 board and a GSM module with a small antenna, a phone in the foreground showing an SMS alert about high load and a laptop showing a Node-RED style dashboard, safe clean wiring, soft indoor light, DSLR photography, 4:3 landscape, realistic colours, no people, no readable brand logos, no watermark, no CGI look.
+=====
+49 · electrical-1 · IoT Smart Energy Meter with ESP32 and Blynk
+A realistic photo of a compact smart energy meter box plugged into a wall socket in an Indian home, a clear acrylic enclosure showing an ESP32 board, a ZMPT101B voltage sensor and an SCT-013 clamp on a load wire, a table fan and an electric iron connected as test loads, a hand holding a phone with a gauge-style dashboard showing volts, amps and kWh, warm indoor light, DSLR photography, 4:3 landscape, realistic colours, no readable brand logos, no watermark, no CGI look.
+=====
+50 · mechanical-20 · Automatic Pipe Cutting Machine
+A realistic photo of a motorised pipe cutting machine in an Indian polytechnic mechanical workshop, a painted mild-steel frame with a self-centering vise holding a steel pipe, a cutting wheel on a lead-screw feed behind a clear polycarbonate safety shield, a small spark at the cut point, limit switches and a control box with green and red buttons, lathes and tool racks softly blurred behind, warm workshop light, DSLR photography, 4:3 landscape, realistic colours, no people, no watermark, no CGI look.
+=====
+51 · mechanical-17 · Automatic Pneumatic Hacksaw Machine
+A realistic photo of a pneumatic hacksaw machine on a workshop floor in an Indian engineering college, a sturdy blue-painted steel frame, a double-acting pneumatic cylinder driving a hacksaw blade back and forth, a vise clamping a mild-steel rod, a 5/2 solenoid valve with blue air hoses and a small air compressor nearby, metal filings on the base, oily workshop atmosphere with warm tube light, DSLR photography, 4:3 landscape, realistic colours, no people, no watermark, no CGI look.
+=====
+52 · mechanical-15 · Mini Belt Conveyor with Loading Mechanism
+A realistic photo of a mini belt conveyor on a lab table in an Indian college, an aluminium frame with a black rubber belt carrying small wooden blocks, a 12V geared motor with a PWM speed knob on the side, a motorised loading chute dropping a block onto the belt, an IR proximity sensor at the end, wires neatly bundled, bright lab lighting, slight motion blur on the moving belt, DSLR photography, 4:3 landscape, realistic colours, no people, no watermark, no CGI look.
+=====
+53 · mechanical-13 · Automatic Floor Cleaning Machine
+A realistic photo of a battery-operated floor cleaning machine prototype on a shiny vitrified-tile floor of an Indian home, a compact steel and acrylic body with rotating brushes at the front sweeping dust, a microfiber mop roller at the back leaving a clean wet strip, a small water tank with a pump on top, a handle for pushing, sofa leg and a rug edge in the background, soft daylight, low camera angle, DSLR photography, 4:3 landscape, realistic colours, no people, no watermark, no CGI look.
+=====
+54 · mechanical-12 · Mini Hydraulic Press
+A realistic photo of a benchtop mini hydraulic press in an Indian polytechnic workshop, a red-painted steel channel frame with a hydraulic bottle jack, return springs, a pressure gauge showing a reading and a steel die pressing a flat aluminium sheet into a shape, finished pressed samples lined up beside it, tool board and vices softly blurred behind, warm workshop lighting, DSLR photography, 4:3 landscape, realistic colours, no people, no watermark, no CGI look.
+=====
+55 · mechanical-11 · Automatic Sand Sieving Machine
+A realistic photo of an automatic sand sieving machine at an Indian construction site, a mild-steel frame with an inclined steel wire mesh sieve, an electric motor driving an eccentric cam through a V-belt and pulley, fine sand falling through the mesh into a pile below while pebbles slide off the front, a steel tagari (pan), bricks and a cement bag nearby, dusty warm afternoon sunlight, DSLR photography, 4:3 landscape, realistic colours, no people, no watermark, no CGI look.
+=====
+56 · mechanical-10 · Plastic Bottle Crushing Machine
+A realistic photo of a plastic bottle crushing machine in an Indian college workshop, a mild-steel safety enclosure with a hopper on top, rotary cutting blades on a shaft driven by an electric motor through a coupling, crushed plastic flakes collecting in a tray below and a few empty PET bottles waiting beside it, a recycling-themed chart on the wall behind, bright workshop light, DSLR photography, 4:3 landscape, realistic colours, no people, no readable labels, no watermark, no CGI look.
+=====
+57 · mechanical-8 · Pedal Operated Water Pump
+A realistic photo of a pedal-operated water pump in an Indian village field, a bicycle-style seat and pedals on a mild-steel frame connected through a chain drive and flywheel to a reciprocating pump, water gushing from an outlet pipe into a small irrigation channel, a well and green crop rows in the background, bright morning sun, a rural farmer's towel hanging on the frame, DSLR photography, 4:3 landscape, realistic colours, no faces, no watermark, no CGI look.
+=====
+58 · mechanical-7 · Portable Manual Sheet Metal Bending Machine
+A realistic photo of a portable manual sheet metal bending machine on a workbench in an Indian fabrication workshop, a mild-steel frame with a long lever handle, a clamping bar and an adjustable angle scale, a galvanised steel sheet bent cleanly at 90 degrees, a few bent brackets and a steel try-square beside it, metal shavings and tools on the bench, warm workshop light, DSLR photography, 4:3 landscape, realistic colours, no people, no watermark, no CGI look.
+=====
+59 · mechanical-6 · Automatic Conveyor Sorting System
+A realistic photo of an automatic conveyor sorting model on a workshop table in an Indian college, a mild-steel frame with a belt driven by a DC gear motor, mechanical guide rails and gaps that let small boxes drop into a near bin while larger boxes travel to a far bin, labelled cardboard boxes of different sizes on the belt, rollers and bearings visible, bright lab light, slight motion blur on the belt, DSLR photography, 4:3 landscape, realistic colours, no people, no watermark, no CGI look.
+=====
+60 · mechanical-5 · Gearless Power Transmission Using Elbow Mechanism
+A realistic close-up photo of a gearless power transmission model on a lab bench in an Indian engineering college, two shafts at a right angle connected by a set of L-shaped bent steel pins (elbow rods) sliding in drilled holes of two hubs, mounted on bearings on a painted mild-steel base with a small motor driving one shaft, slight motion blur on the rotating hubs, machine-shop background softly blurred, warm light with metal highlights, DSLR photography, 4:3 landscape, realistic colours, no people, no watermark, no CGI look.
+=====
+61 · mechanical-3 · Multi-Purpose Agricultural Seeder Machine
+A realistic photo of a manually pushed multi-purpose seeder machine on a freshly ploughed field in rural Maharashtra, a mild-steel frame with a ground wheel, a chain drive to the seed metering plate, two seed hoppers and a fertiliser box, furrow openers cutting neat lines in brown soil with seeds visible in the furrow, a farmer's hands on the handle, wide sky and distant trees, early morning light, DSLR photography, 4:3 landscape, realistic colours, no faces, no watermark, no CGI look.
+=====
+62 · mechanical-2 · Automatic Pneumatic Can Crusher
+A realistic photo of a pneumatic can crusher on a workshop bench in an Indian college, a compact painted steel frame, a vertical pneumatic cylinder pressing an aluminium soft-drink can flat into a crushing chamber, a solenoid valve, blue air hoses and a small compressor behind, a tray of flattened cans and a few uncrushed cans beside it, bright workshop light, DSLR photography, 4:3 landscape, realistic colours, no people, no readable brand labels, no watermark, no CGI look.
+=====
+63 · mechanical-1 · Smart Solar-Powered Grass Cutting Machine
+A realistic photo of a solar-powered grass cutting machine on a green lawn of an Indian college campus, a mild-steel chassis on four wheels with a small solar panel mounted on top, a DC motor driving a rotary blade under a guard cutting grass evenly, a battery box and a push handle, freshly cut grass behind it compared with taller grass in front, campus building and coconut trees softly blurred, bright sunny day, DSLR photography, 4:3 landscape, realistic colours, no people, no watermark, no CGI look.
+=====
+64 · simulation-56 · Automated Parking Gate Controller
+A realistic photo of an Indian student's laptop on a college lab desk showing a Proteus circuit simulation of a parking gate controller with an Arduino Nano, two IR sensors, a servo motor and an I2C LCD reading "Slots free: 3", beside the laptop a small physical cardboard model of a parking barrier with a red-and-white striped boom arm raised and a toy car passing, notebook with a hand-drawn circuit diagram, soft lab lighting with focus on the screen, DSLR photography, 4:3 landscape, realistic colours, no readable brand logos, no watermark, no CGI look.
+=====

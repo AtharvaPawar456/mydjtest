@@ -1,0 +1,125 @@
+{
+ "base": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/origamiImgs/",
+ "items": [
+  {
+   "file": "4-leaf-flower.jpg",
+   "name": "Origami Four-Leaf Flower",
+   "kind": "flower"
+  },
+  {
+   "file": "aeroplane.jpg",
+   "name": "Origami Aeroplane",
+   "kind": "vehicle"
+  },
+  {
+   "file": "bird.jpg",
+   "name": "Origami Bird",
+   "kind": "animal"
+  },
+  {
+   "file": "chicken.jpg",
+   "name": "Origami Chicken",
+   "kind": "animal"
+  },
+  {
+   "file": "crab.jpg",
+   "name": "Origami Crab",
+   "kind": "animal"
+  },
+  {
+   "file": "dino.jpg",
+   "name": "Origami Dino",
+   "kind": "animal"
+  },
+  {
+   "file": "dragon-bird.png",
+   "name": "Origami Dragon Bird",
+   "kind": "animal"
+  },
+  {
+   "file": "dragon-butterflu.jpg",
+   "name": "Origami Dragon Butterfly",
+   "kind": "animal"
+  },
+  {
+   "file": "dragon-fly.png",
+   "name": "Origami Dragonfly",
+   "kind": "animal"
+  },
+  {
+   "file": "fish.jpg",
+   "name": "Origami Fish",
+   "kind": "animal"
+  },
+  {
+   "file": "flowers.jpg",
+   "name": "Origami Flowers",
+   "kind": "flower"
+  },
+  {
+   "file": "fox.jpg",
+   "name": "Origami Fox",
+   "kind": "animal"
+  },
+  {
+   "file": "frog.jpg",
+   "name": "Origami Frog",
+   "kind": "animal"
+  },
+  {
+   "file": "heart.jpg",
+   "name": "Origami Heart",
+   "kind": "decor"
+  },
+  {
+   "file": "jelly-fish.jpg",
+   "name": "Origami Jellyfish",
+   "kind": "animal"
+  },
+  {
+   "file": "monkey.jpg",
+   "name": "Origami Monkey",
+   "kind": "animal"
+  },
+  {
+   "file": "origami_parrot.jpeg",
+   "name": "Origami Parrot",
+   "kind": "animal"
+  },
+  {
+   "file": "paper-dino.jpg",
+   "name": "Paper Dino Origami",
+   "kind": "animal"
+  },
+  {
+   "file": "pikachu.jpg",
+   "name": "Origami Pikachu",
+   "kind": "character"
+  },
+  {
+   "file": "plant-pot.jpg",
+   "name": "Origami Plant Pot",
+   "kind": "decor"
+  },
+  {
+   "file": "pond-fish.jpg",
+   "name": "Origami Pond Fish",
+   "kind": "animal"
+  },
+  {
+   "file": "puppy.jpg",
+   "name": "Origami Puppy",
+   "kind": "animal"
+  },
+  {
+   "file": "t-rex.jpg",
+   "name": "Origami T-Rex",
+   "kind": "animal"
+  },
+  {
+   "file": "tulip.jpg",
+   "name": "Origami Tulip",
+   "kind": "flower"
+  }
+ ]
+}

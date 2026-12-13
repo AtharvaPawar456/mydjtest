@@ -55,27 +55,27 @@
     </div>
     <h2 class="mt-3 text-lg font-bold text-slate-900 dark:text-white">{{ op.title }}</h2>
     <p class="mt-2 text-sm text-slate-500 dark:text-slate-400 flex-1 leading-relaxed">{{ op.description }}</p>
-    <dl class="mt-4 grid grid-cols-2 gap-2 text-xs text-slate-600 dark:text-slate-300">
-      <div class="rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800 px-3 py-2">
-        <dt class="text-slate-400 dark:text-slate-500 font-medium">Mode</dt>
-        <dd class="font-semibold text-slate-800 dark:text-slate-100">{{ op.mode }}</dd>
+    <dl class="mt-4 grid grid-cols-2 gap-2 text-xs text-slate-600 dark:text-slate-300" data-op-facts>
+      {% for f in op.facts %}
+      <div class="rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800 px-3 py-2{% if forloop.last and forloop.counter|divisibleby:2 == False %} col-span-2{% endif %}">
+        <dt class="text-slate-500 dark:text-slate-400 font-medium">{{ f.label }}</dt>
+        <dd class="font-semibold text-slate-800 dark:text-slate-100">{% if f.iso %}<time datetime="{{ f.iso }}">{{ f.value }}</time>{% else %}{{ f.value }}{% endif %}</dd>
       </div>
-      <div class="rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800 px-3 py-2">
-        <dt class="text-slate-400 dark:text-slate-500 font-medium">Duration</dt>
-        <dd class="font-semibold text-slate-800 dark:text-slate-100">{{ op.duration }}</dd>
-      </div>
-      <div class="rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800 px-3 py-2 col-span-2">
-        <dt class="text-slate-400 dark:text-slate-500 font-medium">Stipend</dt>
-        <dd class="font-semibold text-slate-800 dark:text-slate-100">{{ op.stipend }}</dd>
-      </div>
+      {% endfor %}
     </dl>
     <p class="mt-3 text-xs text-slate-500 dark:text-slate-400"><span class="font-semibold text-slate-700 dark:text-slate-200">Skills:</span> {{ op.skills }}</p>
-    {% if apply_drive_url %}
-    <a href="{{ apply_drive_url }}" target="_blank" rel="noopener"
-       class="mt-4 inline-flex justify-center rounded-full border-2 border-brand-600 text-brand-700 dark:text-brand-300 text-sm font-semibold px-4 py-2 hover:bg-brand-50 dark:hover:bg-brand-900/40 transition">
-      Apply / view pack
-    </a>
-    {% endif %}
+    <div class="mt-4 flex flex-wrap gap-2">
+      <a href="{{ op.wa.url }}" {% include "sections/_wa_data.html" with c=op.wa %} target="_blank" rel="noopener"
+         class="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700 transition">
+        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span data-i18n="cta.apply_whatsapp">Apply on WhatsApp</span>
+      </a>
+      {% if apply_drive_url %}
+      <a href="{{ apply_drive_url }}" target="_blank" rel="noopener"
+         class="inline-flex flex-1 justify-center rounded-full border-2 border-brand-600 text-brand-700 dark:text-brand-300 text-sm font-semibold px-4 py-2 hover:bg-brand-50 dark:hover:bg-brand-900/40 transition">
+        View pack
+      </a>
+      {% endif %}
+    </div>
   </article>
   {% endfor %}
 </div>

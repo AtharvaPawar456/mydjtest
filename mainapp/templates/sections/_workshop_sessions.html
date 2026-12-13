@@ -1,0 +1,49 @@
+{% comment %}
+Task 22 WS-06 recent sessions + upcoming public sessions. Context: recent_sessions,
+upcoming_sessions, show_workshop (bool: link each session to its workshop). Hidden when empty.
+{% endcomment %}
+{% load image_tags %}
+{% if upcoming_sessions %}
+<section class="mt-10" aria-labelledby="sec-upcoming" data-upcoming-sessions>
+  <h2 id="sec-upcoming" class="text-xl font-bold text-slate-900 dark:text-white">Upcoming public sessions</h2>
+  <ul class="mt-4 space-y-2">
+    {% for s in upcoming_sessions %}
+    <li class="flex flex-col gap-2 rounded-xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800 dark:bg-slate-900">
+      <div class="min-w-0">
+        <p class="font-semibold text-slate-900 dark:text-white">{% if show_workshop and s.workshop %}<a href="{{ s.workshop.get_absolute_url }}" class="hover:text-brand-700 hover:underline dark:hover:text-brand-300">{{ s.display_title }}</a>{% else %}{{ s.display_title }}{% endif %}</p>
+        <p class="text-sm text-slate-600 dark:text-slate-400"><time datetime="{{ s.date|date:'Y-m-d' }}">{{ s.date|date:"D, j M Y" }}</time>{% if s.start_time %} · {{ s.start_time|time:"g:i A" }}{% endif %}{% if s.show_institution and s.institution %} · {{ s.institution }}{% endif %}{% if s.city %} · {{ s.city }}{% endif %}</p>
+      </div>
+      {% if s.booking_url %}<a href="{{ s.booking_url }}" target="_blank" rel="noopener" class="inline-flex min-h-[40px] shrink-0 items-center self-start rounded-full bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700 sm:self-auto">Register</a>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% if recent_sessions %}
+<section class="mt-10" aria-labelledby="sec-recent" data-recent-sessions>
+  <div class="flex flex-wrap items-baseline justify-between gap-2">
+    <h2 id="sec-recent" class="text-xl font-bold text-slate-900 dark:text-white">Recent sessions</h2>
+    <a href="{% url 'gallery' %}?album=sessions" class="text-sm font-semibold text-brand-700 hover:underline dark:text-brand-300">Session photos →</a>
+  </div>
+  <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {% for s in recent_sessions %}
+    <article class="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+      {% with photo=s.photo_list.0 %}{% if photo %}
+      <div class="aspect-[4/3] bg-slate-100 dark:bg-slate-800">
+        <img src="{{ photo|img:640 }}" srcset="{{ photo|img_srcset:'320,640' }}" sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+             width="640" height="480" loading="lazy" decoding="async" onerror="{{ photo|img_fallback }}"
+             alt="{{ s.display_title }} session{% if s.show_institution %} at {{ s.institution }}{% endif %}" class="h-full w-full object-cover">
+      </div>
+      {% endif %}{% endwith %}
+      <div class="p-4">
+        <p class="font-semibold text-slate-900 dark:text-white">{% if show_workshop and s.workshop %}<a href="{{ s.workshop.get_absolute_url }}" class="hover:text-brand-700 hover:underline dark:hover:text-brand-300">{{ s.display_title }}</a>{% else %}{{ s.display_title }}{% endif %}</p>
+        <p class="mt-0.5 text-sm text-slate-600 dark:text-slate-400">
+          {% if s.show_institution and s.institution %}{{ s.institution }} · {% endif %}{% if s.city %}{{ s.city }} · {% endif %}<time datetime="{{ s.date|date:'Y-m-d' }}">{{ s.date|date:"M Y" }}</time>{% if s.attendees %} · {{ s.attendees }} students{% endif %}
+        </p>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}

@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 
 from ..models import TeamMember
 
@@ -10,6 +10,8 @@ def our_team(request):
 
 def team_member_profile(request):
     name = request.GET.get('name')
+    if not name:
+        return redirect('our_team')  # no name given: show the whole team
     member = None
     if name:
         try:

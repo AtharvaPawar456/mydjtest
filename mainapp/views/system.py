@@ -9,6 +9,7 @@ from ..hero_images import hero_slides
 from ..models import Homeimgs, ProductCategory
 from ..product_catalog import get_product_model
 from ._shared import randomSample
+from . import home_sections
 
 
 def _featured_category_cards():
@@ -78,6 +79,7 @@ def welcome(request):
             "hero_software_slides": slides["software"],
             "hero_hardware_slides": slides["hardware"],
             **_audience_home_context(),
+            **home_sections.home_context(request),
         },
     )
 
@@ -88,8 +90,8 @@ def dashboard(request):
 
 
 def gallery(request):
-    galleryImgs = randomSample(Homeimgs.public_qs())
-    return render(request, "systemsetup/gallery.html", {"galleryImgs": galleryImgs})
+    from . import gallery_albums
+    return render(request, "systemsetup/gallery.html", gallery_albums.gallery_context(request))
 
 
 def contactus(request):

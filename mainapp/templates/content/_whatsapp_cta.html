@@ -1,0 +1,17 @@
+{% comment %}WhatsApp call-to-action box. Needs: contacts (enquiry.whatsapp_links), cta_title, cta_text.{% endcomment %}
+<aside class="mt-10 rounded-2xl border border-emerald-200 bg-emerald-50 p-5 sm:p-6 dark:border-emerald-900/60 dark:bg-emerald-950/40">
+  <h2 class="text-lg font-bold text-slate-900 dark:text-white">{{ cta_title|default:"Have a question?" }}</h2>
+  <p class="mt-1 text-sm text-slate-700 dark:text-slate-300">{{ cta_text|default:"Message us on WhatsApp — we usually reply within a few hours." }}</p>
+  <div class="mt-4 flex flex-wrap items-center gap-3">
+    {% with c=contacts.0 %}
+    <a href="{{ c.whatsapp_url }}" target="_blank" rel="noopener" class="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-emerald-600 px-5 text-sm font-semibold text-white hover:bg-emerald-700">
+      <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> {{ cta_button|default:"Ask on WhatsApp" }}
+    </a>
+    {% endwith %}
+    {% if contacts.1 %}
+    <a href="{{ contacts.1.whatsapp_url }}" target="_blank" rel="noopener" class="text-sm font-semibold text-emerald-800 underline hover:text-emerald-900 dark:text-emerald-300">
+      or use our alternate number {{ contacts.1.display }}
+    </a>
+    {% endif %}
+  </div>
+</aside>

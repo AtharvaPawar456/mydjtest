@@ -1,0 +1,33 @@
+{% extends "systemsetup/base.html" %}
+{% load static crumb_tags image_tags seo_tags %}
+{% block title %}Project collections — curated lists for students | HandMadeProjects{% endblock %}
+{% block metaDescription %}Curated project lists: IoT and ESP32 final-year projects, Arduino beginner builds, EXTC, electrical and mechanical projects, solar ideas and school working models.{% endblock %}
+{% block content %}
+{% breadcrumbs "Projects" "/productlist/" "Collections" %}
+<header class="mb-8 max-w-3xl">
+  <h1 class="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">Project collections</h1>
+  <p class="mt-2 text-slate-600 dark:text-slate-300">Short, hand-picked lists to help you choose faster — by technology, branch, class and build time. Every list is built from the live catalog, so counts are always current.</p>
+</header>
+{% if year %}
+<a href="{% url 'year_titles' %}" class="mb-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-gradient-to-r from-brand-600 to-violet-600 px-6 py-5 text-white">
+  <span><span class="block text-xs font-semibold uppercase tracking-wide text-white/80">Academic year list</span><span class="text-lg font-bold">{{ year.collection.title }}</span></span>
+  <span class="rounded-full bg-white/15 px-4 py-2 text-sm font-semibold">{{ year.count }} titles →</span>
+</a>
+{% endif %}
+<div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-collections>
+  {% for row in rows %}
+  <a href="{{ row.collection.get_absolute_url }}" class="group block rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 overflow-hidden shadow-sm hover:shadow-lg transition">
+    <div class="grid grid-cols-3 gap-px bg-slate-100 dark:bg-slate-800">
+      {% for p in row.thumbs %}<img src="{{ p.display_image|img:320 }}" alt="{{ p.productname|smart_title }} — project photo" loading="lazy" decoding="async" class="aspect-square w-full object-cover" onerror="{{ p.display_image|img_fallback }}">{% endfor %}
+    </div>
+    <div class="p-5">
+      <h2 class="text-lg font-semibold text-slate-900 dark:text-white group-hover:text-brand-600">{{ row.collection.title }}</h2>
+      {% if row.collection.intro %}<p class="mt-1 text-sm text-slate-500 dark:text-slate-400 line-clamp-2">{{ row.collection.intro }}</p>{% endif %}
+      <p class="mt-3 text-sm font-semibold text-brand-700 dark:text-brand-300">{{ row.count }} project{{ row.count|pluralize }} →</p>
+    </div>
+  </a>
+  {% empty %}
+  <p class="text-slate-500 dark:text-slate-400">No collections yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

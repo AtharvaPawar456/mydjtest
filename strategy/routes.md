@@ -1,0 +1,89 @@
+# Public routes (generated 2026-12-13, Task 23)
+
+Status is from a live request. Routes with parameters are listed without a status; they were swept with real IDs
+(home links + every sitemap URL). 302 = login required or redirect, 301 = legacy redirect. Admin (`/hpmadmin/`, ~190 routes) omitted.
+
+| Route | Name | Status |
+|---|---|---|
+| `/robots.txt` | robots_txt | 200 |
+| `/sitemap.xml` | sitemap_xml | 200 |
+| `/` | welcome | 200 |
+| `/dashboard/` | dashboard | 200 |
+| `/edit_hero_images/` | edit_hero_images | 302 |
+| `/contactus/` | contactus | 200 |
+| `/aboutus/` | aboutus | 200 |
+| `/privacy-policy/` | privacy_policy | 200 |
+| `/terms-of-service/` | terms_of_service | 200 |
+| `/ourteam/` | our_team | 200 |
+| `/ourteam/profile/` | team_member_profile | 302 |
+| `/internship/` | internship_listing | 200 |
+| `/internship/profile/<int:intern_id>-<slug:slug>/` | intern_profile | (parameterised) |
+| `/internship/profile/<int:intern_id>/` | intern_profile | (parameterised) |
+| `/internship/opportunities/` | internship_opportunities | 200 |
+| `/college/` | college_hub | 200 |
+| `/college/<slug:slug>/` | college_segment | (parameterised) |
+| `/school/` | school_hub | 200 |
+| `/school/<slug:slug>/` | school_segment | (parameterised) |
+| `/workshops/` | workshop_list | 200 |
+| `/workshops/<slug:slug>/` | workshop_detail | (parameterised) |
+| `/engineering-projects/` | engineering_projects_category | 301 |
+| `/kids-projects/` | kids_projects | 301 |
+| `/youtube-projects/` | youtube_projects | 200 |
+| `/video-player/<int:video_id>/` | video_player | (parameterised) |
+| `/add-video/` | add_video | 302 |
+| `/gallery/` | gallery | 200 |
+| `/search/` | global_search | 200 |
+| `/accessories/` | accessories_projects | 200 |
+| `/accessoriesview/<int:apid>-<slug:slug>/` | accessories_view | (parameterised) |
+| `/accessoriesview/<int:apid>/` | accessories_view | (parameterised) |
+| `/aicontent/` | aicontentlist | 200 |
+| `/aicontent/<int:aiid>-<slug:slug>/` | aicontentview | (parameterised) |
+| `/aicontent/<int:aiid>/` | aicontentview | (parameterised) |
+| `/logout/` | logout | 302 |
+| `/products/` | products_redirect | 301 |
+| `/products` |  | 301 |
+| `/productlist/` | productlist | 200 |
+| `/productinfo/<slug:category_slug>/<int:prod_id>-<slug:slug>/` | productinfo | (parameterised) |
+| `/productinfo/<slug:category_slug>/<int:prod_id>/` | productinfo | (parameterised) |
+| `/productinfo/<int:prod_id>/` | productinfo_legacy | (parameterised) |
+| `/productinfo/<slug:category_slug>/` | productinfo_category | (parameterised) |
+| `/edit-product/<slug:category_slug>/<int:prod_id>/` | edit_product | (parameterised) |
+| `/edit-product/<int:prod_id>/` | edit_product_legacy | (parameterised) |
+| `/earn-tasks/` | active_earn_tasks | 200 |
+| `/affiliateinfo/` | affiliateinfo | 200 |
+| `/allshops/` | viewallshop | 200 |
+| `/shop/<str:shopname>/` | viewshop | (parameterised) |
+| `/analysis/` | analysis | 302 |
+| `/addproduct/` | addproduct | 302 |
+| `/add-developer/` | add_developer | 302 |
+| `/add-intern/` | add_intern | 302 |
+| `/edit-developer/<int:member_id>/` | edit_developer | (parameterised) |
+| `/search/suggest/` | search_suggest | 200 |
+| `/sw.js` | service_worker | 200 |
+| `/offline/` | offline | 200 |
+| `/collections/` | collection_list | 200 |
+| `/collections/<slug:slug>/` | collection_detail | (parameterised) |
+| `/project-titles-2026-27/` | year_titles | 200 |
+| `/model-craft/` | model_craft | 200 |
+| `/compare/` | compare | 200 |
+| `/shortlist/` | shortlist | 200 |
+| `/shortlist/cards/` | shortlist_cards | 200 |
+| `/md/<slug:category_slug>/<int:prod_id>/` | project_markdown | (parameterised) |
+| `/poster/project/<slug:category_slug>/<int:prod_id>/` | project_poster | (parameterised) |
+| `/poster/workshop/<slug:slug>/` | workshop_poster | (parameterised) |
+| `/science-exhibition-guide/` | science_exhibition_guide | 200 |
+| `/for-teachers/` | for_teachers | 200 |
+| `/workshops/<slug:slug>/brochure/` | workshop_brochure | (parameterised) |
+| `/guides/` | guide_list | 200 |
+| `/guides/<slug:slug>/` | guide_detail | (parameterised) |
+| `/glossary/` | glossary | 200 |
+| `/learning-paths/` | learning_path_list | 200 |
+| `/learning-paths/<slug:slug>/` | learning_path_detail | (parameterised) |
+| `/tools/` | calculator_list | 200 |
+| `/tools/<slug:slug>/` | calculator_detail | (parameterised) |
+| `/project-report-templates/` | report_templates | 200 |
+| `/challenges/` | challenges | 200 |
+| `/policies/` | policies | 200 |
+| `/llms.txt` | llms_txt | 200 |
+
+Total public routes: 80. Failing (4xx/5xx) without parameters: 0.

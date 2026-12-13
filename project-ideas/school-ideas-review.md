@@ -1,203 +1,43 @@
 # School Project Ideas — Review (Task 16)
 
-40 starter ideas for the School side of the College/School filter. Generated from `project-ideas/school-ideas.json` and loaded with `python manage.py load_school_ideas`. All use the placeholder image (`promoimg.png`) until real photos are added. Edit the JSON and re-run the command to update the site (it is idempotent).
+30 starter ideas for the School side of the College/School filter. Generated from `project-ideas/school-ideas.json` and loaded with `python manage.py load_school_ideas`. All use the placeholder image (`promoimg.png`) until real photos are added. Edit the JSON and re-run the command to update the site (it is idempotent). Task 25 (2026-12-13) removed the 10 "Science experiment" ideas at the owner's request.
 
 | # | Project | Class bands | Type | Table | Difficulty | Time | Approx. cost |
 |---|---|---|---|---|---|---|---|
-| 1 | Rainbow Walking Water Experiment | Class 1–4 (Primary) | Science experiment | science | beginner | 1-2 hrs (colours finish walking in 6-24 hrs) | ₹145 |
-| 2 | Dancing Raisins with Soda Water | Class 1–4 (Primary) | Science experiment | science | beginner | 30-45 min | ₹55 |
-| 3 | Paper Plate Sundial | Class 1–4 (Primary), Class 5–7 (Middle) | Working model | science | beginner | 1 hr build + a sunny school day | ₹50 |
-| 4 | Balloon-Powered Car | Class 1–4 (Primary), Class 5–7 (Middle) | Working model | science | beginner | 2-3 hrs | ₹65 |
-| 5 | Seed Germination in a Glass Jar | Class 1–4 (Primary) | Science experiment | science | beginner | 30 min setup + 7-10 days of observation | ₹40 |
-| 6 | Leaf and Vegetable Printing Art | Class 1–4 (Primary) | Craft / Art | craft | beginner | 1-2 hrs | ₹190 |
-| 7 | Recycled Bottle Bird Feeder | Class 1–4 (Primary), Class 5–7 (Middle) | Craft / Art | craft | beginner | 1-2 hrs + bird watching over a week | ₹105 |
-| 8 | Floating and Sinking Sorting Game | Class 1–4 (Primary) | Science experiment | science | beginner | 45 min | ₹30 |
-| 9 | Magnet Fishing Game | Class 1–4 (Primary) | Working model | science | beginner | 1-2 hrs | ₹140 |
-| 10 | ScratchJr Animated Story: My Day at School | Class 1–4 (Primary) | Coding for kids | software | beginner | 2-3 hrs over two sessions | ₹5 |
-| 11 | Water Filtration Model with Sand and Charcoal | Class 5–7 (Middle) | Working model | science | beginner | 2-3 hrs | ₹75 |
-| 12 | Electric Circuit Quiz Board | Class 5–7 (Middle) | Simple electronics | science | beginner | 2-3 hrs | ₹155 |
-| 13 | Electromagnet Crane Model | Class 5–7 (Middle), Class 8–10 (High school) | Simple electronics, Working model | science | beginner | 3-4 hrs | ₹165 |
-| 14 | Hydraulic Arm Using Syringes | Class 5–7 (Middle), Class 8–10 (High school) | Working model | science | intermediate | 4-6 hrs | ₹220 |
-| 15 | Rain Gauge and Weather Chart | Class 5–7 (Middle) | Science experiment | science | beginner | 1 hr build + 2-4 weeks of readings | ₹90 |
-| 16 | Pizza Box Solar Oven | Class 5–7 (Middle), Class 8–10 (High school) | Working model | science | beginner | 2-3 hrs + 1-2 hrs sunlight test | ₹140 |
-| 17 | Lemon Battery Lighting an LED | Class 5–7 (Middle), Class 8–10 (High school) | Simple electronics, Science experiment | science | beginner | 1-2 hrs | ₹155 |
-| 18 | Clay Model of the Layers of the Earth | Class 5–7 (Middle) | Craft / Art | craft | beginner | 2-3 hrs | ₹130 |
-| 19 | Paper Quilling Solar System Wall Hanging | Class 5–7 (Middle) | Craft / Art | craft | beginner | 4-5 hrs | ₹180 |
-| 20 | Scratch Game: Catch the Falling Fruit | Class 5–7 (Middle) | Coding for kids | software | beginner | 3-4 hrs over two sessions | ₹5 |
-| 21 | Automatic Street Light Using LDR and Transistor | Class 8–10 (High school) | Simple electronics | science | beginner | 3-4 hrs | ₹210 |
-| 22 | Rain Alarm Using a Simple Sensor Circuit | Class 8–10 (High school) | Simple electronics | science | beginner | 2-3 hrs | ₹235 |
-| 23 | Wind Turbine Model Generating Electricity | Class 8–10 (High school) | Working model | science | intermediate | 4-5 hrs | ₹140 |
-| 24 | Periscope and Kaleidoscope: Reflection of Light | Class 8–10 (High school), Class 5–7 (Middle) | Working model | science | beginner | 2-3 hrs | ₹150 |
-| 25 | Red Cabbage Natural pH Indicator | Class 8–10 (High school), Class 5–7 (Middle) | Science experiment | science | beginner | 1-2 hrs | ₹170 |
-| 26 | Smart Dustbin with Arduino and Ultrasonic Sensor | Class 8–10 (High school), Class 11–12 (Senior) | Simple electronics, Coding for kids | science | intermediate | 5-6 hrs | ₹850 |
-| 27 | Drip Irrigation Model with Plastic Bottles | Class 8–10 (High school) | Working model | science | beginner | 3-4 hrs + 1 week of plant observation | ₹90 |
-| 28 | Newspaper Basket and Eco-Craft Collection | Class 8–10 (High school), Class 5–7 (Middle) | Craft / Art | craft | beginner | 4-6 hrs | ₹190 |
-| 29 | Python Turtle Art: Drawing Patterns with Code | Class 8–10 (High school) | Coding for kids | software | beginner | 3-4 hrs | ₹10 |
-| 30 | Electrolysis of Water with a 9V Battery | Class 8–10 (High school), Class 11–12 (Senior) | Science experiment | science | intermediate | 1-2 hrs | ₹125 |
-| 31 | Electromagnetic Induction Shake Torch Model | Class 11–12 (Senior), Class 8–10 (High school) | Working model, Simple electronics | science | intermediate | 4-5 hrs | ₹240 |
-| 32 | Arduino Automatic Plant Watering System | Class 11–12 (Senior), Class 8–10 (High school) | Simple electronics, Coding for kids | science | intermediate | 5-6 hrs | ₹1080 |
-| 33 | Measuring g with a Simple Pendulum | Class 11–12 (Senior) | Science experiment | science | intermediate | 2-3 hrs | ₹60 |
-| 34 | Arduino Heat and Smoke Alarm | Class 11–12 (Senior), Class 8–10 (High school) | Simple electronics, Coding for kids | science | intermediate | 4-5 hrs | ₹805 |
-| 35 | Python Quiz App with Score Tracking | Class 11–12 (Senior) | Coding for kids | software | intermediate | 5-6 hrs | ₹0 |
-| 36 | Maglev Train Model with Ceramic Magnets | Class 11–12 (Senior), Class 8–10 (High school) | Working model | science | intermediate | 4-6 hrs | ₹560 |
-| 37 | Paper Chromatography: Separating Ink Colours | Class 11–12 (Senior), Class 8–10 (High school) | Science experiment | science | beginner | 1-2 hrs | ₹130 |
-| 38 | Arduino Pulse Rate Monitor | Class 11–12 (Senior) | Simple electronics, Coding for kids | science | intermediate | 4-5 hrs | ₹905 |
-| 39 | Classroom Temperature Data Logger with Arduino and Python | Class 11–12 (Senior) | Simple electronics, Coding for kids | science | intermediate | 5-6 hrs + 1 day of logging | ₹782 |
-| 40 | Hydroelectric Power Plant Working Model | Class 11–12 (Senior), Class 8–10 (High school) | Working model | science | intermediate | 5-6 hrs | ₹370 |
+| 1 | Paper Plate Sundial | Class 1–4 (Primary), Class 5–7 (Middle) | Working model | science | beginner | 1 hr build + a sunny school day | ₹50 |
+| 2 | Balloon-Powered Car | Class 1–4 (Primary), Class 5–7 (Middle) | Working model | science | beginner | 2-3 hrs | ₹65 |
+| 3 | Leaf and Vegetable Printing Art | Class 1–4 (Primary) | Craft / Art | craft | beginner | 1-2 hrs | ₹190 |
+| 4 | Recycled Bottle Bird Feeder | Class 1–4 (Primary), Class 5–7 (Middle) | Craft / Art | craft | beginner | 1-2 hrs + bird watching over a week | ₹105 |
+| 5 | Magnet Fishing Game | Class 1–4 (Primary) | Working model | science | beginner | 1-2 hrs | ₹140 |
+| 6 | ScratchJr Animated Story: My Day at School | Class 1–4 (Primary) | Coding for kids | software | beginner | 2-3 hrs over two sessions | ₹5 |
+| 7 | Water Filtration Model with Sand and Charcoal | Class 5–7 (Middle) | Working model | science | beginner | 2-3 hrs | ₹75 |
+| 8 | Electric Circuit Quiz Board | Class 5–7 (Middle) | Simple electronics | science | beginner | 2-3 hrs | ₹155 |
+| 9 | Electromagnet Crane Model | Class 5–7 (Middle), Class 8–10 (High school) | Simple electronics, Working model | science | beginner | 3-4 hrs | ₹165 |
+| 10 | Hydraulic Arm Using Syringes | Class 5–7 (Middle), Class 8–10 (High school) | Working model | science | intermediate | 4-6 hrs | ₹220 |
+| 11 | Pizza Box Solar Oven | Class 5–7 (Middle), Class 8–10 (High school) | Working model | science | beginner | 2-3 hrs + 1-2 hrs sunlight test | ₹140 |
+| 12 | Clay Model of the Layers of the Earth | Class 5–7 (Middle) | Craft / Art | craft | beginner | 2-3 hrs | ₹130 |
+| 13 | Paper Quilling Solar System Wall Hanging | Class 5–7 (Middle) | Craft / Art | craft | beginner | 4-5 hrs | ₹180 |
+| 14 | Scratch Game: Catch the Falling Fruit | Class 5–7 (Middle) | Coding for kids | software | beginner | 3-4 hrs over two sessions | ₹5 |
+| 15 | Automatic Street Light Using LDR and Transistor | Class 8–10 (High school) | Simple electronics | science | beginner | 3-4 hrs | ₹210 |
+| 16 | Rain Alarm Using a Simple Sensor Circuit | Class 8–10 (High school) | Simple electronics | science | beginner | 2-3 hrs | ₹235 |
+| 17 | Wind Turbine Model Generating Electricity | Class 8–10 (High school) | Working model | science | intermediate | 4-5 hrs | ₹140 |
+| 18 | Periscope and Kaleidoscope: Reflection of Light | Class 8–10 (High school), Class 5–7 (Middle) | Working model | science | beginner | 2-3 hrs | ₹150 |
+| 19 | Smart Dustbin with Arduino and Ultrasonic Sensor | Class 8–10 (High school), Class 11–12 (Senior) | Simple electronics, Coding for kids | science | intermediate | 5-6 hrs | ₹850 |
+| 20 | Drip Irrigation Model with Plastic Bottles | Class 8–10 (High school) | Working model | science | beginner | 3-4 hrs + 1 week of plant observation | ₹90 |
+| 21 | Newspaper Basket and Eco-Craft Collection | Class 8–10 (High school), Class 5–7 (Middle) | Craft / Art | craft | beginner | 4-6 hrs | ₹190 |
+| 22 | Python Turtle Art: Drawing Patterns with Code | Class 8–10 (High school) | Coding for kids | software | beginner | 3-4 hrs | ₹10 |
+| 23 | Electromagnetic Induction Shake Torch Model | Class 11–12 (Senior), Class 8–10 (High school) | Working model, Simple electronics | science | intermediate | 4-5 hrs | ₹240 |
+| 24 | Arduino Automatic Plant Watering System | Class 11–12 (Senior), Class 8–10 (High school) | Simple electronics, Coding for kids | science | intermediate | 5-6 hrs | ₹1080 |
+| 25 | Arduino Heat and Smoke Alarm | Class 11–12 (Senior), Class 8–10 (High school) | Simple electronics, Coding for kids | science | intermediate | 4-5 hrs | ₹805 |
+| 26 | Python Quiz App with Score Tracking | Class 11–12 (Senior) | Coding for kids | software | intermediate | 5-6 hrs | ₹0 |
+| 27 | Maglev Train Model with Ceramic Magnets | Class 11–12 (Senior), Class 8–10 (High school) | Working model | science | intermediate | 4-6 hrs | ₹560 |
+| 28 | Arduino Pulse Rate Monitor | Class 11–12 (Senior) | Simple electronics, Coding for kids | science | intermediate | 4-5 hrs | ₹905 |
+| 29 | Classroom Temperature Data Logger with Arduino and Python | Class 11–12 (Senior) | Simple electronics, Coding for kids | science | intermediate | 5-6 hrs + 1 day of logging | ₹782 |
+| 30 | Hydroelectric Power Plant Working Model | Class 11–12 (Senior), Class 8–10 (High school) | Working model | science | intermediate | 5-6 hrs | ₹370 |
 
 ---
 
-## 1. Rainbow Walking Water Experiment
-
-- [ ] Reviewed
-
-**Class bands:** Class 1–4 (Primary) · **Type:** Science experiment · **Table:** science · **Difficulty:** beginner · **Time:** 1-2 hrs (colours finish walking in 6-24 hrs) · **Approx. cost:** ₹145
-
-> Watch coloured water climb up paper towels and mix into a rainbow — capillary action made visible.
-
-**Abstract.** Children place cups of red, yellow and blue water next to empty cups and connect them with folded paper towels. Over a few hours the water climbs up the towels and drips into the empty cups, where the colours mix to make orange, green and purple. The activity shows capillary action and colour mixing with materials found at home.
-
-**Description.** Plants drink water through tiny tubes, and paper towels have similar tiny gaps between their fibres. In this experiment six clear cups are placed in a circle; every other cup is filled with water and a few drops of food colour (red, yellow, blue). Strips of paper towel connect each cup to its neighbour. Water travels up and across the towel and fills the empty cups, where two primary colours meet and create a secondary colour. Students record the time and draw what they see every hour.
-
-**The science behind it.** Water sticks to the paper fibres (adhesion) and to itself (cohesion), so it can creep up through the narrow spaces in the towel even against gravity. This is called capillary action — the same way plants pull water from their roots to their leaves. When red and yellow water meet they make orange, yellow and blue make green, and blue and red make purple.
-
-**Materials (approx. cost):**
-- 6 clear plastic cups or glasses — ₹30
-- Paper towel roll (2-ply works best) — ₹40
-- Food colours: red, yellow, blue — ₹45
-- Water and a jug — ₹0
-- Chart paper and sketch pens for the observation sheet — ₹30
-
-**Build steps:**
-1. Arrange six cups in a circle on a tray to catch spills.
-2. Fill cups 1, 3 and 5 three-quarters full with water; leave cups 2, 4 and 6 empty.
-3. Add 5-6 drops of red to cup 1, yellow to cup 3 and blue to cup 5 and stir.
-4. Fold six paper-towel strips lengthwise into long thin strips.
-5. Put one end of each strip in a filled cup and the other end in the next empty cup.
-6. Check every hour and draw the water level and colours on the observation sheet.
-7. After a day, label which secondary colour formed in each empty cup.
-
-**Features:**
-- Shows capillary action without any special equipment
-- Creates all six rainbow colours from three
-- Easy hourly observation chart for young learners
-- Safe, mess-contained setup on a tray
-- Can be repeated with different paper types to compare
-
-**Safety notes:**
-- Food colour stains clothes — wear an old shirt or apron.
-- Use plastic cups for younger children instead of glass.
-- Wipe spills quickly so nobody slips.
-
-**What to say at the exhibition:**
-- Ask visitors to guess how water can move uphill.
-- Explain that plants use the same capillary action to drink.
-- Show the observation chart with times and colours.
-- Point out how two primary colours make a new colour.
-
-**Applications:**
-- Understanding how plants absorb water
-- Learning primary and secondary colours
-- Introducing the idea of observation and recording
-- Explaining how sponges and towels soak up liquid
-
-**Advantages:**
-- Very low cost (under ₹150)
-- Visually striking for an exhibition table
-- Needs no heat, electricity or sharp tools
-- Teaches patience and observation
-
-**Limitations:**
-- Takes several hours to show full results
-- Results depend on paper quality
-- Colours can look muddy if too much food colour is used
-
-**Future scope:**
-- Compare tissue, newspaper and cloth strips
-- Measure how far water travels in fixed time
-- Repeat with a white flower or celery stalk to show plant capillaries
-
-**Keywords:** Capillary Action, Colour Mixing, Water, Paper Towel, Primary Colours, Secondary Colours, Kids Science, Science Exhibition, Observation
-
-**Conclusion.** The walking water experiment turns an invisible process — capillary action — into a colourful rainbow that young students can watch, draw and explain. It builds early science skills of predicting, observing and recording with almost no cost.
-
----
-
-## 2. Dancing Raisins with Soda Water
-
-- [ ] Reviewed
-
-**Class bands:** Class 1–4 (Primary) · **Type:** Science experiment · **Table:** science · **Difficulty:** beginner · **Time:** 30-45 min · **Approx. cost:** ₹55
-
-> Raisins rise and sink again and again in soda water — a fun way to see gas bubbles and floating.
-
-**Abstract.** Raisins dropped into a glass of soda water first sink, then rise to the top covered in bubbles, then sink again when the bubbles pop. Children compare the soda glass with a glass of plain water and explain why only one makes the raisins dance. The activity introduces gases, bubbles and floating and sinking.
-
-**Description.** Two identical tall glasses are filled — one with plain water and one with clear soda water. A handful of raisins is dropped into each. In plain water the raisins simply sink and stay down. In the soda water, gas bubbles stick to the wrinkly skin of each raisin, lifting it to the surface like a life jacket. At the top the bubbles burst, the raisin sinks and the cycle starts again. Students count how many times one raisin 'dances' in five minutes.
-
-**The science behind it.** Soda water contains a dissolved gas called carbon dioxide. When the bottle is opened, the gas comes out as bubbles. Bubbles are lighter than water, so when enough of them cling to a raisin they make it float. When they pop at the surface, the raisin becomes heavy again and sinks. Things float or sink depending on how heavy they are for their size.
-
-**Materials (approx. cost):**
-- Packet of raisins — ₹30
-- Bottle of clear soda water (club soda) — ₹25
-- 2 tall clear glasses — ₹0
-- Plain water — ₹0
-- Stopwatch or wall clock — ₹0
-
-**Build steps:**
-1. Fill one glass with plain water and one with freshly opened soda water.
-2. Ask the class to predict what will happen to raisins in each glass.
-3. Drop 5-6 raisins into each glass.
-4. Watch for one minute and describe the difference.
-5. Pick one raisin in the soda glass and count how many times it rises in five minutes.
-6. Draw the cycle: sink → bubbles stick → rise → bubbles pop → sink.
-
-**Features:**
-- Instant, eye-catching result
-- Built-in comparison (control glass) teaches fair testing
-- Counting activity adds simple maths
-- Uses edible, child-safe materials
-- Can be repeated with other small objects
-
-**Safety notes:**
-- Do not let children drink from the experiment glasses.
-- Use plastic glasses for very young children.
-
-**What to say at the exhibition:**
-- Ask visitors why the raisins only dance in one glass.
-- Explain the hidden gas in soda water.
-- Show the drawing of the dancing cycle.
-- Mention that fish and submarines also use air to rise and sink.
-
-**Applications:**
-- Understanding why soda fizzes
-- Introducing floating and sinking
-- Explaining how life jackets keep people afloat
-- First lesson on fair tests with a control
-
-**Advantages:**
-- Costs under ₹60
-- Results in seconds
-- Fun for all ages at an exhibition
-- No special tools needed
-
-**Limitations:**
-- Soda goes flat after 20-30 minutes, so a fresh bottle is needed
-- Works best with wrinkly raisins
-- Hard to see from far away in a large hall
-
-**Future scope:**
-- Try corn kernels, pasta or buttons
-- Compare cold and warm soda water
-- Make your own fizzy water with baking soda and lemon juice
-
-**Keywords:** Dancing Raisins, Carbon Dioxide, Bubbles, Buoyancy, Floating, Sinking, Soda Water, Kids Experiment, Gas
-
-**Conclusion.** Dancing raisins give children a clear, memorable picture of gas bubbles and buoyancy. With a control glass and a counting challenge, it is also a first lesson in how scientists test ideas fairly.
-
----
-
-## 3. Paper Plate Sundial
+## 1. Paper Plate Sundial
 
 - [ ] Reviewed
 
@@ -271,7 +111,7 @@
 
 ---
 
-## 4. Balloon-Powered Car
+## 2. Balloon-Powered Car
 
 - [ ] Reviewed
 
@@ -349,83 +189,7 @@
 
 ---
 
-## 5. Seed Germination in a Glass Jar
-
-- [ ] Reviewed
-
-**Class bands:** Class 1–4 (Primary) · **Type:** Science experiment · **Table:** science · **Difficulty:** beginner · **Time:** 30 min setup + 7-10 days of observation · **Approx. cost:** ₹40
-
-> See roots and shoots grow day by day through a clear jar — a window into how seeds come to life.
-
-**Abstract.** Bean or moong seeds are placed between wet tissue and the wall of a clear glass jar so children can see every change. Over a week the seeds swell, split, push out a root and then a green shoot. Students keep a picture diary and compare a jar kept in the dark with one kept near a window.
-
-**Description.** A clear jar is lined with a rolled sheet of blotting paper or tissue and a little water is poured in so the paper stays wet. Four or five soaked moong or rajma seeds are tucked between the paper and the glass. A second jar is set up the same way but kept in a dark cupboard. Each day students draw what they see, measure the root and shoot with a ruler, and add a drop of water if the paper dries. By day seven they can explain the stages of germination.
-
-**The science behind it.** A seed is a baby plant packed with food. With water, air and the right warmth, it wakes up: it swells, the seed coat breaks, a root grows down to find water and a shoot grows up to find light. Seeds can start growing in the dark using their stored food, but the shoot turns yellow and weak without sunlight.
-
-**Materials (approx. cost):**
-- 2 clear glass or plastic jars — ₹0
-- Moong or rajma seeds (soaked overnight) — ₹10
-- Blotting paper or tissue — ₹10
-- Water — ₹0
-- Ruler — ₹0
-- Notebook for the picture diary — ₹20
-
-**Build steps:**
-1. Soak the seeds in water overnight.
-2. Roll blotting paper and push it inside the jar so it touches the glass.
-3. Pour 2-3 cm of water at the bottom so the paper stays wet.
-4. Place seeds between the paper and the glass, spaced apart.
-5. Keep one jar near a window and one in a dark cupboard.
-6. Every day draw the seeds and measure root and shoot length.
-7. After 7-10 days compare the two jars.
-
-**Features:**
-- Every stage of growth is visible through the glass
-- Light vs dark comparison
-- Daily measurement builds number skills
-- Uses kitchen seeds
-- Seedlings can be planted in soil afterwards
-
-**Safety notes:**
-- Do not eat the seeds used in the experiment.
-- Change the water if it smells to avoid mould.
-
-**What to say at the exhibition:**
-- Show both jars side by side.
-- Point out the root, shoot and seed coat.
-- Explain why the dark-jar shoot is pale.
-- Show the 10-day picture diary.
-
-**Applications:**
-- Understanding how food crops start
-- Learning parts of a plant
-- Starting a school garden
-- Introducing the idea of a controlled experiment
-
-**Advantages:**
-- Costs under ₹50
-- Clear, visible results
-- Teaches responsibility through daily care
-- Easy to repeat with other seeds
-
-**Limitations:**
-- Needs a week or more
-- Seeds can rot if too much water is used
-- Not all seeds germinate
-
-**Future scope:**
-- Compare different seeds
-- Test cold vs warm places
-- Transplant seedlings and track growth for a month
-
-**Keywords:** Germination, Seeds, Roots, Shoot, Plant Growth, Moong, Observation Diary, Kids Science, Biology
-
-**Conclusion.** A germination jar lets children watch life begin. Daily drawings and measurements turn a simple seed into a lesson on plant needs, patience and fair comparison.
-
----
-
-## 6. Leaf and Vegetable Printing Art
+## 3. Leaf and Vegetable Printing Art
 
 - [ ] Reviewed
 
@@ -502,7 +266,7 @@
 
 ---
 
-## 7. Recycled Bottle Bird Feeder
+## 4. Recycled Bottle Bird Feeder
 
 - [ ] Reviewed
 
@@ -579,83 +343,7 @@
 
 ---
 
-## 8. Floating and Sinking Sorting Game
-
-- [ ] Reviewed
-
-**Class bands:** Class 1–4 (Primary) · **Type:** Science experiment · **Table:** science · **Difficulty:** beginner · **Time:** 45 min · **Approx. cost:** ₹30
-
-> Predict, test and sort everyday objects into 'float' and 'sink' — then make a sinking ball of clay float as a boat.
-
-**Abstract.** Children collect 12-15 everyday objects, predict whether each will float or sink in a tub of water, test them and sort them on a chart. They then discover that a ball of clay sinks but the same clay shaped into a boat floats, which leads to a simple idea of density and shape.
-
-**Description.** A large tub is filled with water. Objects such as a coin, cork, key, leaf, plastic spoon, eraser, apple, pebble, sponge and crayon are laid out. For each, children mark their prediction on a chart, drop the object in and record the result with a tick or cross. Finally each child shapes the same lump of clay into a ball (sinks) and then into a flat boat (floats) and tests how many coins the boat can carry.
-
-**The science behind it.** Whether something floats depends on how heavy it is for its size (density) compared with water, and on its shape. A boat shape spreads the weight over more water, which pushes up with a force called buoyancy. That is why huge steel ships can float.
-
-**Materials (approx. cost):**
-- Large tub or bucket — ₹0
-- 12-15 household objects — ₹0
-- Plasticine / clay — ₹20
-- Coins for loading the boat — ₹0
-- Prediction chart sheet — ₹10
-
-**Build steps:**
-1. Fill the tub two-thirds with water.
-2. List all objects on a chart with columns: guess, result.
-3. Children guess float or sink for each object.
-4. Test each object one by one and record the result.
-5. Count how many guesses were right.
-6. Make a clay ball and test it, then make a clay boat and test again.
-7. Add coins one at a time to see how much the boat can carry.
-
-**Features:**
-- Prediction-then-test teaches the scientific method
-- Uses objects from home
-- Clay boat challenge adds engineering
-- Results chart can be displayed
-- Fully hands-on for every child
-
-**Safety notes:**
-- Keep the floor dry to avoid slipping.
-- Supervise young children near the water tub.
-- Do not use sharp or glass objects.
-
-**What to say at the exhibition:**
-- Let visitors predict and test an object.
-- Show the results chart.
-- Demonstrate the clay ball vs clay boat.
-- Explain how big ships float.
-
-**Applications:**
-- Understanding boats and ships
-- Learning the scientific method
-- Water safety discussions
-- Introducing density
-
-**Advantages:**
-- Practically no cost
-- Immediate results
-- Very interactive
-- Suits all abilities
-
-**Limitations:**
-- Some objects (sponge) change as they soak
-- Splashes can be messy
-- Density is explained only simply at this level
-
-**Future scope:**
-- Try salt water vs fresh water
-- Build a foil boat that carries the most coins
-- Test fruits and vegetables
-
-**Keywords:** Floating, Sinking, Density, Prediction, Buoyancy, Sorting, Kids Experiment, Boat, Water
-
-**Conclusion.** Sorting objects into float and sink teaches children to predict, test and record. The clay boat surprise shows that shape matters, laying the foundation for understanding density and buoyancy later.
-
----
-
-## 9. Magnet Fishing Game
+## 5. Magnet Fishing Game
 
 - [ ] Reviewed
 
@@ -730,7 +418,7 @@
 
 ---
 
-## 10. ScratchJr Animated Story: My Day at School
+## 6. ScratchJr Animated Story: My Day at School
 
 - [ ] Reviewed
 
@@ -805,7 +493,7 @@
 
 ---
 
-## 11. Water Filtration Model with Sand and Charcoal
+## 7. Water Filtration Model with Sand and Charcoal
 
 - [ ] Reviewed
 
@@ -883,7 +571,7 @@
 
 ---
 
-## 12. Electric Circuit Quiz Board
+## 8. Electric Circuit Quiz Board
 
 - [ ] Reviewed
 
@@ -959,7 +647,7 @@
 
 ---
 
-## 13. Electromagnet Crane Model
+## 9. Electromagnet Crane Model
 
 - [ ] Reviewed
 
@@ -1037,7 +725,7 @@
 
 ---
 
-## 14. Hydraulic Arm Using Syringes
+## 10. Hydraulic Arm Using Syringes
 
 - [ ] Reviewed
 
@@ -1114,83 +802,7 @@
 
 ---
 
-## 15. Rain Gauge and Weather Chart
-
-- [ ] Reviewed
-
-**Class bands:** Class 5–7 (Middle) · **Type:** Science experiment · **Table:** science · **Difficulty:** beginner · **Time:** 1 hr build + 2-4 weeks of readings · **Approx. cost:** ₹90
-
-> Measure rainfall with a bottle gauge and track the weather for a month on a class chart.
-
-**Abstract.** Students build a rain gauge from a plastic bottle with a marked scale and place it in an open area of the school. Every day at the same time they record the rainfall in millimetres along with sky conditions and temperature. After a few weeks they draw a bar graph and compare their readings with the IMD forecast.
-
-**Description.** The top of a straight-sided bottle is cut off and inverted into the bottom part as a funnel. A layer of pebbles at the base keeps it stable and a strip of tape is marked in millimetres from the pebble level. The gauge is placed in an open spot away from trees and roofs. Each morning a student reads the water level, writes it in the weather chart along with sky type (sunny, cloudy, rainy) and thermometer reading, then empties the gauge. Data is graphed weekly.
-
-**The science behind it.** Rainfall is measured as the depth of water that would collect on flat ground, in millimetres. Because the bottle has straight sides, the depth inside equals the rain that fell. India depends on the monsoon, and weather scientists (meteorologists) use thousands of rain gauges to forecast and plan for floods and droughts.
-
-**Materials (approx. cost):**
-- Straight-sided 1-2 litre plastic bottle — ₹0
-- Ruler and waterproof marker — ₹10
-- Clear tape — ₹10
-- Pebbles — ₹0
-- Thermometer (optional) — ₹60
-- Weather chart sheet — ₹10
-
-**Build steps:**
-1. An adult cuts the top third off the bottle.
-2. Put pebbles in the bottom and pour water up to just cover them; mark this as zero.
-3. Stick tape vertically and mark millimetres from zero with a ruler.
-4. Invert the cut top into the bottle as a funnel and tape the edges.
-5. Place the gauge in an open area and record readings at the same time daily.
-6. Empty back to the zero mark after each reading.
-7. Draw a bar graph of daily rainfall each week.
-
-**Features:**
-- Real long-term data collection
-- Teaches measurement in millimetres
-- Combines rainfall, sky and temperature records
-- Bar graph practice
-- Can be compared with official forecasts
-
-**Safety notes:**
-- An adult should cut the bottle.
-- Do not go out to read the gauge during lightning.
-
-**What to say at the exhibition:**
-- Show the gauge and the month's bar graph.
-- Name the wettest day and the dry spells.
-- Explain why rainfall is measured in mm.
-- Link to the monsoon and farming.
-
-**Applications:**
-- Monsoon tracking for farming
-- Flood and drought awareness
-- Learning to collect and graph data
-- School weather station
-
-**Advantages:**
-- Almost free
-- Real, local data
-- Builds routine and responsibility
-- Connects science and maths
-
-**Limitations:**
-- Needs rain during the project period
-- Evaporation affects readings on hot days
-- Must be read at the same time each day
-
-**Future scope:**
-- Add a wind vane and anemometer
-- Share data with nearby schools to compare
-- Use a digital rain sensor with Arduino
-
-**Keywords:** Rain Gauge, Rainfall, Weather, Monsoon, Measurement, Bar Graph, Data Recording, IMD, Science Experiment
-
-**Conclusion.** A bottle rain gauge turns students into weather observers. Daily readings and graphs teach measurement and data skills while connecting science to India's monsoon.
-
----
-
-## 16. Pizza Box Solar Oven
+## 11. Pizza Box Solar Oven
 
 - [ ] Reviewed
 
@@ -1268,84 +880,7 @@
 
 ---
 
-## 17. Lemon Battery Lighting an LED
-
-- [ ] Reviewed
-
-**Class bands:** Class 5–7 (Middle), Class 8–10 (High school) · **Type:** Simple electronics, Science experiment · **Table:** science · **Difficulty:** beginner · **Time:** 1-2 hrs · **Approx. cost:** ₹155
-
-> Connect four lemons in series and light a real LED — electricity from fruit.
-
-**Abstract.** Students push a copper strip and a zinc (galvanised) nail into each of four lemons and connect them in series with wires. Together they produce enough voltage to light a small red LED. Using a multimeter, they measure the voltage of one lemon and of the chain, and compare lemons with potatoes and onions.
-
-**Description.** Each lemon is rolled to release juice, then a copper strip (or coin wrapped in copper wire) and a galvanised nail are pushed in 2 cm apart. Wires with crocodile clips connect the copper of one lemon to the zinc of the next. The free copper and zinc ends connect to a red LED (longer leg to copper side). With four lemons in series the LED glows dimly, best seen in a darker spot. A multimeter shows about 0.9 V per lemon and about 3.5 V for four.
-
-**The science behind it.** A battery turns chemical energy into electrical energy. Two different metals in an acidic juice react differently, pushing electrons through the wire from zinc to copper. One lemon gives under 1 volt, so cells are joined in series to add their voltages — the same way cells are stacked in a torch.
-
-**Materials (approx. cost):**
-- 4 lemons — ₹40
-- 4 galvanised (zinc-coated) nails — ₹20
-- 4 copper strips or thick copper wire — ₹30
-- 5 wires with crocodile clips — ₹60
-- Red LED — ₹5
-- Multimeter (school lab) — ₹0
-
-**Build steps:**
-1. Roll each lemon on the table to make it juicy.
-2. Insert a copper strip and a zinc nail into each lemon, not touching.
-3. Connect copper of lemon 1 to zinc of lemon 2, and so on.
-4. Connect the free copper end to the LED's long leg and the free zinc end to the short leg.
-5. Darken the room slightly to see the glow.
-6. Measure voltage of one lemon and the whole chain with a multimeter.
-7. Repeat with potatoes and record the results.
-
-**Features:**
-- Real working battery from fruit
-- Teaches series connection
-- Measurable voltages
-- Compares different fruits and vegetables
-- Low-cost, safe chemistry and physics
-
-**Safety notes:**
-- Do not eat the lemons after the experiment.
-- Handle nails carefully.
-- Never try to connect fruit cells to mains or real batteries.
-
-**What to say at the exhibition:**
-- Show the LED glowing from lemons.
-- Explain the two metals and the acid.
-- Show voltage readings for 1, 2, 3 and 4 lemons.
-- Compare with a torch battery.
-
-**Applications:**
-- Understanding how batteries work
-- Series and parallel circuits
-- Introduction to electrochemistry
-- Energy conversion lessons
-
-**Advantages:**
-- About ₹150
-- Surprising, memorable result
-- Uses measurable data
-- Safe low voltage
-
-**Limitations:**
-- Very small current — only LEDs, not bulbs
-- Lemons dry out over a day
-- LED glow is dim in bright light
-
-**Future scope:**
-- Compare lemon, potato, tomato and onion
-- Test parallel connections for more current
-- Power a small digital clock
-
-**Keywords:** Lemon Battery, Electrochemical Cell, Voltage, Series Circuit, LED, Copper, Zinc, Multimeter, Simple Electronics
-
-**Conclusion.** The lemon battery shows that electricity comes from chemical reactions. By adding cells in series, students light an LED and understand how real batteries are built.
-
----
-
-## 18. Clay Model of the Layers of the Earth
+## 12. Clay Model of the Layers of the Earth
 
 - [ ] Reviewed
 
@@ -1420,7 +955,7 @@
 
 ---
 
-## 19. Paper Quilling Solar System Wall Hanging
+## 13. Paper Quilling Solar System Wall Hanging
 
 - [ ] Reviewed
 
@@ -1496,7 +1031,7 @@
 
 ---
 
-## 20. Scratch Game: Catch the Falling Fruit
+## 14. Scratch Game: Catch the Falling Fruit
 
 - [ ] Reviewed
 
@@ -1570,7 +1105,7 @@
 
 ---
 
-## 21. Automatic Street Light Using LDR and Transistor
+## 15. Automatic Street Light Using LDR and Transistor
 
 - [ ] Reviewed
 
@@ -1649,7 +1184,7 @@
 
 ---
 
-## 22. Rain Alarm Using a Simple Sensor Circuit
+## 16. Rain Alarm Using a Simple Sensor Circuit
 
 - [ ] Reviewed
 
@@ -1728,7 +1263,7 @@
 
 ---
 
-## 23. Wind Turbine Model Generating Electricity
+## 17. Wind Turbine Model Generating Electricity
 
 - [ ] Reviewed
 
@@ -1806,7 +1341,7 @@
 
 ---
 
-## 24. Periscope and Kaleidoscope: Reflection of Light
+## 18. Periscope and Kaleidoscope: Reflection of Light
 
 - [ ] Reviewed
 
@@ -1882,84 +1417,7 @@
 
 ---
 
-## 25. Red Cabbage Natural pH Indicator
-
-- [ ] Reviewed
-
-**Class bands:** Class 8–10 (High school), Class 5–7 (Middle) · **Type:** Science experiment · **Table:** science · **Difficulty:** beginner · **Time:** 1-2 hrs · **Approx. cost:** ₹170
-
-> Purple cabbage juice turns pink in lemon juice and green in soap water — a natural acid-base rainbow.
-
-**Abstract.** Students extract a purple indicator from red cabbage by soaking chopped leaves in hot water, then add it to household liquids like lemon juice, vinegar, soda water, soap solution and baking soda water. The colour changes from red/pink (acidic) to purple (neutral) to blue/green (basic). They build a colour chart and rank liquids on a homemade pH scale.
-
-**Description.** Chopped red cabbage is soaked in hot water (prepared by an adult) for 15 minutes and strained to get a purple liquid. Ten small transparent cups are filled with household liquids: lemon juice, vinegar, buttermilk, soda water, tap water, milk, baking soda solution, soap solution, toothpaste water and washing powder solution. A spoon of cabbage juice is added to each and the colour recorded. Students arrange the cups from most acidic to most basic and compare with universal indicator paper. Finally they add lemon juice drop by drop to baking soda water to watch neutralisation.
-
-**The science behind it.** Red cabbage contains a pigment called anthocyanin that changes colour depending on how acidic or basic a solution is. Acids (like lemon juice) turn it red or pink, neutral liquids keep it purple, and bases (like soap and baking soda) turn it blue, green or even yellow. The pH scale runs from 0 (strong acid) to 14 (strong base), with 7 neutral.
-
-**Materials (approx. cost):**
-- Half a red cabbage — ₹40
-- 10 small clear cups — ₹30
-- Household liquids (lemon, vinegar, soap, baking soda etc.) — ₹50
-- Strainer and jug — ₹0
-- Universal indicator paper (optional) — ₹40
-- Labels and colour chart sheet — ₹10
-
-**Build steps:**
-1. Chop the cabbage and an adult pours hot water over it; wait 15 minutes.
-2. Strain to collect the purple indicator.
-3. Label 10 cups and pour a little of each household liquid.
-4. Add one spoon of indicator to each cup.
-5. Record the colour and arrange cups from red to green.
-6. Compare with universal indicator paper if available.
-7. Add lemon juice drop by drop to baking soda solution and watch the colour change.
-
-**Features:**
-- Natural, homemade indicator
-- Ten-liquid colour scale
-- Neutralisation demonstration
-- Uses only household materials
-- Very colourful exhibition display
-
-**Safety notes:**
-- Hot water to be handled by an adult.
-- Do not mix bleach or toilet cleaners — never test strong cleaning chemicals.
-- Wear gloves if skin is sensitive to washing powder; do not taste the liquids.
-
-**What to say at the exhibition:**
-- Show the colour rainbow of cups.
-- Ask visitors to guess if a liquid is acid or base.
-- Demonstrate neutralisation live.
-- Explain everyday uses like antacids for acidity.
-
-**Applications:**
-- Testing soil and water acidity
-- Understanding antacids and indigestion
-- Food chemistry
-- Safe chemistry at home
-
-**Advantages:**
-- About ₹150
-- Spectacular colour results
-- Teaches the pH scale clearly
-- Safe household chemistry
-
-**Limitations:**
-- Indicator spoils in a day or two
-- Colours are approximate pH only
-- Some liquids are cloudy and hard to read
-
-**Future scope:**
-- Make indicator paper by soaking filter paper
-- Test flower petals as indicators
-- Measure soil pH from different areas
-
-**Keywords:** pH Indicator, Acids and Bases, Red Cabbage, Anthocyanin, Neutralisation, Chemistry, Household Chemicals, Science Experiment, Colour Change
-
-**Conclusion.** A red cabbage indicator turns the kitchen into a chemistry lab. Students explore acids, bases and neutralisation with vivid colours and everyday materials.
-
----
-
-## 26. Smart Dustbin with Arduino and Ultrasonic Sensor
+## 19. Smart Dustbin with Arduino and Ultrasonic Sensor
 
 - [ ] Reviewed
 
@@ -2037,7 +1495,7 @@
 
 ---
 
-## 27. Drip Irrigation Model with Plastic Bottles
+## 20. Drip Irrigation Model with Plastic Bottles
 
 - [ ] Reviewed
 
@@ -2114,7 +1572,7 @@
 
 ---
 
-## 28. Newspaper Basket and Eco-Craft Collection
+## 21. Newspaper Basket and Eco-Craft Collection
 
 - [ ] Reviewed
 
@@ -2191,7 +1649,7 @@
 
 ---
 
-## 29. Python Turtle Art: Drawing Patterns with Code
+## 22. Python Turtle Art: Drawing Patterns with Code
 
 - [ ] Reviewed
 
@@ -2265,85 +1723,7 @@
 
 ---
 
-## 30. Electrolysis of Water with a 9V Battery
-
-- [ ] Reviewed
-
-**Class bands:** Class 8–10 (High school), Class 11–12 (Senior) · **Type:** Science experiment · **Table:** science · **Difficulty:** intermediate · **Time:** 1-2 hrs · **Approx. cost:** ₹125
-
-> Split water into hydrogen and oxygen bubbles using pencil leads and a battery — and see that you get twice as much hydrogen.
-
-**Abstract.** Students pass a small current from a 9 V battery through water with baking soda, using graphite pencil leads as electrodes. Bubbles of hydrogen form at the negative electrode and oxygen at the positive electrode. By collecting the gases in inverted test tubes, they observe that hydrogen's volume is about twice oxygen's, matching the formula H₂O.
-
-**Description.** A clear plastic container is filled with water and one teaspoon of baking soda to help it conduct. Two pencils sharpened at both ends (or graphite leads) are pushed through a cardboard lid so their tips dip into the water. Two small test tubes or narrow vials are filled with the same solution and inverted over each lead. The top ends are connected to a 9 V battery with crocodile clips. Bubbles collect in the tubes; after 20-30 minutes students mark the gas levels and compare volumes.
-
-**The science behind it.** Electrolysis uses electricity to break a compound into its elements. Water (H₂O) splits into hydrogen and oxygen gas. Because each water molecule has two hydrogen atoms and one oxygen atom, twice as much hydrogen gas is produced. Hydrogen is being explored as a clean fuel for the future.
-
-**Materials (approx. cost):**
-- 9 V battery with clips — ₹40
-- 2 pencils or graphite leads — ₹10
-- Clear plastic container — ₹0
-- 2 small test tubes or vials — ₹30
-- Baking soda — ₹5
-- Crocodile clip wires — ₹40
-- Cardboard lid — ₹0
-
-**Build steps:**
-1. Fill the container with water and dissolve one teaspoon of baking soda.
-2. Sharpen two pencils at both ends and push them through a cardboard lid.
-3. Fill two test tubes with the solution and invert them over the pencil tips.
-4. Connect the pencils to the 9 V battery terminals.
-5. Observe bubbles at both electrodes.
-6. After 20-30 minutes, mark and compare gas volumes.
-7. Disconnect and record which side had more gas.
-
-**Features:**
-- Visible chemical decomposition
-- Measurable 2:1 gas ratio
-- Safe low-voltage setup
-- Uses everyday materials
-- Links to clean hydrogen fuel
-
-**Safety notes:**
-- Use baking soda only — do NOT use salt, which can produce chlorine gas.
-- Do not ignite the collected gases.
-- Use only a 9 V battery, never mains power; work with an adult.
-
-**What to say at the exhibition:**
-- Show bubbles forming live.
-- Point to the tube with twice as much gas.
-- Explain the formula H₂O and why the ratio is 2:1.
-- Talk about hydrogen as a green fuel.
-
-**Applications:**
-- Industrial hydrogen production
-- Green hydrogen and fuel cells
-- Electroplating basics
-- Understanding chemical formulas
-
-**Advantages:**
-- About ₹130
-- Visible proof of a chemical formula
-- Safe with correct electrolyte
-- Short experiment time
-
-**Limitations:**
-- Gas collection is slow with a small battery
-- Pencil electrodes wear
-- Battery drains quickly
-
-**Future scope:**
-- Compare different electrolytes (with teacher guidance)
-- Measure current with a multimeter
-- Explore fuel cells that reverse the process
-
-**Keywords:** Electrolysis, Water, Hydrogen, Oxygen, Electrodes, Graphite, Chemical Change, 9V Battery, Chemistry
-
-**Conclusion.** Electrolysis of water lets students see a chemical formula with their own eyes. The 2:1 ratio of gases makes H₂O real, and opens a discussion on hydrogen as a clean fuel.
-
----
-
-## 31. Electromagnetic Induction Shake Torch Model
+## 23. Electromagnetic Induction Shake Torch Model
 
 - [ ] Reviewed
 
@@ -2422,7 +1802,7 @@
 
 ---
 
-## 32. Arduino Automatic Plant Watering System
+## 24. Arduino Automatic Plant Watering System
 
 - [ ] Reviewed
 
@@ -2501,84 +1881,7 @@
 
 ---
 
-## 33. Measuring g with a Simple Pendulum
-
-- [ ] Reviewed
-
-**Class bands:** Class 11–12 (Senior) · **Type:** Science experiment · **Table:** science · **Difficulty:** intermediate · **Time:** 2-3 hrs · **Approx. cost:** ₹60
-
-> Time a pendulum at different lengths, plot T² against L, and calculate the acceleration due to gravity.
-
-**Abstract.** Students build a simple pendulum from a bob, thread and clamp stand, measure the time for 20 oscillations at six or more lengths, and plot T² versus L. From the slope of the straight line they calculate g and compare it with 9.8 m/s², analysing sources of error. A phone slow-motion video is used to improve timing accuracy.
-
-**Description.** A metal bob is tied to an inextensible thread and hung from a clamp so it swings freely. For lengths from 40 cm to 140 cm (measured to the centre of the bob), students displace it by a small angle (less than 10°) and time 20 complete oscillations with a stopwatch, repeating three times. They compute T, then T², and plot T² against L on graph paper or in a spreadsheet. The slope equals 4π²/g, from which g is found. They then repeat one length while recording slow-motion video to check stopwatch reaction errors.
-
-**The science behind it.** For small angles, the time period of a simple pendulum is T = 2π√(L/g): it depends only on length and gravity, not on the mass of the bob. Squaring gives T² = (4π²/g)L, a straight line through the origin. Measuring the slope gives g. Repeating readings and timing many oscillations reduces random error.
-
-**Materials (approx. cost):**
-- Metal bob (or heavy nut) — ₹30
-- Strong thin thread (2 m) — ₹10
-- Clamp stand or a fixed hook — ₹0 (school lab)
-- Stopwatch or phone — ₹0
-- Metre scale — ₹0
-- Protractor — ₹10
-- Graph paper / spreadsheet — ₹10
-
-**Build steps:**
-1. Fix the thread to a rigid support so the point of suspension does not move.
-2. Measure length L from the support to the centre of the bob.
-3. Displace by less than 10° and release without pushing.
-4. Time 20 oscillations, three times, and average.
-5. Repeat for at least six lengths.
-6. Compute T and T², and plot T² vs L.
-7. Find the slope, calculate g and the percentage error.
-
-**Features:**
-- Precise, syllabus-linked practical
-- Graph-based calculation
-- Error analysis included
-- Phone video improves accuracy
-- Shows mass independence
-
-**Safety notes:**
-- Make sure the support is firm so the bob does not fall.
-- Keep the swing area clear of people.
-
-**What to say at the exhibition:**
-- Show the T² vs L graph and the calculated g.
-- Demonstrate that a heavier bob has the same period.
-- Explain why we time 20 oscillations.
-- Discuss sources of error.
-
-**Applications:**
-- Pendulum clocks
-- Measuring gravity at different places
-- Seismometers
-- Foundation of simple harmonic motion
-
-**Advantages:**
-- Very low cost
-- Accurate result with care
-- Teaches data analysis
-- Directly linked to board practicals
-
-**Limitations:**
-- Air resistance and large angles add error
-- Human reaction time in timing
-- Support movement affects results
-
-**Future scope:**
-- Use an Arduino light gate for precise timing
-- Study the effect of large angles
-- Compare g at different floors of a building
-
-**Keywords:** Simple Pendulum, Acceleration due to Gravity, Time Period, Oscillations, Graph Analysis, Error Analysis, Physics Practical, Class 11, Experiment
-
-**Conclusion.** A carefully performed pendulum experiment lets students measure a fundamental constant of nature and learn the skills of graphing, averaging and error analysis.
-
----
-
-## 34. Arduino Heat and Smoke Alarm
+## 25. Arduino Heat and Smoke Alarm
 
 - [ ] Reviewed
 
@@ -2656,7 +1959,7 @@
 
 ---
 
-## 35. Python Quiz App with Score Tracking
+## 26. Python Quiz App with Score Tracking
 
 - [ ] Reviewed
 
@@ -2729,7 +2032,7 @@
 
 ---
 
-## 36. Maglev Train Model with Ceramic Magnets
+## 27. Maglev Train Model with Ceramic Magnets
 
 - [ ] Reviewed
 
@@ -2806,83 +2109,7 @@
 
 ---
 
-## 37. Paper Chromatography: Separating Ink Colours
-
-- [ ] Reviewed
-
-**Class bands:** Class 11–12 (Senior), Class 8–10 (High school) · **Type:** Science experiment · **Table:** science · **Difficulty:** beginner · **Time:** 1-2 hrs · **Approx. cost:** ₹130
-
-> Discover the hidden dyes inside black and coloured inks and calculate their Rf values.
-
-**Abstract.** Students place dots of different sketch-pen and marker inks on strips of filter paper, dip the ends in water or a water-alcohol mixture, and watch the colours separate as the solvent climbs. They measure how far each dye travels and calculate Rf values, then use the method to identify which pen was used to write a 'mystery note'.
-
-**Description.** Strips of filter paper (or coffee filters) 2 cm wide are marked with a pencil baseline 2 cm from the bottom. A dot of each ink (black, green, brown, purple sketch pens) is placed on the line. The strips hang from a pencil across a glass with 1 cm of solvent, so the baseline is above the solvent surface. As the solvent rises, each ink splits into bands of component dyes. When the solvent front nears the top, strips are removed, the front is marked and distances measured to calculate Rf = distance moved by dye / distance moved by solvent. A 'mystery note' written with one pen is analysed the same way to find the culprit pen.
-
-**The science behind it.** Chromatography separates mixtures because different substances travel at different speeds: each dye has a different attraction to the paper (stationary phase) and solubility in the solvent (mobile phase). The Rf value is characteristic of a dye in a given solvent, so it can help identify substances. Forensic labs and food testing labs use advanced forms of this technique.
-
-**Materials (approx. cost):**
-- Filter paper or coffee filters — ₹30
-- Water-soluble sketch pens (4-5 colours incl. black) — ₹50
-- Glasses or beakers — ₹0
-- Water; rubbing alcohol (optional, adult) — ₹40
-- Pencil, ruler, clips — ₹0
-- Chart for results — ₹10
-
-**Build steps:**
-1. Cut strips and draw a pencil baseline 2 cm from the bottom.
-2. Put a small concentrated ink dot on the baseline for each pen.
-3. Hang strips so the bottom dips into the solvent but the dots stay above it.
-4. Wait until the solvent nearly reaches the top.
-5. Remove strips, mark the solvent front and let them dry.
-6. Measure distances and calculate Rf values.
-7. Run the mystery note sample and match its pattern to a pen.
-
-**Features:**
-- Reveals hidden colours in inks
-- Quantitative Rf calculation
-- Forensic 'mystery pen' challenge
-- Very low cost
-- Dried strips make an attractive display
-
-**Safety notes:**
-- Rubbing alcohol is flammable — use only with an adult, away from flames, in a ventilated room.
-- Do not taste or drink the solvents.
-
-**What to say at the exhibition:**
-- Show how black ink splits into many colours.
-- Explain mobile and stationary phases.
-- Present the Rf value table.
-- Let visitors solve the mystery note.
-
-**Applications:**
-- Forensic document analysis
-- Food colour and drug testing
-- Purifying chemicals
-- Separation techniques in chemistry
-
-**Advantages:**
-- Under ₹150
-- Beautiful visual results
-- Includes calculations
-- Engaging detective element
-
-**Limitations:**
-- Permanent markers need other solvents
-- Rf varies with paper and solvent
-- Bands can blur if dots are too large
-
-**Future scope:**
-- Separate plant pigments from spinach leaves
-- Compare water vs alcohol solvents
-- Use TLC plates in the school lab
-
-**Keywords:** Chromatography, Separation Techniques, Rf Value, Solvent, Ink Dyes, Filter Paper, Chemistry, Forensic Science, Experiment
-
-**Conclusion.** Paper chromatography reveals that a single ink is often a mixture. With Rf calculations and a forensic challenge, students learn a real analytical technique with simple materials.
-
----
-
-## 38. Arduino Pulse Rate Monitor
+## 28. Arduino Pulse Rate Monitor
 
 - [ ] Reviewed
 
@@ -2960,7 +2187,7 @@
 
 ---
 
-## 39. Classroom Temperature Data Logger with Arduino and Python
+## 29. Classroom Temperature Data Logger with Arduino and Python
 
 - [ ] Reviewed
 
@@ -3036,7 +2263,7 @@
 
 ---
 
-## 40. Hydroelectric Power Plant Working Model
+## 30. Hydroelectric Power Plant Working Model
 
 - [ ] Reviewed
 

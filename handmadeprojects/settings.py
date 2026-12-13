@@ -125,6 +125,7 @@ TEMPLATES = [
                 'mainapp.context_processors.contact_info',
                 'mainapp.context_processors.site_admin',
                 'mainapp.context_processors.seo_context',
+                'mainapp.context_processors.task22_context',
             ],
         },
     },
@@ -229,7 +230,9 @@ STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 # Fall back to plain URLs served straight from the app's static folders.
 # (Never while collectstatic itself runs — that is what creates the manifest.)
 STATIC_MANIFEST_MISSING = not os.path.exists(os.path.join(STATIC_ROOT, "staticfiles.json"))
-if STATIC_MANIFEST_MISSING and not DEBUG and "collectstatic" not in sys.argv:
+# Applies in DEBUG too: tests run with DEBUG forced off, and a missing manifest
+# must never turn every page into a 500 there either.
+if STATIC_MANIFEST_MISSING and "collectstatic" not in sys.argv:
     STATICFILES_STORAGE = "django.contrib.staticfiles.storage.StaticFilesStorage"
     WHITENOISE_USE_FINDERS = True
     if ON_RENDER:

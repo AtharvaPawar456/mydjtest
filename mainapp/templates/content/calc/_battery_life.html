@@ -1,0 +1,35 @@
+{% with i=data.inputs r=data.result %}
+<form method="get" action="" id="calc-form" class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+  <div class="grid gap-4 sm:grid-cols-3">
+    <label class="block text-sm font-medium text-slate-700 dark:text-slate-300">Battery capacity (mAh)
+      <input type="number" name="cap" value="{{ i.cap }}" step="any" min="0" inputmode="decimal" class="mt-1 block min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3 text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white">
+    </label>
+    <label class="block text-sm font-medium text-slate-700 dark:text-slate-300">Average load current (mA)
+      <input type="number" name="load" value="{{ i.load }}" step="any" min="0" inputmode="decimal" class="mt-1 block min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3 text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white">
+    </label>
+    <label class="block text-sm font-medium text-slate-700 dark:text-slate-300">Usable capacity (%)
+      <input type="number" name="usable" value="{{ i.usable }}" step="any" min="1" max="100" inputmode="decimal" class="mt-1 block min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3 text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white">
+      <span class="mt-1 block text-xs text-slate-500 dark:text-slate-400">70–85% is a realistic planning figure</span>
+    </label>
+  </div>
+  <button type="submit" class="mt-5 inline-flex min-h-[44px] items-center rounded-full bg-brand-600 px-6 text-sm font-semibold text-white hover:bg-brand-700">Calculate</button>
+
+  <div class="mt-6 rounded-xl bg-slate-50 p-4 dark:bg-slate-800/60" aria-live="polite">
+    <p id="out-error" class="text-sm font-semibold text-red-700 dark:text-red-400"{% if not data.error %} hidden{% endif %}>{{ data.error }}</p>
+    <div id="out-ok"{% if not r %} hidden{% endif %}><dl class="grid gap-4 sm:grid-cols-2">
+      <div><dt class="text-xs text-slate-500 dark:text-slate-400">Estimated run time</dt><dd class="text-3xl font-extrabold text-slate-900 dark:text-white"><output id="out-hours">{{ data.shown.hours }}</output> hours</dd></div>
+      <div><dt class="text-xs text-slate-500 dark:text-slate-400">That is about</dt><dd class="text-lg font-bold text-slate-900 dark:text-white"><output id="out-days">{{ r.days }}</output> days <output id="out-rem">{{ data.shown.rem_hours }}</output> h</dd></div>
+    </dl></div>
+  </div>
+</form>
+{% endwith %}
+
+<section class="mt-10 space-y-3 text-slate-700 dark:text-slate-300">
+  <h2 class="text-xl font-bold text-slate-900 dark:text-white">The formula</h2>
+  <p class="rounded-lg bg-slate-100 px-4 py-3 font-mono text-sm text-slate-900 dark:bg-slate-800 dark:text-slate-100">Run time (h) = capacity (mAh) × usable % ÷ load current (mA)</p>
+  <p>A battery's <a href="/glossary/#mah" class="font-semibold text-brand-700 underline dark:text-brand-300">mAh</a> rating is measured under ideal conditions. In real projects you lose capacity to voltage-regulator losses, high peak currents, low temperatures, ageing and the cut-off voltage set by the protection circuit (<a href="/glossary/#bms" class="font-semibold text-brand-700 underline dark:text-brand-300">BMS</a>). The "usable %" factor accounts for this.</p>
+  <h2 class="pt-4 text-xl font-bold text-slate-900 dark:text-white">Worked example</h2>
+  <p>A 2000 mAh Li-ion cell powering a project that draws 100 mA on average, with 80% usable: 2000 × 0.8 ÷ 100 = <strong>16 hours</strong>.</p>
+  <p>If the load changes (for example an ESP32 that sleeps most of the time and wakes to send data), use the <em>average</em> current: (active mA × active seconds + sleep mA × sleep seconds) ÷ total seconds. Measure it with a multimeter in series for the most reliable estimate.</p>
+  <p class="text-sm text-slate-500 dark:text-slate-400">Batteries in series add voltage, not mAh; batteries in parallel add mAh at the same voltage.</p>
+</section>

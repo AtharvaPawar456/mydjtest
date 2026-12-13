@@ -1,0 +1,7 @@
+{# PL-10 shortlist heart. catalog-shortlist.js reads/writes localStorage "hmp-shortlist". variant: "card" | "inline" #}
+<button type="button" data-shortlist-btn data-ref="{{ product.ref }}" aria-pressed="false"
+        aria-label="Save {{ product.productname }} to shortlist" title="Save to shortlist"
+        class="{% if variant == 'card' %}absolute top-2 right-2 h-10 w-10 justify-center rounded-full bg-white/90 dark:bg-slate-900/90 shadow{% else %}gap-2 rounded-full border-2 border-slate-300 dark:border-slate-600 px-5 py-2.5 text-sm font-semibold{% endif %} inline-flex items-center text-slate-600 dark:text-slate-200 hover:text-rose-600 aria-pressed:text-rose-600 dark:aria-pressed:text-rose-400 [&[aria-pressed=true]>svg]:fill-current transition">
+  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linejoin="round" d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.7 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.5 0 5.8 3.4 4.5 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>
+  {% if variant != 'card' %}<span data-shortlist-label>Save</span>{% endif %}
+</button>

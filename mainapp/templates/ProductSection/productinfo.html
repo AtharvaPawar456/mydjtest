@@ -3,6 +3,9 @@
 {% load image_tags %}
 {% load cover_tags %}
 {% load price_filters %}
+{% load audience_tags %}
+{% load crumb_tags %}
+{% load static %}
 
 {% block title %}
 {{ product.productname|smart_title }} – {{ product.category_label }} Project | HandMadeProjects
@@ -30,44 +33,17 @@
 
 {% block structured_data %}
 {% if product and not error %}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "TechArticle",
-  "headline": "{{ product.productname|escapejs }}",
-  "description": "{{ product.highlighttitle|default:product.productname|escapejs }}",
-  {% absolute_url product.display_image as abs_image %}"image": "{{ abs_image|escapejs }}",
-  "author": { "@type": "Organization", "name": "HandMadeProjects" },
-  "publisher": { "@type": "Organization", "name": "HandMadeProjects" },
-  "mainEntityOfPage": "{{ request.scheme }}://{{ request.get_host }}{{ product.get_absolute_url }}",
-  "about": "{{ product.category_label|default:'Engineering guide'|escapejs }}"
-  {% if product.is_premium and product.prodcost and product.prodcost != '*' %}
-  ,"offers": {
-    "@type": "Offer",
-    "url": "{{ request.scheme }}://{{ request.get_host }}{{ product.get_absolute_url }}",
-    "priceCurrency": "INR",
-    "availability": "https://schema.org/InStock",
-    "seller": { "@type": "Organization", "name": "HandMadeProjects" },
-    "price": "{{ product.prodcost|escapejs }}"
-  }
-  {% endif %}
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ request.scheme }}://{{ request.get_host }}/" },
-    { "@type": "ListItem", "position": 2, "name": "Projects", "item": "{{ request.scheme }}://{{ request.get_host }}{% url 'productlist' %}" },
-    { "@type": "ListItem", "position": 3, "name": "{{ product.productname|escapejs }}" }
-  ]
-}
-</script>
+<script type="application/ld+json">{{ product_jsonld|safe }}</script>
 {% endif %}
 {% endblock %}
 
+{% block mobile_whatsapp_url %}{% if productCtaContactNumbers %}{{ productCtaContactNumbers.0.whatsapp_url }}{% else %}{{ contact_whatsapp_url }}{% endif %}{% endblock %}
+
 {% block extra_head %}
+{% if product and not error %}
+<link rel="preload" as="image" href="{{ hero_image|img:960 }}" imagesrcset="{{ hero_image|img_srcset:"480,960,1440" }}" imagesizes="(min-width: 768px) 50vw, 100vw" fetchpriority="high">
+<link rel="alternate" type="text/markdown" href="{{ markdown_url }}" title="{{ product.productname }} (Markdown)">
+{% endif %}
 <style>
   .product-masonry { column-gap: 1rem; }
   .product-masonry > * {
@@ -120,6 +96,27 @@
     object-fit: contain;
     display: block;
   }
+  /* PD-15: "Print synopsis" — title, abstract, facts, block diagram, components, applications. */
+  @media print {
+    @page { size: A4; margin: 14mm; }
+    html, body { background: #fff !important; color: #111 !important; }
+    #app > *:not(main), main ~ *, [data-print="hide"], .hero-slide:not(:first-child),
+    #heroPrev, #heroNext, #heroDots, #heroCounter, #galleryLightbox, script + div[role="dialog"],
+    nav[aria-label="Breadcrumb"], button { display: none !important; }
+    main > div { max-width: none !important; padding: 0 !important; }
+    [data-print-card] { border: 0 !important; box-shadow: none !important; padding: 0 !important; margin-top: 10pt !important; background: none !important; }
+    .dark [data-print-card] * , [data-print-card] * { color: #111 !important; }
+    .hero-slide img, [data-print-card] img { max-height: 80mm !important; width: auto !important; max-width: 100% !important; }
+    h1 { font-size: 20pt !important; }
+    h2 { font-size: 13pt !important; margin-bottom: 4pt !important; }
+    section, table, figure { break-inside: avoid; }
+    a { color: #111 !important; text-decoration: none !important; }
+    [data-print-only] { display: block !important; }
+    .fixed, .sticky { display: none !important; }
+    [data-print-card], [data-print-card] *, .hero-carousel { background: transparent !important; box-shadow: none !important; }
+    [data-quick-facts] > div { border: 1px solid #cbd5e1 !important; }
+  }
+  [data-print-only] { display: none; }
 </style>
 {% endblock %}
 
@@ -132,17 +129,14 @@
   </div>
   {% else %}
 
-  <nav class="flex flex-wrap items-center gap-2 text-sm text-slate-500 dark:text-slate-400 mb-6">
-    <a href="{% url 'welcome' %}" class="hover:text-brand-600">Home</a>
-    <span>/</span>
-    <a href="{% url 'productlist' %}" class="hover:text-brand-600">Projects</a>
-    <span>/</span>
-    <span class="text-slate-900 dark:text-white font-medium">{{ product.productname|smart_title }}</span>
-  </nav>
+  {% with cat_url="/productlist/?productcat="|add:product.category_slug %}
+  {% breadcrumbs "Projects" "/productlist/" product.category_label cat_url product.productname|smart_title %}
+  {% endwith %}
 
   <!-- HEADER -->
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 items-start">
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 items-start" data-print-card>
 
+    <!-- HERO CAROUSEL (main thumbnail first) -->
     <!-- HERO CAROUSEL (main thumbnail first) -->
     <div class="relative rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-2 shadow-sm">
       {% if carouselImages %}
@@ -161,10 +155,15 @@
             src="{{ slide.display_src|img:960 }}" srcset="{{ slide.display_src|img_srcset:"480,960,1440" }}" sizes="(min-width: 768px) 50vw, 100vw"
             data-full="{{ slide.display_src }}"
             onerror="{{ slide.display_src|img_fallback }}"
-            alt="{{ product.productname }} — {{ slide.label }}"
+            alt="{{ product.productname|smart_title }} — {% if forloop.first %}project photo{% else %}{{ slide.label }}{% endif %}"
             class="rounded-xl lightbox-trigger cursor-zoom-in"
             {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy" decoding="async"{% endif %}
           />
+          {% if slide.is_ai %}
+          <p data-ai-note class="pointer-events-none absolute top-3 left-3 z-10 rounded-full bg-black/50 px-2 py-1 text-[10px] font-semibold tracking-wide text-white" title="AI-generated image showing the project idea, not a photo of a real build">
+            Illustrative image
+          </p>
+          {% endif %}
         </div>
         {% endfor %}
 
@@ -190,7 +189,7 @@
         src="{{ product.display_image|img:960 }}" srcset="{{ product.display_image|img_srcset:"480,960,1440" }}" sizes="(min-width: 768px) 50vw, 100vw"
         loading="eager" decoding="async" fetchpriority="high"
         onerror="{{ product.display_image|img_fallback }}"
-        alt="{{ product.productname }}"
+        alt="{{ product.productname|smart_title }} — project photo"
         class="w-full rounded-xl border border-slate-100 dark:border-slate-800 object-contain max-h-[70vh]"
       />
       {% endif %}
@@ -211,73 +210,73 @@
     </div>
 
     <!-- INFO -->
-    <div class="space-y-6 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 md:p-8 shadow-sm">
+    <div class="min-w-0 space-y-5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 md:p-8 shadow-sm" data-print-card>
       <div>
-        {% if product.category_label %}
-        <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 px-2.5 py-1 rounded-full mb-3">{{ product.category_label }}</span>
-        {% endif %}
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          {% if product.category_label %}
+          <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 px-2.5 py-1 rounded-full">{{ product.category_label }}</span>
+          {% endif %}
+          <span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full {% if product.offering == 'kit' %}bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200{% else %}bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200{% endif %}">{{ product.offering_label }}</span>
+        </div>
         <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
           {{ product.productname|smart_title }}
         </h1>
+        {% if product.last_updated %}
+        <p class="mt-2 text-xs text-slate-500 dark:text-slate-400" data-updated>Updated <time datetime="{{ product.last_updated|date:'Y-m-d' }}">{{ product.last_updated|date:"M Y" }}</time></p>
+        {% endif %}
 
-        {% if product.highlighttitle %}
+        {% if product.highlighttitle and product.highlighttitle != '*' %}
         <p class="mt-3 text-lg text-brand-700 dark:text-brand-300 font-medium">
           {{ product.highlighttitle|smart_title }}
         </p>
         {% endif %}
 
-        {% load audience_tags %}
-        {% if product.level_list or product.branch_list or product.project_type_list %}
-        <p class="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm text-slate-600 dark:text-slate-300" data-suitable-for>
-          <span class="font-semibold text-slate-900 dark:text-white"><i class="fa-solid {% if product.is_school %}fa-school{% else %}fa-user-graduate{% endif %} mr-1 text-brand-600 dark:text-brand-400" aria-hidden="true"></i>Suitable for:</span>
-          <span>
-            {% for lv in product.level_list %}<a href="{% landing_url product.audience_list.0 lv %}" class="hover:text-brand-700 hover:underline dark:hover:text-brand-300">{{ lv|short_level_label }}</a>{% if not forloop.last %} · {% endif %}{% endfor %}
-            {% if product.is_school %}
-              {% if product.project_type_list %}{% if product.level_list %} — {% endif %}{% for pt in product.project_type_list %}<a href="{% landing_url 'school' pt %}" class="hover:text-brand-700 hover:underline dark:hover:text-brand-300">{{ pt|slug_label }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}{% endif %}
-            {% else %}
-              {% if product.branch_list %}{% if product.level_list %} — {% endif %}{% for br in product.branch_list %}<a href="{% landing_url 'college' br %}" class="hover:text-brand-700 hover:underline dark:hover:text-brand-300">{{ br|short_branch_label }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}{% endif %}
-            {% endif %}
-          </span>
-        </p>
-        {% endif %}
-
-        <div class="mt-4 flex flex-wrap gap-2">
-          {% if product.get_difficulty_display %}
-          <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
-            <i class="fa-solid fa-signal"></i> {{ product.get_difficulty_display }}
-          </span>
-          {% endif %}
-          {% if product.est_time_hours and product.est_time_hours != '*' %}
-          <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
-            <i class="fa-regular fa-clock"></i> {{ product.est_time_hours }}
-          </span>
-          {% endif %}
-          {% if product.is_premium %}
-          <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300">
-            <i class="fa-solid fa-star"></i> Premium guide
-          </span>
-          {% else %}
-          <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300">
-            <i class="fa-solid fa-lock-open"></i> Free guide
-          </span>
-          {% endif %}
-        </div>
+        {# PD-01 quick facts: difficulty · build time · price · level · branch · offering #}
+        <dl class="mt-5 grid grid-cols-2 sm:grid-cols-3 gap-2 text-sm" data-quick-facts>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/70 px-3 py-2">
+            <dt class="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400"><i class="fa-solid fa-signal mr-1" aria-hidden="true"></i>Difficulty</dt>
+            <dd class="font-semibold text-slate-900 dark:text-white">{{ product.get_difficulty_display }}</dd>
+          </div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/70 px-3 py-2">
+            <dt class="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400"><i class="fa-regular fa-clock mr-1" aria-hidden="true"></i>Build time</dt>
+            <dd class="font-semibold text-slate-900 dark:text-white">{{ product.build_time_label|default:"Ask us" }}</dd>
+          </div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/70 px-3 py-2">
+            <dt class="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400"><i class="fa-solid fa-indian-rupee-sign mr-1" aria-hidden="true"></i>Price</dt>
+            <dd class="font-semibold text-slate-900 dark:text-white" data-price>{{ product|price_display }}</dd>
+          </div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/70 px-3 py-2">
+            <dt class="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400"><i class="fa-solid {% if product.is_school %}fa-school{% else %}fa-user-graduate{% endif %} mr-1" aria-hidden="true"></i>Suitable for:</dt>
+            <dd class="font-semibold text-slate-900 dark:text-white">{% for lv in product.level_list %}<a href="{% landing_url product.audience_list.0 lv %}" class="hover:text-brand-700 hover:underline dark:hover:text-brand-300">{{ lv|short_level_label }}</a>{% if not forloop.last %}, {% endif %}{% empty %}{% if product.is_school %}School{% else %}College{% endif %}{% endfor %}</dd>
+          </div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/70 px-3 py-2">
+            <dt class="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400"><i class="fa-solid fa-sitemap mr-1" aria-hidden="true"></i>{% if product.is_school %}Type{% else %}Branch{% endif %}</dt>
+            <dd class="font-semibold text-slate-900 dark:text-white" data-suitable-for>
+              {% if product.is_school %}{% for pt in product.project_type_list %}<a href="{% landing_url 'school' pt %}" class="hover:text-brand-700 hover:underline dark:hover:text-brand-300">{{ pt|slug_label }}</a>{% if not forloop.last %}, {% endif %}{% empty %}{{ product.build_type_label }}{% endfor %}
+              {% else %}{% for br in product.branch_list|slice:":3" %}<a href="{% landing_url 'college' br %}" class="hover:text-brand-700 hover:underline dark:hover:text-brand-300">{{ br|short_branch_label }}</a>{% if not forloop.last %}, {% endif %}{% empty %}{{ product.build_type_label }}{% endfor %}{% endif %}
+            </dd>
+          </div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/70 px-3 py-2">
+            <dt class="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400"><i class="fa-solid fa-box-open mr-1" aria-hidden="true"></i>You get</dt>
+            <dd class="font-semibold text-slate-900 dark:text-white">{{ product.offering_label }}</dd>
+          </div>
+        </dl>
       </div>
 
-      <div class="flex flex-wrap gap-3">
-        {% if product.is_premium and product.prodcost != '*' %}
-          <p class="px-6 py-3 bg-brand-600 text-white font-semibold rounded-full shadow-sm">
-            Rs. {{ product.prodcost|price }} /-
-          </p>
-        {% endif %}
-
-        <a href="#contactus" class="px-6 py-3 border-2 border-brand-600 text-brand-700 dark:text-brand-300 font-semibold rounded-full hover:bg-brand-50 dark:hover:bg-brand-900/40 transition">
-          {% if product.is_premium %}Get This Guide{% else %}Get Mentorship{% endif %}
+      <div class="flex flex-wrap gap-3" data-print="hide">
+        <a href="{{ productCtaContactNumbers.0.whatsapp_url }}" target="_blank" rel="noopener noreferrer"
+           data-wa-en="{{ productCtaContactNumbers.0.wa_en }}" data-wa-hi="{{ productCtaContactNumbers.0.wa_hi }}" data-wa-mr="{{ productCtaContactNumbers.0.wa_mr }}"
+           class="inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-600 text-white font-semibold rounded-full hover:bg-emerald-700 transition">
+          <i class="fab fa-whatsapp" aria-hidden="true"></i> {% if product.offering == 'kit' %}Ask for the kit{% else %}Ask on WhatsApp{% endif %}
         </a>
-
+        <a href="{{ customise_url }}" target="_blank" rel="noopener noreferrer" data-customise
+           class="inline-flex items-center gap-2 px-5 py-2.5 border-2 border-brand-600 text-brand-700 dark:text-brand-300 font-semibold rounded-full hover:bg-brand-50 dark:hover:bg-brand-900/40 transition">
+          <i class="fa-solid fa-sliders" aria-hidden="true"></i> Customise this project
+        </a>
+        {% include "ProductSection/_shortlist_button.html" with variant="inline" %}
         <button
           type="button"
-          class="share-project-btn px-6 py-3 border-2 border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 font-semibold rounded-full hover:border-brand-400 hover:text-brand-700 dark:hover:text-brand-300 transition inline-flex items-center gap-2"
+          class="share-project-btn px-5 py-2.5 border-2 border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 font-semibold rounded-full hover:border-brand-400 hover:text-brand-700 dark:hover:text-brand-300 transition inline-flex items-center gap-2"
           data-url="{{ projectAbsoluteUrl }}"
           data-title="{{ product.productname|escapejs }}"
           data-text="{{ product.highlighttitle|default:product.productname|escapejs }}"
@@ -285,31 +284,190 @@
           <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
           Share
         </button>
-
-        {% if galleryItems %}
-        <a href="#gallery" class="px-6 py-3 border-2 border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 font-semibold rounded-full hover:border-brand-400 transition">
-          Gallery
-        </a>
-        {% endif %}
-
-        {% if productDocuments %}
-        <a href="#documents" class="px-6 py-3 border-2 border-emerald-600 text-emerald-700 dark:text-emerald-300 font-semibold rounded-full hover:bg-emerald-50 dark:hover:bg-emerald-900/30 transition">
-          Documents
-        </a>
-        {% endif %}
-
+        <button type="button" data-print-btn class="px-5 py-2.5 border-2 border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 font-semibold rounded-full hover:border-brand-400 transition inline-flex items-center gap-2">
+          <i class="fa-solid fa-print" aria-hidden="true"></i> Print synopsis
+        </button>
         {% if is_site_admin %}
-        <a href="{% url 'edit_product' product.category_slug product.prodid %}" class="px-6 py-3 bg-gray-700 text-white font-semibold rounded-lg hover:bg-gray-800 transition">
+        <a href="{% url 'edit_product' product.category_slug product.prodid %}" class="px-5 py-2.5 bg-gray-700 text-white font-semibold rounded-lg hover:bg-gray-800 transition">
           Edit
         </a>
         {% endif %}
       </div>
+
+      {# PD-07 terms right next to the CTA #}
+      <p class="text-xs text-slate-500 dark:text-slate-400" data-print="hide">
+        <i class="fa-solid fa-truck-fast mr-1" aria-hidden="true"></i>Ready in {{ site_policy.delivery_time }} · {{ site_policy.support_label }} · No refunds ·
+        <a href="/policies/" class="font-semibold underline underline-offset-2 hover:text-brand-700 dark:hover:text-brand-300">Policies</a>
+      </p>
     </div>
   </div>
 
+  {# PD-03 table of contents (sections actually on this page) #}
+  {% if toc|length > 2 %}
+  <nav aria-label="On this page" class="mt-8 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4" data-toc data-print="hide">
+    <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-2">On this page</p>
+    <ol class="flex flex-wrap gap-2 text-sm">
+      {% for item in toc %}<li><a href="#{{ item.id }}" class="inline-flex rounded-full bg-slate-100 dark:bg-slate-800 px-3 py-1 font-medium text-slate-700 dark:text-slate-200 hover:bg-brand-50 hover:text-brand-700 dark:hover:bg-brand-900/40 dark:hover:text-brand-300">{{ item.label }}</a></li>{% endfor %}
+    </ol>
+  </nav>
+  {% endif %}
+
+  {# PD-02 abstract #}
+  {% if show.summary %}
+  <section id="summary" class="mt-8 rounded-2xl border-l-4 border-brand-600 bg-brand-50/60 dark:bg-brand-900/20 p-5 md:p-6 scroll-mt-24" data-print-card data-abstract>
+    <h2 class="text-lg font-bold text-slate-900 dark:text-white">Quick answer</h2>
+    <p class="mt-2 text-slate-700 dark:text-slate-200 leading-relaxed">{{ abstract_text }}</p>
+  </section>
+  {% endif %}
+
+  <div class="mt-8 grid gap-6 lg:grid-cols-2">
+    {# PD-06 what's included #}
+    {% if show.included %}
+    <section id="included" class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 scroll-mt-24" data-print-card>
+      <h2 class="text-xl font-semibold text-slate-900 dark:text-white">What's included</h2>
+      <ul class="mt-4 grid sm:grid-cols-2 gap-2 text-sm" data-included>
+        {% for inc in product.included_list %}
+        <li class="flex items-center gap-2 text-slate-700 dark:text-slate-200"><i class="fa-solid fa-circle-check text-emerald-600 dark:text-emerald-400" aria-hidden="true"></i>{{ inc.label }}</li>
+        {% endfor %}
+      </ul>
+      {% if product.offering != 'kit' %}<p class="mt-3 text-xs text-slate-500 dark:text-slate-400">This is a guide — no physical kit is shipped. Ask us if you need the parts or a ready build.</p>{% endif %}
+    </section>
+    {% endif %}
+
+    {# PD-18 price + PD-07 terms #}
+    <section id="delivery" class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 scroll-mt-24" data-print="hide" data-delivery>
+      <h2 class="text-xl font-semibold text-slate-900 dark:text-white">Price, delivery &amp; support</h2>
+      <p class="mt-3 text-2xl font-extrabold text-slate-900 dark:text-white">{{ product|price_display }}</p>
+      {% if product.offering == 'kit' and not product.price_note and product.price_value is None %}
+      <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Kit price depends on the parts, quantity and any changes you need — message us for a quote.</p>
+      {% elif product.offering != 'kit' %}
+      <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">The step-by-step guide is free to follow. A ready kit or custom build is quoted separately.</p>
+      {% endif %}
+      <ul class="mt-4 space-y-2 text-sm text-slate-700 dark:text-slate-200">
+        <li><i class="fa-solid fa-truck-fast w-5 text-brand-600 dark:text-brand-400" aria-hidden="true"></i> Kits &amp; custom work ready in {{ site_policy.delivery_time }}</li>
+        <li><i class="fab fa-whatsapp w-5 text-emerald-600 dark:text-emerald-400" aria-hidden="true"></i> {{ site_policy.support_label }}</li>
+        <li><i class="fa-solid fa-ban w-5 text-slate-500" aria-hidden="true"></i> {{ site_policy.refund_policy }}</li>
+        <li><i class="fa-regular fa-clock w-5 text-slate-500" aria-hidden="true"></i> {{ site_policy.office_hours }} · replies {{ site_policy.reply_time }}</li>
+      </ul>
+      <a href="/policies/" class="mt-4 inline-flex text-sm font-semibold text-brand-700 dark:text-brand-300 hover:underline">Read our policies →</a>
+    </section>
+  </div>
+
+  {# PD-04 / PD-17 / PD-13 diagrams, in-use photo, simulation #}
+  {% if show.diagrams %}
+  <section id="diagrams" class="mt-10 scroll-mt-24" data-print-card>
+    <h2 class="text-2xl font-semibold text-gray-900 dark:text-white mb-5">Diagrams</h2>
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {% if blockDiagramUrl %}
+      <figure class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-3" data-block-diagram>
+        <img src="{{ blockDiagramUrl|img:640 }}" data-full="{{ blockDiagramUrl }}" alt="{{ product.productname|smart_title }} — block diagram" loading="lazy" decoding="async" class="lightbox-trigger cursor-zoom-in w-full h-auto rounded-lg" onerror="{{ blockDiagramUrl|img_fallback }}">
+        <figcaption class="mt-2 text-sm font-semibold text-slate-700 dark:text-slate-200">Block diagram</figcaption>
+      </figure>
+      {% endif %}
+      {% if circuit_diagram %}
+      <figure class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-3" data-circuit-diagram>
+        <img src="{{ circuit_diagram|img:640 }}" data-full="{{ circuit_diagram }}" alt="{{ product.productname|smart_title }} — circuit diagram" loading="lazy" decoding="async" class="lightbox-trigger cursor-zoom-in w-full h-auto rounded-lg" onerror="{{ circuit_diagram|img_fallback }}">
+        <figcaption class="mt-2 text-sm font-semibold text-slate-700 dark:text-slate-200">Circuit diagram</figcaption>
+      </figure>
+      {% endif %}
+      {% if in_use_photo %}
+      <figure class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-3" data-print="hide" data-in-use>
+        <img src="{{ in_use_photo|img:640 }}" data-full="{{ in_use_photo }}" alt="{{ product.productname|smart_title }} — the finished build in use" loading="lazy" decoding="async" class="lightbox-trigger cursor-zoom-in w-full h-auto rounded-lg" onerror="{{ in_use_photo|img_fallback }}">
+        <figcaption class="mt-2 text-sm font-semibold text-slate-700 dark:text-slate-200">The build in use</figcaption>
+      </figure>
+      {% endif %}
+    </div>
+    {% if product.simulation_url %}
+    <a href="{{ product.simulation_url }}" target="_blank" rel="noopener" data-simulation data-print="hide" class="mt-4 inline-flex items-center gap-2 rounded-full border-2 border-violet-500 px-5 py-2.5 text-sm font-semibold text-violet-700 dark:text-violet-300 hover:bg-violet-50 dark:hover:bg-violet-900/30">
+      <i class="fa-solid fa-play" aria-hidden="true"></i> Try it in a simulator
+    </a>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  {# PD-05 components table #}
+  {% if bom %}
+  <section id="components" class="mt-10 scroll-mt-24" data-print-card>
+    <h2 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">Components</h2>
+    <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+      <table class="w-full text-sm" data-bom>
+        <thead class="bg-slate-50 dark:bg-slate-800 text-left text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">
+          <tr><th class="px-4 py-2">Qty</th><th class="px-4 py-2">Part</th><th class="px-4 py-2">Purpose</th><th class="px-4 py-2">Approx. price</th></tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-200">
+          {% for r in bom %}
+          <tr>
+            <td class="px-4 py-2 whitespace-nowrap">{{ r.qty }}</td>
+            <td class="px-4 py-2 font-medium">{% if r.accessory_url %}<a href="{{ r.accessory_url }}" class="text-brand-700 dark:text-brand-300 hover:underline">{{ r.part }}</a>{% else %}{{ r.part }}{% endif %}</td>
+            <td class="px-4 py-2">{{ r.purpose }}</td>
+            <td class="px-4 py-2 whitespace-nowrap">{{ r.price }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  {% endif %}
+  <!-- COMPONENTS -->
+  {% if componentItems and not bom %}
+  <div id="components" class="mt-10 scroll-mt-24">
+    <div class="mb-5">
+      <h2 class="text-2xl font-semibold text-gray-900 dark:text-white">Components</h2>
+      <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">{{ componentItems|length }} component image{{ componentItems|length|pluralize }} · download icon on each</p>
+    </div>
+    <div class="product-masonry columns-1 sm:columns-2 lg:columns-3">
+      {% for item in componentItems %}
+      <div class="break-inside-avoid mb-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 overflow-hidden shadow-sm hover:shadow-lg transition">
+        <div class="media-card">
+          {% if item.is_video %}
+            <video controls playsinline preload="metadata" class="w-full bg-black">
+              <source src="{{ item.src }}" type="video/mp4">
+            </video>
+          {% else %}
+            <img
+              src="{{ item.display_src|img:640 }}" srcset="{{ item.display_src|img_srcset }}" sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+              data-full="{{ item.display_src }}"
+              onerror="{{ item.display_src|img_fallback }}"
+              alt="{{ item.label }} — component used in {{ product.productname }}"
+              class="lightbox-trigger cursor-zoom-in"
+              loading="lazy"
+              decoding="async"
+              fetchpriority="low"
+            />
+          {% endif %}
+          <button
+            type="button"
+            class="media-dl-btn media-download-trigger"
+            data-src="{% if item.is_video %}{{ item.src }}{% else %}{{ item.display_src }}{% endif %}"
+            data-name="{{ item.filename|default:item.label }}"
+            title="Download"
+            aria-label="Download {{ item.label }}"
+          >
+            <i class="fa-solid fa-download text-sm"></i>
+          </button>
+        </div>
+        {% if item.label %}
+        <p class="px-3 py-2 text-xs font-medium text-slate-600 dark:text-slate-300 truncate" title="{{ item.label }}">{{ item.label }}</p>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  {# PD-14 applications #}
+  {% if show.applications %}
+  <section id="applications" class="mt-10 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 md:p-8 scroll-mt-24" data-print-card>
+    <h2 class="text-2xl font-semibold text-gray-900 dark:text-white">Applications</h2>
+    <ul class="mt-4 list-disc pl-5 space-y-1 text-slate-700 dark:text-slate-200" data-applications>
+      {% for a in applications %}<li>{{ a }}</li>{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
   <!-- PROJECT DOCUMENTS -->
   {% if productDocuments %}
-  <div id="documents" class="mt-10 bg-white dark:bg-slate-900 p-6 md:p-8 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm scroll-mt-24">
+  <div id="documents" data-print="hide" class="mt-10 bg-white dark:bg-slate-900 p-6 md:p-8 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm scroll-mt-24">
     <div class="mb-5">
       <h2 class="text-2xl font-semibold text-gray-900 dark:text-white">Project Documents</h2>
       <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">View online or download PPT, PDF, Word, and other project files.</p>
@@ -341,10 +499,9 @@
     </ul>
   </div>
   {% endif %}
-
   <!-- PROJECT GALLERY (above About) -->
   {% if galleryItems %}
-  <div id="gallery" class="mt-10 scroll-mt-24">
+  <div id="gallery" data-print="hide" class="mt-10 scroll-mt-24">
     <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
       <div>
         <h2 class="text-2xl font-semibold text-gray-900 dark:text-white">Project Gallery</h2>
@@ -388,57 +545,9 @@
     </div>
   </div>
   {% endif %}
-
-  <!-- COMPONENTS -->
-  {% if componentItems %}
-  <div id="components" class="mt-10 scroll-mt-24">
-    <div class="mb-5">
-      <h2 class="text-2xl font-semibold text-gray-900 dark:text-white">Components</h2>
-      <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">{{ componentItems|length }} component image{{ componentItems|length|pluralize }} · download icon on each</p>
-    </div>
-    <div class="product-masonry columns-1 sm:columns-2 lg:columns-3">
-      {% for item in componentItems %}
-      <div class="break-inside-avoid mb-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 overflow-hidden shadow-sm hover:shadow-lg transition">
-        <div class="media-card">
-          {% if item.is_video %}
-            <video controls playsinline preload="metadata" class="w-full bg-black">
-              <source src="{{ item.src }}" type="video/mp4">
-            </video>
-          {% else %}
-            <img
-              src="{{ item.display_src|img:640 }}" srcset="{{ item.display_src|img_srcset }}" sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-              data-full="{{ item.display_src }}"
-              onerror="{{ item.display_src|img_fallback }}"
-              alt="{{ item.label }}"
-              class="lightbox-trigger cursor-zoom-in"
-              loading="lazy"
-              decoding="async"
-              fetchpriority="low"
-            />
-          {% endif %}
-          <button
-            type="button"
-            class="media-dl-btn media-download-trigger"
-            data-src="{% if item.is_video %}{{ item.src }}{% else %}{{ item.display_src }}{% endif %}"
-            data-name="{{ item.filename|default:item.label }}"
-            title="Download"
-            aria-label="Download {{ item.label }}"
-          >
-            <i class="fa-solid fa-download text-sm"></i>
-          </button>
-        </div>
-        {% if item.label %}
-        <p class="px-3 py-2 text-xs font-medium text-slate-600 dark:text-slate-300 truncate" title="{{ item.label }}">{{ item.label }}</p>
-        {% endif %}
-      </div>
-      {% endfor %}
-    </div>
-  </div>
-  {% endif %}
-
   <!-- ABOUT THIS PROJECT -->
-  {% if product.prodinfo %}
-  <div id="details" class="mt-10 bg-white dark:bg-slate-900 p-6 md:p-8 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm scroll-mt-24">
+  {% if show.details %}
+  <div id="details" data-print="hide" class="mt-10 bg-white dark:bg-slate-900 p-6 md:p-8 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm scroll-mt-24">
     <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
       <h2 class="text-2xl font-semibold text-gray-900 dark:text-white">About This Project</h2>
       <div class="flex flex-wrap gap-2">
@@ -474,16 +583,62 @@
   </div>
   {% endif %}
 
+  {# Viva questions #}
+  {% if show.viva %}
+  <section id="viva" class="mt-10 scroll-mt-24" data-print="hide">
+    <h2 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">Viva questions</h2>
+    <div class="space-y-2" data-viva>
+      {% for qa in viva_items %}
+      <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-3">
+        <summary class="cursor-pointer font-semibold text-slate-900 dark:text-white">{{ qa.q }}</summary>
+        <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">{{ qa.a }}</p>
+      </details>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {# PD-08 FAQ (no FAQPage markup: Google retired FAQ rich results) #}
+  {% if show.faq %}
+  <section id="faq" class="mt-10 scroll-mt-24" data-print="hide">
+    <h2 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">FAQ</h2>
+    <div class="space-y-2" data-faq>
+      {% for qa in faq_items %}
+      <details class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-3">
+        <summary class="cursor-pointer font-semibold text-slate-900 dark:text-white">{{ qa.q }}</summary>
+        <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">{{ qa.a }}</p>
+      </details>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
   <!-- CTA FOOTER -->
-  <div id="contactus" class="mt-14 bg-gradient-to-r from-indigo-600 to-blue-600 text-white rounded-2xl p-8 md:p-10 text-center scroll-mt-24 shadow-lg shadow-indigo-600/20">
+  <div id="contactus" data-print="hide" class="mt-14 bg-gradient-to-r from-indigo-600 to-blue-600 text-white rounded-2xl p-8 md:p-10 text-center scroll-mt-24 shadow-lg shadow-indigo-600/20">
     <h3 class="text-2xl md:text-3xl font-bold mb-3 tracking-tight">Stuck somewhere? Get guided help.</h3>
     <p class="text-base md:text-lg mb-8 text-indigo-100 max-w-2xl mx-auto leading-relaxed">
-      This guide is free to follow end to end. If you get stuck on a step or want a code review, reach out for 1:1 mentoring.
+      This guide is free to follow end to end. If you get stuck on a step, want a kit, or need changes for your college, message us.
     </p>
     <div class="flex flex-wrap justify-center gap-6 md:gap-10">
-      {% include "systemsetup/_call_whatsapp_buttons.html" with variant="on-dark" contact_numbers=productCtaContactNumbers %}
+      {% for num in productCtaContactNumbers %}
+      <div class="flex flex-col items-stretch sm:items-center gap-1.5">
+        <span class="text-[10px] font-bold uppercase tracking-wider text-center sm:text-left text-white/90">{{ num.label }} · {{ num.display }}</span>
+        <div class="flex flex-wrap justify-center gap-2">
+          <a href="tel:{{ num.tel }}" class="inline-flex items-center gap-2 rounded-full bg-brand-600 text-white font-semibold px-5 py-2.5 text-sm shadow-lg hover:bg-brand-700 transition border-2 border-white">
+            <i class="fas fa-phone-alt" aria-hidden="true"></i> Call
+          </a>
+          <a href="{{ num.whatsapp_url }}" target="_blank" rel="noopener noreferrer" data-wa-en="{{ num.wa_en }}" data-wa-hi="{{ num.wa_hi }}" data-wa-mr="{{ num.wa_mr }}"
+             class="inline-flex items-center gap-2 rounded-full bg-emerald-600 text-white font-semibold px-5 py-2.5 text-sm shadow-lg hover:bg-emerald-700 transition border-2 border-white">
+            <i class="fab fa-whatsapp text-lg" aria-hidden="true"></i> WhatsApp
+          </a>
+        </div>
+      </div>
+      {% endfor %}
     </div>
-    <div class="mt-8 flex flex-wrap justify-center">
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href="{{ customise_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full bg-white text-indigo-700 font-semibold px-6 py-2.5 text-sm">
+        <i class="fa-solid fa-sliders" aria-hidden="true"></i> Customise this project
+      </a>
       <button
         type="button"
         class="share-project-btn inline-flex items-center gap-2 rounded-full border-2 border-white bg-white/10 hover:bg-white/20 text-white font-semibold px-6 py-2.5 text-sm transition"
@@ -494,29 +649,26 @@
         <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
         Share this guide
       </button>
+      <a href="{{ poster_url }}" class="inline-flex items-center gap-2 rounded-full border-2 border-white bg-white/10 hover:bg-white/20 text-white font-semibold px-6 py-2.5 text-sm">
+        <i class="fa-solid fa-qrcode" aria-hidden="true"></i> QR poster
+      </a>
     </div>
   </div>
 
-  {% if product.is_premium %}
-  <!-- PREMIUM GUIDE -->
-  <div class="mt-8 rounded-2xl border border-amber-200 dark:border-amber-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
-    <div class="px-6 md:px-8 py-5 border-b border-amber-100 dark:border-amber-900 flex items-center gap-3">
-      <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">
-        <i class="fa-solid fa-star"></i>
-      </span>
-      <div>
-        <h2 class="text-xl font-semibold text-gray-900 dark:text-white">Premium guide</h2>
-        <p class="text-sm text-slate-500 dark:text-slate-400">One-time price, includes source code &amp; doubt support</p>
-      </div>
+  {# PD-10 related projects (SE-06 internal links) #}
+  {% if show.related %}
+  <section id="related" class="mt-12 scroll-mt-24" data-print="hide" data-related>
+    <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
+      <h2 class="text-2xl font-semibold text-gray-900 dark:text-white">Related projects</h2>
+      <a href="/productlist/?productcat={{ product.category_slug }}" class="text-sm font-semibold text-brand-700 dark:text-brand-300 hover:underline">More {{ product.category_label }} projects →</a>
     </div>
-    <div class="p-6 md:p-8">
-      {% if product.prodcost and product.prodcost != '*' %}
-      <p class="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">Rs. {{ product.prodcost|price }} /-</p>
-      {% endif %}
-      <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Includes full source code, documentation, and direct access to a mentor if you get stuck while building.</p>
+    <div class="product-masonry columns-1 sm:columns-2 lg:columns-3 gap-6">
+      {% for product in related_products %}{% include "ProductSection/_product_card.html" with heading="h3" %}{% endfor %}
     </div>
-  </div>
+  </section>
   {% endif %}
+
+  <p data-print-only class="mt-6 text-xs">{{ projectAbsoluteUrl }} · WhatsApp {{ contact_phone_display }} · HandMadeProjects</p>
 
   {% endif %}
 </section>
@@ -793,3 +945,5 @@
 </script>
 
 {% endblock %}
+
+{% block extra_js %}<script src="{% static 'mainapp/js/catalog-shortlist.js' %}" defer></script>{% endblock %}

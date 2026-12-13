@@ -6,8 +6,11 @@ Each entry is a bare URL or "Label|URL".
 """
 from __future__ import annotations
 
+import json
 import os
 import re
+from functools import lru_cache
+from pathlib import Path
 from urllib.parse import unquote, urlparse
 
 VIDEO_EXTS = (".mp4", ".webm", ".mov", ".m4v")
@@ -111,6 +114,23 @@ def parse_media_list(raw: str | None) -> list[dict]:
     return items
 
 
+AI_THUMBNAIL_MAP = Path(__file__).resolve().parent.parent / "project-ideas" / "diploma-thumbnail-map.json"
+
+
+@lru_cache(maxsize=1)
+def ai_image_urls() -> frozenset:
+    """URLs of AI-generated project images (Task 26), shown with an "Illustrative image" note."""
+    try:
+        rows = json.loads(AI_THUMBNAIL_MAP.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return frozenset()
+    return frozenset(r["url"] for r in rows if r.get("url"))
+
+
+def is_ai_image(src: str | None) -> bool:
+    return (src or "").strip() in ai_image_urls()
+
+
 def build_carousel_images(mainimg: str | None, gallery_items: list[dict]) -> list[dict]:
     """Main thumbnail first, then unique gallery images (no videos)."""
     slides: list[dict] = []
@@ -131,6 +151,7 @@ def build_carousel_images(mainimg: str | None, gallery_items: list[dict]) -> lis
                 "filename": filename or _filename(key),
                 "is_video": False,
                 "is_image": True,
+                "is_ai": is_ai_image(key),
             }
         )
 

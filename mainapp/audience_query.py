@@ -50,11 +50,34 @@ DIFFICULTY_SLUGS = {d["slug"] for d in DIFFICULTIES}
 P_AUD, P_LEVEL, P_BRANCH, P_PTYPE, P_DIFF, P_MAXCOST = (
     "aud", "level", "branch", "ptype", "difficulty", "maxcost",
 )
-FILTER_PARAMS = (P_AUD, P_LEVEL, P_BRANCH, P_PTYPE, P_DIFF, P_MAXCOST)
+# Task 22 catalog filters (PL-03/04/05, AU-06): project type, technology, kit/guide, mini/major.
+P_TYPE, P_TECH, P_OFFERING, P_SCALE = "type", "tech", "offering", "scale"
+CATALOG_PARAMS = (P_TYPE, P_TECH, P_OFFERING, P_SCALE)
+FILTER_PARAMS = (P_AUD, P_LEVEL, P_BRANCH, P_PTYPE, P_DIFF, P_MAXCOST) + CATALOG_PARAMS
+OFFERINGS = [
+    {"slug": "kit", "label": "Kit + guide", "icon": "fa-solid fa-box-open"},
+    {"slug": "guide", "label": "Guide only", "icon": "fa-solid fa-book-open"},
+]
+BUILD_TYPES = [
+    {"slug": "hardware", "label": "Hardware", "icon": "fa-solid fa-microchip"},
+    {"slug": "software", "label": "Software", "icon": "fa-solid fa-code"},
+    {"slug": "hybrid", "label": "Hybrid", "icon": "fa-solid fa-layer-group"},
+    {"slug": "simulation", "label": "Simulation", "icon": "fa-solid fa-wave-square"},
+]
+SCALES = [
+    {"slug": "mini", "label": "Mini project", "icon": ""},
+    {"slug": "major", "label": "Major project", "icon": ""},
+]
 
-SEGMENT_CACHE_KEY = "audience_segment_summary_v1"
+
+def _tech_items():
+    from .menu_card import TECHNOLOGIES
+    return [{"slug": s, "label": l, "icon": ""} for s, l, _ in TECHNOLOGIES]
+
+SEGMENT_CACHE_KEY = "audience_segment_summary_v2"
 SEGMENT_CACHE_SECONDS = 600
 SEGMENT_THUMBS = 6
+SEGMENT_SLIDES = 8  # homepage card rotation (Task 24)
 
 
 @dataclass
@@ -65,16 +88,22 @@ class AudienceFilter:
     ptypes: list = field(default_factory=list)
     difficulties: list = field(default_factory=list)
     maxcost: int | None = None
+    types: list = field(default_factory=list)
+    techs: list = field(default_factory=list)
+    offering: str = ""
+    scale: str = ""
 
     @property
     def is_active(self) -> bool:
         return bool(self.aud or self.levels or self.branches or self.ptypes
-                    or self.difficulties or self.maxcost is not None)
+                    or self.difficulties or self.maxcost is not None
+                    or self.types or self.techs or self.offering or self.scale)
 
     def without(self, group: str) -> "AudienceFilter":
         """Copy with one group cleared (for facet counts)."""
         f = AudienceFilter(self.aud, list(self.levels), list(self.branches),
-                           list(self.ptypes), list(self.difficulties), self.maxcost)
+                           list(self.ptypes), list(self.difficulties), self.maxcost,
+                           list(self.types), list(self.techs), self.offering, self.scale)
         if group == P_AUD:
             f.aud = ""
         elif group == P_LEVEL:
@@ -87,6 +116,14 @@ class AudienceFilter:
             f.difficulties = []
         elif group == P_MAXCOST:
             f.maxcost = None
+        elif group == P_TYPE:
+            f.types = []
+        elif group == P_TECH:
+            f.techs = []
+        elif group == P_OFFERING:
+            f.offering = ""
+        elif group == P_SCALE:
+            f.scale = ""
         return f
 
 
@@ -122,7 +159,16 @@ def parse_audience_params(querydict) -> AudienceFilter:
         ptypes=_multi(querydict, P_PTYPE, PROJECT_TYPE_SLUGS),
         difficulties=_multi(querydict, P_DIFF, DIFFICULTY_SLUGS),
         maxcost=maxcost,
+        types=_multi(querydict, P_TYPE, {t["slug"] for t in BUILD_TYPES}),
+        techs=_multi(querydict, P_TECH, {t["slug"] for t in _tech_items()}),
+        offering=_single(querydict, P_OFFERING, {o["slug"] for o in OFFERINGS}),
+        scale=_single(querydict, P_SCALE, {s["slug"] for s in SCALES}),
     )
+
+
+def _single(querydict, name, allowed) -> str:
+    v = (querydict.get(name) or "").strip().lower()
+    return v if v in allowed else ""
 
 
 # ---------------------------------------------------------------- filtering
@@ -157,6 +203,14 @@ def matches(p, f: AudienceFilter) -> bool:
         cost = parse_cost(getattr(p, "prodcost", ""))
         if cost is None or cost > f.maxcost:
             return False
+    if f.types and p.build_type_value not in f.types:
+        return False
+    if f.techs and not set(f.techs) & set(p.technology_list):
+        return False
+    if f.offering and (getattr(p, "offering", "") or "guide") != f.offering:
+        return False
+    if f.scale and p.scale_value != f.scale:
+        return False
     return True
 
 
@@ -289,7 +343,53 @@ def active_filter_chips(f: AudienceFilter, request=None) -> list:
         qd = _qd(request)
         qd.pop(P_MAXCOST, None)
         chips.append({"label": f"Under ₹{f.maxcost:,}", "remove_url": _url(request, qd)})
+    labels = _catalog_labels()
+    for v in f.types:
+        chips.append({"label": labels[P_TYPE].get(v, v), "remove_url": toggle_url(request, P_TYPE, v)})
+    for v in f.techs:
+        chips.append({"label": labels[P_TECH].get(v, v), "remove_url": toggle_url(request, P_TECH, v)})
+    if f.offering:
+        chips.append({"label": labels[P_OFFERING][f.offering],
+                      "remove_url": toggle_url(request, P_OFFERING, f.offering, single=True)})
+    if f.scale:
+        chips.append({"label": labels[P_SCALE][f.scale],
+                      "remove_url": toggle_url(request, P_SCALE, f.scale, single=True)})
     return chips
+
+
+def _catalog_labels() -> dict:
+    return {
+        P_TYPE: {t["slug"]: t["label"] for t in BUILD_TYPES},
+        P_TECH: {t["slug"]: t["label"] for t in _tech_items()},
+        P_OFFERING: {o["slug"]: o["label"] for o in OFFERINGS},
+        P_SCALE: {s["slug"]: s["label"] for s in SCALES},
+    }
+
+
+def catalog_facets(products, f: AudienceFilter, request=None) -> dict:
+    """Chip rows for the Task 22 catalog groups, same item shape as audience_facets.
+    Counts apply every other active filter (audience groups included)."""
+    products = list(products)
+    groups = (
+        (P_TYPE, BUILD_TYPES, f.types, lambda p: [p.build_type_value], False),
+        (P_TECH, _tech_items(), f.techs, lambda p: p.technology_list, False),
+        (P_OFFERING, OFFERINGS, [f.offering] if f.offering else [],
+         lambda p: [getattr(p, "offering", "") or "guide"], True),
+        (P_SCALE, SCALES, [f.scale] if f.scale else [], lambda p: [p.scale_value], True),
+    )
+    out = {}
+    for name, items, active, hits, single in groups:
+        counts: dict = {}
+        for p in apply_audience_filter(products, f.without(name)):
+            for v in set(hits(p)):
+                counts[v] = counts.get(v, 0) + 1
+        out[name] = [
+            {"slug": it["slug"], "label": it["label"], "icon": it["icon"],
+             "count": counts.get(it["slug"], 0), "active": it["slug"] in active,
+             "url": toggle_url(request, name, it["slug"], single=single)}
+            for it in items
+        ]
+    return out
 
 
 def filter_context(request, products, f: AudienceFilter | None = None) -> tuple[list, dict]:
@@ -324,6 +424,26 @@ def _pick_thumbs(products, n=SEGMENT_THUMBS) -> list:
     return [_thumb(p) for p in pool[:n]]
 
 
+def _pick_slides(products, n=SEGMENT_SLIDES) -> list:
+    """Up to n real project photos for the rotating homepage card, taken from the
+    categories in turn (round-robin) so one busy category can't fill the rotation."""
+    groups: dict = {}
+    for p in products:
+        if _is_placeholder(p.mainimgbasetxt):
+            continue
+        groups.setdefault(getattr(p, "category_slug", ""), []).append(p)
+    queues = [list(g) for g in groups.values()]
+    picked = []
+    while queues and len(picked) < n:
+        for q in list(queues):
+            picked.append(q.pop(0))
+            if not q:
+                queues.remove(q)
+            if len(picked) >= n:
+                break
+    return [_thumb(p) for p in picked]
+
+
 def _all_products() -> list:
     from .product_catalog import list_products  # local import: avoids a cycle via models
     return list_products()
@@ -348,6 +468,8 @@ def build_segment_summary(products=None) -> dict:
             "count": len(in_aud),
             "url": f"/{aud['slug']}/",
             "thumbs": _pick_thumbs(in_aud),
+            "slides": _pick_slides(in_aud),
+            "cover": None,  # set below: first slide, else first thumb
             # Every entry carries all three keys so templates can loop without
             # KeyErrors; the group that doesn't apply to an audience stays [].
             "levels": [],
@@ -367,6 +489,7 @@ def build_segment_summary(products=None) -> dict:
                     "thumbs": _pick_thumbs(members),
                 })
             entry[key] = rows
+        entry["cover"] = (entry["slides"] or entry["thumbs"] or [None])[0]
         out[aud["slug"]] = entry
     return out
 

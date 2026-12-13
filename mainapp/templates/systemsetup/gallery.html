@@ -1,55 +1,84 @@
 {% extends "systemsetup/base.html" %}
-{% load image_tags %}
+{% load static image_tags crumb_tags %}
 
-{% block title %}Project Gallery | HandMadeProjects{% endblock %}
-{% block metaDescription %}Browse the HandMadeProjects gallery — student builds, IoT demos, hardware and software project visuals.{% endblock %}
+{% block title %}{% if album_label %}{{ album_label }} — {% endif %}Gallery: Student Projects, Workshops & Highlights | HandMadeProjects{% endblock %}
+{% block metaDescription %}Photos from HandMadeProjects workshop sessions and highlights. Tap any photo to see it larger.{% endblock %}
 {% block ogTitle %}Gallery | HandMadeProjects{% endblock %}
+{% block canonical %}{{ request.scheme }}://{{ request.get_host }}{{ request.path }}{% if album %}?album={{ album }}{% endif %}{% endblock %}
 
 {% block extra_head %}
 <style>
-  /* Pinterest-style masonry — natural aspect ratios, no wasted grid space */
-  .gallery-masonry {
-    column-gap: 1rem;
-  }
-  .gallery-masonry > * {
-    break-inside: avoid;
-    -webkit-column-break-inside: avoid;
-    page-break-inside: avoid;
-  }
-  .gallery-masonry img {
-    width: 100%;
-    height: auto;
-    display: block;
-    vertical-align: middle;
-  }
+  .gal-dialog { padding: 0; border: 0; background: transparent; max-width: min(96vw, 1100px); width: 100%; }
+  .gal-dialog::backdrop { background: rgba(2, 6, 23, .88); }
+  .gal-dialog img { max-height: 76vh; width: 100%; object-fit: contain; }
 </style>
 {% endblock %}
 
 {% block content %}
-<section class="px-4 max-w-6xl mx-auto py-10">
-  <div class="text-center mb-10">
-    <h1 class="text-4xl font-bold text-slate-900 dark:text-white">Gallery</h1>
-    <p class="text-slate-500 dark:text-slate-400 mt-2">Browse our collection of uploaded images.</p>
-  </div>
+{% if album_label %}{% breadcrumbs "Gallery" "/gallery/" album_label "" %}{% else %}{% breadcrumbs "Gallery" "" %}{% endif %}
 
-  {% if galleryImgs %}
-    <div class="gallery-masonry columns-1 sm:columns-2 lg:columns-3 gap-4">
-      {% for img in galleryImgs %}
-        <div class="break-inside-avoid mb-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 overflow-hidden shadow-sm hover:shadow-lg transition">
-          <img
-            src="{{ img.imglink|img:640 }}" srcset="{{ img.imglink|img_srcset }}" sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-            onerror="{{ img.imglink|img_fallback }}"
-            alt="{{ img.imgtitle }}"
-            {% if forloop.first %}loading="eager" fetchpriority="high"{% else %}loading="lazy" fetchpriority="low"{% endif %}
-            decoding="async"
-          >
-        </div>
-      {% endfor %}
+<header class="mb-6">
+  <h1 class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">Gallery</h1>
+  <p class="mt-2 max-w-2xl text-slate-600 dark:text-slate-300">Photos from our workshop sessions and HandMadeProjects highlights. Tap a photo to see it larger.</p>
+</header>
+
+{% if gallery_items %}
+<nav class="mb-6 flex flex-wrap gap-2" aria-label="Albums" data-gal-chips>
+  {% for c in album_chips %}
+  <a href="{{ c.url }}" data-album="{{ c.slug }}" {% if c.active %}aria-current="page"{% endif %}
+     class="inline-flex min-h-[40px] items-center gap-2 rounded-full border px-4 text-sm font-semibold transition {% if c.active %}border-brand-600 bg-brand-600 text-white{% else %}border-slate-200 bg-white text-slate-700 hover:border-brand-300 hover:text-brand-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:text-brand-300{% endif %}">
+    <i class="{{ c.icon }}" aria-hidden="true"></i>{{ c.label }} <span class="text-xs opacity-70">{{ c.count }}</span>
+  </a>
+  {% endfor %}
+</nav>
+
+<ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" data-gal-grid {% if not album %}data-all{% endif %}>
+  {% for it in gallery_items %}
+  <li data-gal-item data-album="{{ it.album }}">
+    <figure class="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+      <a href="{% if it.static %}{{ it.static.src }}{% else %}{{ it.src|img:1280 }}{% endif %}" class="block aspect-[4/3] overflow-hidden bg-slate-100 dark:bg-slate-800" data-gal-open
+         data-full="{% if it.static %}{{ it.static.src }}{% else %}{{ it.src|img:1280 }}{% endif %}" data-orig="{% if not it.static %}{{ it.src }}{% endif %}"
+         data-caption="{{ it.caption }}" data-alt="{{ it.alt }}" data-link="{{ it.url }}">
+        {% if it.static %}
+        <img src="{{ it.static.src_sm }}" width="640" height="480" alt="{{ it.alt }}" decoding="async"
+             {% if forloop.first %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}
+             class="h-full w-full object-contain transition duration-300 group-hover:scale-[1.02] motion-reduce:transition-none">
+        {% else %}
+        <img src="{{ it.src|img:480 }}" srcset="{{ it.src|img_srcset:'320,480,640' }}" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+             width="480" height="360" alt="{{ it.alt }}" decoding="async" onerror="{{ it.src|img_fallback }}"
+             {% if forloop.first %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}
+             class="h-full w-full object-contain transition duration-300 group-hover:scale-[1.02] motion-reduce:transition-none">
+        {% endif %}
+      </a>
+      {% if it.caption %}
+      <figcaption class="px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-300">
+        {% if it.url %}<a href="{{ it.url }}" class="line-clamp-2 hover:text-brand-700 hover:underline dark:hover:text-brand-300">{{ it.caption }}</a>{% else %}<span class="line-clamp-2">{{ it.caption }}</span>{% endif %}
+      </figcaption>
+      {% endif %}
+    </figure>
+  </li>
+  {% endfor %}
+</ul>
+
+<dialog class="gal-dialog" aria-label="Photo viewer" data-gal-dialog>
+  <div class="relative rounded-2xl bg-slate-950 p-2 text-white sm:p-3">
+    <img src="" alt="" data-gal-img class="rounded-xl bg-slate-900">
+    <div class="mt-2 flex flex-wrap items-center gap-2 px-1">
+      <p class="min-w-0 flex-1 text-sm text-slate-200" data-gal-caption></p>
+      <a href="#" class="inline-flex min-h-[40px] items-center rounded-full bg-white px-4 text-sm font-semibold text-slate-900 hover:bg-brand-50" data-gal-link>View item →</a>
     </div>
-  {% else %}
-    <div class="text-center text-slate-500 dark:text-slate-400 text-lg py-16 rounded-2xl border border-dashed border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
-      No images available in the gallery.
-    </div>
-  {% endif %}
-</section>
+    <button type="button" class="absolute left-3 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-lg hover:bg-black/80" data-gal-prev aria-label="Previous photo"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+    <button type="button" class="absolute right-3 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-lg hover:bg-black/80" data-gal-next aria-label="Next photo"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+    <button type="button" class="absolute right-3 top-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-lg hover:bg-black/80" data-gal-close aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+  </div>
+</dialog>
+{% else %}
+<div class="rounded-2xl border border-dashed border-slate-200 bg-white py-16 text-center text-lg text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400">
+  No images in the gallery yet.
+</div>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'mainapp/js/gallery.js' %}" defer></script>
 {% endblock %}

@@ -3,3 +3,6 @@ tools/bin/
 
 # collectstatic output — Render rebuilds it on every deploy (render.yaml)
 staticfiles/
+
+# Font Awesome source fonts for tools/build_icons.py (download, not committed)
+tools/fa-src/

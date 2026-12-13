@@ -6,7 +6,7 @@ School:  class band + project type, difficulty meter, est. time.
 {% endcomment %}
 {% load audience_tags %}
 {% with size=badge_size|default:"sm" %}
-<div class="audience-badges flex flex-wrap items-center gap-1.5 {% if size == 'md' %}text-xs{% else %}text-[11px]{% endif %}" data-audience-badges>
+<div class="audience-badges flex flex-wrap items-center gap-1.5 {% if size == 'md' %}text-xs{% else %}text-[11px]{% endif %}" data-audience-badges data-card-facts>
   {% if product.is_school %}
     {% for lv in product.level_list|slice:":1" %}
     <span class="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 font-semibold text-amber-800 dark:bg-amber-900/30 dark:text-amber-200">

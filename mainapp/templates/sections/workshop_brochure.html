@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="{{ page_url }}">
+<title>{{ w.title }} — Workshop brochure | HandMadeProjects</title>
+<style>
+  @page { size: A4; margin: 10mm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; background: #e2e8f0; color: #0f172a; font: 10.5pt/1.4 Inter, "Segoe UI", system-ui, -apple-system, Arial, sans-serif; }
+  .sheet { width: 210mm; min-height: 297mm; margin: 12px auto; background: #fff; padding: 10mm; box-shadow: 0 2px 12px rgba(0,0,0,.12); }
+  .toolbar { max-width: 210mm; margin: 12px auto 0; display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; padding: 0 8px; }
+  .toolbar a, .toolbar button { font: 600 13px/1 inherit; font-family: inherit; padding: 10px 14px; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; color: #0f172a; cursor: pointer; text-decoration: none; }
+  .toolbar button { background: #4f46e5; color: #fff; border-color: #4f46e5; }
+  header { display: grid; grid-template-columns: 1fr 52mm; gap: 6mm; align-items: start; border-bottom: 2px solid #4f46e5; padding-bottom: 4mm; }
+  .brand { font-weight: 800; font-size: 11pt; color: #4f46e5; letter-spacing: .02em; }
+  h1 { font-size: 19pt; line-height: 1.15; margin: 2mm 0 1.5mm; }
+  .tagline { margin: 0; color: #334155; }
+  .facts { display: flex; flex-wrap: wrap; gap: 2mm; margin: 3mm 0 0; padding: 0; list-style: none; }
+  .facts li { background: #eef2ff; color: #3730a3; border-radius: 99px; padding: 1mm 3mm; font-weight: 600; font-size: 9pt; }
+  .facts li.free { background: #ecfdf5; color: #065f46; }
+  .thumb { width: 52mm; height: 29.25mm; object-fit: cover; border-radius: 3mm; display: block; background: #e2e8f0; }
+  .cols { display: grid; grid-template-columns: 1.25fr 1fr; gap: 6mm; margin-top: 4mm; }
+  h2 { font-size: 11pt; margin: 0 0 1.5mm; color: #312e81; text-transform: uppercase; letter-spacing: .04em; }
+  section { margin-bottom: 3.5mm; }
+  ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; }
+  ol.steps li { counter-increment: s; position: relative; padding-left: 7mm; margin-bottom: 2mm; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 0; top: .2mm; width: 5mm; height: 5mm; border-radius: 50%; background: #4f46e5; color: #fff; font-size: 8pt; font-weight: 700; text-align: center; line-height: 5mm; }
+  .step-title { font-weight: 700; }
+  .step-min { color: #64748b; font-size: 8.5pt; }
+  .step-topics { color: #334155; font-size: 9pt; }
+  ul.list { margin: 0; padding-left: 4.5mm; }
+  ul.list li { margin-bottom: 1mm; }
+  .muted { color: #475569; font-size: 9pt; }
+  .overview { margin: 0; color: #334155; }
+  footer { margin-top: 4mm; border-top: 1px solid #cbd5e1; padding-top: 4mm; display: grid; grid-template-columns: 1fr auto; gap: 6mm; align-items: center; }
+  .qr svg { width: 30mm; height: 30mm; display: block; }
+  .contact strong { font-size: 11pt; }
+  .contact p { margin: 0 0 1mm; }
+  @media print {
+    body { background: #fff; }
+    .toolbar { display: none; }
+    .sheet { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+  @media screen and (max-width: 820px) {
+    .sheet { width: auto; min-height: 0; margin: 8px; padding: 16px; }
+    header, .cols, footer { grid-template-columns: 1fr; }
+    .thumb { width: 100%; height: auto; aspect-ratio: 16/9; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <a href="{{ w.get_absolute_url }}">← Back to workshop</a>
+  <button type="button" onclick="window.print()">Print / Save as PDF</button>
+</div>
+<main class="sheet">
+  <header>
+    <div>
+      <div class="brand">HandMadeProjects · Workshop for {{ w.audience_label|lower }}s</div>
+      <h1>{{ w.title }}</h1>
+      {% if w.tagline %}<p class="tagline">{{ w.tagline }}</p>{% endif %}
+      <ul class="facts">
+        <li>{{ w.duration_label }}</li>
+        <li>{{ modules|length }} steps</li>
+        {% if w.batch_label %}<li>{{ w.batch_label }}</li>{% endif %}
+        {% if w.mode_labels %}<li>{{ w.mode_labels|join:" / " }}</li>{% endif %}
+        {% if free_open %}<li class="free">Free — community initiative</li>{% endif %}
+      </ul>
+    </div>
+    {% if thumb_url %}<img class="thumb" src="{{ thumb_url }}" width="600" height="338" alt="">{% endif %}
+  </header>
+
+  <div class="cols">
+    <div>
+      {% if w.overview %}
+      <section><h2>About</h2><p class="overview">{{ w.overview|truncatewords:70 }}</p></section>
+      {% endif %}
+      {% if modules %}
+      <section>
+        <h2>Step by step</h2>
+        <ol class="steps">
+          {% for m in modules %}
+          <li><span class="step-title">{{ m.title }}</span> <span class="step-min">· {{ m.duration_min }} min</span><br><span class="step-topics">{{ m.topics|join:"; " }}</span></li>
+          {% endfor %}
+        </ol>
+      </section>
+      {% endif %}
+    </div>
+    <div>
+      {% if w.level_labels %}
+      <section><h2>For</h2><p class="muted" style="margin:0">{{ w.level_labels|join:", " }}{% if w.branch_labels %} · {{ w.branch_labels|join:", " }}{% endif %}</p></section>
+      {% endif %}
+      {% if w.learning_outcomes %}
+      <section><h2>Outcomes</h2><ul class="list">{% for o in w.learning_outcomes|slice:":5" %}<li>{{ o }}</li>{% endfor %}</ul></section>
+      {% endif %}
+      {% if w.take_home %}
+      <section><h2>Students take home</h2><ul class="list">{% for o in w.take_home|slice:":4" %}<li>{{ o }}</li>{% endfor %}</ul></section>
+      {% endif %}
+      {% if w.institution_requirements %}
+      <section><h2>The institution provides</h2><ul class="list">{% for o in w.institution_requirements|slice:":5" %}<li>{{ o }}</li>{% endfor %}</ul></section>
+      {% endif %}
+      {% if w.prerequisites %}
+      <section><h2>Prerequisites</h2><ul class="list">{% for o in w.prerequisites|slice:":4" %}<li>{{ o }}</li>{% endfor %}</ul></section>
+      {% endif %}
+    </div>
+  </div>
+
+  <footer>
+    <div class="contact">
+      <p><strong>Book this workshop</strong></p>
+      <p>Call / WhatsApp: {{ contact_phone_display }} · {{ contact_phone_alt_display }}</p>
+      <p>{{ page_url }}</p>
+      <p class="muted">{{ site_settings.workshop_reschedule }}</p>
+    </div>
+    {% if qr_svg %}<div class="qr" aria-label="QR code linking to the workshop page">{{ qr_svg }}</div>{% endif %}
+  </footer>
+</main>
+</body>
+</html>

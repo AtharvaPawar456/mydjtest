@@ -13,6 +13,9 @@
   "title": "{{ op.title|escapejs }}",
   "description": "{{ op.description|escapejs }}",
   "employmentType": "INTERN",
+  "datePosted": "{{ op.timestamp|date:'Y-m-d' }}",{% if op.apply_by %}
+  "validThrough": "{{ op.apply_by|date:'Y-m-d' }}T23:59:59+05:30",{% endif %}{% if op.seats %}
+  "totalJobOpenings": {{ op.seats }},{% endif %}
   "hiringOrganization": { "@type": "Organization", "name": "HandMadeProjects" },
   "jobLocationType": "TELECOMMUTE",
   "applicantLocationRequirements": { "@type": "Country", "name": "IN" },

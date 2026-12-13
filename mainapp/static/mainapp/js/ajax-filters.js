@@ -42,6 +42,11 @@
       var link = event.target.closest('a[href]');
       if (!link || !container.contains(link)) return;
       if (link.target === '_blank' || link.hasAttribute('download')) return;
+      // Only query-string navigation on this page (filters, sort, pagination);
+      // project cards and other links navigate normally.
+      var dest = new URL(link.href, window.location.href);
+      if (dest.origin !== window.location.origin || dest.pathname !== window.location.pathname) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.button === 1) return;
       event.preventDefault();
       swap(container, target, link.getAttribute('href'), true);
     });

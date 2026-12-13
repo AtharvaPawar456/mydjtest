@@ -77,11 +77,20 @@
     </div>
   </section>
 
+  <!-- Task 22: intent tiles (HM-01), how it works (HM-04), featured this month (HM-03) -->
+  {% include "sections/_home_intents.html" %}
+  {% include "sections/_home_how.html" %}
+  {% include "sections/_home_featured.html" %}
+
   <!-- College / School switch + bento (Task 16) -->
   {% include "systemsetup/_audience_bento.html" %}
 
   <!-- Workshops teaser (Task 17) -->
   {% load workshop_tags %}{% workshop_teaser %}
+
+  <!-- Task 22: services menu card (HM-02) + trust blocks (HM-05/06/07), hidden when empty -->
+  {% include "sections/_home_services.html" %}
+  {% include "sections/_home_trust.html" %}
 
   <!-- Contact strip -->
   <section id="contact" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-4">
@@ -111,7 +120,7 @@
       </div>
       <a href="{% url 'productlist' %}" class="text-sm font-semibold text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300">View all →</a>
     </div>
-    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3">
       <a href="/productlist/?productcat=software" class="group rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 hover:border-brand-300 dark:hover:border-brand-500 hover:shadow-md transition text-center">
         <div class="mx-auto h-12 w-12 rounded-xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-300 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition text-xl font-bold">S</div>
         <p class="mt-3 text-sm font-semibold text-slate-900 dark:text-white">Software</p>
@@ -136,6 +145,10 @@
         <div class="mx-auto h-12 w-12 rounded-xl bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-300 flex items-center justify-center group-hover:bg-amber-500 group-hover:text-white transition text-xl font-bold">Cr</div>
         <p class="mt-3 text-sm font-semibold text-slate-900 dark:text-white">Craft</p>
       </a>
+      <a href="{% url 'model_craft' %}" class="group rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 hover:border-brand-300 dark:hover:border-brand-500 hover:shadow-md transition text-center" data-model-craft-link>
+        <div class="mx-auto h-12 w-12 rounded-xl bg-orange-50 dark:bg-orange-900/30 text-orange-600 dark:text-orange-300 flex items-center justify-center group-hover:bg-orange-500 group-hover:text-white transition text-xl font-bold">Mc</div>
+        <p class="mt-3 text-sm font-semibold text-slate-900 dark:text-white">Model Craft</p>
+      </a>
     </div>
   </section>
 
@@ -155,6 +168,7 @@
             {{ card.category.name }}
           </a>
           {% endfor %}
+          <a href="{% url 'model_craft' %}" class="rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-900 dark:text-amber-200 text-xs font-semibold px-3 py-1.5 hover:bg-amber-200 dark:hover:bg-amber-900/60">Model Craft</a>
         </div>
       </div>
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -270,5 +284,6 @@
 
 {% block extra_js %}
 <script src="{% static 'mainapp/js/hero-rotator.js' %}" defer></script>
+<script src="{% static 'mainapp/js/audience-rotator.js' %}" defer></script>
 <script src="{% static 'mainapp/js/audience-filter.js' %}" defer></script>
 {% endblock %}

@@ -1,0 +1,27 @@
+{% comment %}
+Task 22 (GS-06) top bar. Live SiteAnnouncement rows (admin) rotate every 5 s via
+js/announce.js and can be dismissed for the session; with none, the old static bar shows.
+{% endcomment %}
+{% load asset_tags %}
+{% if site_announcements %}
+<div class="relative bg-brand-700 text-white text-sm" role="region" aria-label="Announcements"
+     data-announce="{% for a in site_announcements %}{{ a.pk }}{% if not forloop.last %}-{% endif %}{% endfor %}">
+  <div class="mx-auto flex min-h-[36px] max-w-7xl items-center justify-center px-10 py-1.5 text-center" aria-live="polite">
+    {% for a in site_announcements %}
+    <p data-announce-item{% if not forloop.first %} hidden{% endif %}>
+      {% if a.url %}<a href="{{ a.url }}" class="font-medium underline underline-offset-2 hover:text-brand-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded">{{ a.text }}</a>{% else %}{{ a.text }}{% endif %}
+    </p>
+    {% endfor %}
+  </div>
+  <button type="button" data-announce-close aria-label="Dismiss announcement" data-i18n-aria="announce.close"
+          class="absolute right-2 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-white/80 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+  </button>
+</div>
+<script src="{% asset 'mainapp/js/announce.js' %}" defer></script>
+{% else %}
+<div class="bg-brand-700 text-white text-center text-sm py-2 px-4">
+  <span data-i18n="promo.text">Final-year ready kits · Free project ideas ·</span>
+  <a href="{% url 'productlist' %}" class="underline font-medium rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white" data-i18n="promo.cta">Browse catalog →</a>
+</div>
+{% endif %}

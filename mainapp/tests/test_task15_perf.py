@@ -32,7 +32,7 @@ class PrebuiltAssetsTests(TestCase):
         self.assertNotIn("fonts.googleapis.com", self.html)
         self.assertIn("mainapp/fonts/inter-latin-var.woff2", self.html)
         self.assertTrue((BASE_DIR / "mainapp/static/mainapp/fonts/inter-latin-var.woff2").exists())
-        self.assertIn('all.min.css" media="print" onload="this.media=\'all\'"', self.html)
+        self.assertIn('fa-subset.css" media="print" onload="this.media=\'all\'"', self.html)
 
     def test_logo_and_favicon_are_local(self):
         self.assertNotIn("atharvapawar456.github.io/HandMadeProjects/static/your-logo.png", self.html)

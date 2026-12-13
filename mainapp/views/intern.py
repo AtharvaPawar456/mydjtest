@@ -2,6 +2,7 @@ from django.shortcuts import render, get_object_or_404
 from django.db.models import Q, Count
 
 from ..models import InternDetails, InternOpportunity
+from ._sections import wa_cta
 from ._shared import isAjaxRequest, paginate, redirect_to_canonical
 
 INTERNS_PER_PAGE = 20
@@ -59,6 +60,29 @@ def intern_profile(request, intern_id, slug=None):
     return render(request, 'InternSection/intern_profile.html', {'intern': intern})
 
 
+def _set(value) -> bool:
+    return value is not None and str(value).strip() not in ("", "*")
+
+
+def opportunity_facts(op) -> list:
+    """IN-01 card facts: duration · mode · fee/stipend · apply-by · seats (only fields that are set)."""
+    facts = []
+    if _set(op.duration):
+        facts.append({"label": "Duration", "value": op.duration})
+    if _set(op.mode):
+        facts.append({"label": "Mode", "value": op.mode})
+    pay = op.stipend if _set(op.stipend) else ("Stipend" if op.is_stipend else "Unpaid")
+    facts.append({"label": "Stipend" if op.is_stipend else "Pay", "value": pay})
+    if _set(op.fee):
+        facts.append({"label": "Fee", "value": op.fee})
+    if op.apply_by:
+        facts.append({"label": "Apply by", "value": op.apply_by.strftime("%d %b %Y"),
+                      "iso": op.apply_by.isoformat()})
+    if op.seats:
+        facts.append({"label": "Seats", "value": str(op.seats)})
+    return facts
+
+
 def internship_opportunities(request):
     # Public page: only rows marked visible (| in intern-ops.txt / is_visible=True).
     all_ops = InternOpportunity.objects.filter(is_visible=True).order_by('opid')
@@ -88,9 +112,16 @@ def internship_opportunities(request):
         all_ops.exclude(track='').values_list('track', flat=True).distinct()
     )
 
+    page = request.build_absolute_uri(request.path)
+    opportunities = list(opportunities)
+    for op in opportunities:
+        op.facts = opportunity_facts(op)
+        op.wa = wa_cta(kind="internship", title=f"{op.title} (#{op.opid})", url=page,
+                       source="internship-opportunities")
+
     content = {
         'opportunities': opportunities,
-        'opportunity_count': opportunities.count(),
+        'opportunity_count': len(opportunities),
         'total_opportunity_count': all_ops.count(),
         'tracks': tracks,
         'active_track': track,

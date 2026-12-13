@@ -1,0 +1,15 @@
+{# Task 24: "Browse by category" buttons. Usage: {% load nav_tags %}{% category_strip active_slug %} #}
+<nav class="mb-6" aria-label="Project categories" data-category-strip>
+  <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500">Browse by category</p>
+  <ul class="flex flex-wrap gap-2">
+    {% for it in items %}
+    <li>
+      <a href="{{ it.url }}" {% if it.active %}aria-current="page"{% endif %} {% if it.model_craft %}data-model-craft-link{% endif %}
+         class="inline-flex min-h-[40px] items-center gap-2 rounded-full border px-4 text-sm font-semibold transition {% if it.active %}border-brand-600 bg-brand-600 text-white{% else %}border-slate-200 bg-white text-slate-700 hover:border-brand-300 hover:text-brand-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-brand-500 dark:hover:text-brand-300{% endif %}">
+        <i class="{{ it.icon }} text-xs" aria-hidden="true"></i>{{ it.label }}
+        {% if it.tag %}<span class="rounded-full px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide {% if it.active %}bg-white/20 text-white{% else %}bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200{% endif %}">{{ it.tag }}</span>{% endif %}
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</nav>

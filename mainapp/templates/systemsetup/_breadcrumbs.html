@@ -1,0 +1,14 @@
+{% comment %}
+Task 22 (GS-09) shared breadcrumbs: visible trail + BreadcrumbList JSON-LD.
+Usage:  {% breadcrumbs "Guides" "/guides/" "How to pick a project" %}
+(label, url) pairs; the last label is the current page (no url needed).
+Rendered by mainapp/templatetags/crumb_tags.py.
+{% endcomment %}
+<nav class="mb-4 text-sm text-slate-500 dark:text-slate-400" aria-label="Breadcrumb">
+  <a href="/" class="hover:text-brand-700 dark:hover:text-brand-300">Home</a>
+  {% for c in crumbs %}
+  <span class="mx-1.5" aria-hidden="true">/</span>
+  {% if c.url and not forloop.last %}<a href="{{ c.url }}" class="hover:text-brand-700 dark:hover:text-brand-300">{{ c.label }}</a>{% else %}<span class="text-slate-900 dark:text-white" aria-current="page">{{ c.label|truncatechars:56 }}</span>{% endif %}
+  {% endfor %}
+</nav>
+<script type="application/ld+json">{{ crumbs_json|safe }}</script>

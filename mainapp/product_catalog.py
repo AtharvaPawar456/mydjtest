@@ -139,3 +139,170 @@ def count_products(*, category_slug: str | None = None) -> int:
 def product_row_dict(obj) -> dict:
     """Serialize a product instance to a plain dict (for migrations / seeds)."""
     return {name: getattr(obj, name) for name in PRODUCT_FIELD_NAMES}
+
+
+# ---------------------------------------------------------------- Task 22: sort, refs, collections, related
+
+SORTS = [
+    ("new", "Newest"),
+    ("easy", "Easiest first"),
+    ("price", "Price: low to high"),
+    ("-price", "Price: high to low"),
+]
+SORT_LABELS = dict(SORTS)
+_DIFF_RANK = {"beginner": 0, "intermediate": 1, "advanced": 2}
+_QUOTE = 10 ** 9  # kit with no fixed price sorts after every priced item
+
+
+def parse_sort(value) -> str:
+    v = (value or "").strip()
+    return v if v in SORT_LABELS else "new"
+
+
+def _price_key(p) -> int:
+    v = p.price_value
+    if v is not None:
+        return v
+    return _QUOTE if getattr(p, "offering", "guide") == "kit" else 0  # free guide = 0
+
+
+def _hours_key(p) -> int:
+    h = p.build_hours
+    return h[0] if h else 10 ** 6
+
+
+def sort_products(products, sort: str) -> list:
+    """Stable server-side sort (PL-01). Input is assumed newest-first already."""
+    items = list(products)
+    if sort == "easy":
+        items.sort(key=lambda p: (_DIFF_RANK.get((p.difficulty or "").lower(), 1), _hours_key(p)))
+    elif sort in ("price", "-price"):
+        sign = 1 if sort == "price" else -1
+        # "Ask for a quote" kits have no number: always after the priced/free items.
+        items.sort(key=lambda p: (_price_key(p) >= _QUOTE, sign * _price_key(p)))
+    return items
+
+
+def parse_refs(raw, limit: int = 20) -> list[tuple[str, int]]:
+    """'hardware:12,electrical:40' -> [('hardware', 12), ('electrical', 40)] (deduped, valid only)."""
+    out = []
+    for part in str(raw or "").replace(";", ",").replace("\n", ",").split(","):
+        cat, _, pid = part.strip().partition(":")
+        key = canonical_slug(cat.strip()) if cat.strip() else ""
+        if key in CATEGORY_PRODUCT_MODELS and pid.strip().isdigit():
+            ref = (key, int(pid))
+            if ref not in out:
+                out.append(ref)
+        if len(out) >= limit:
+            break
+    return out
+
+
+def products_by_refs(refs) -> list:
+    """Load products for [(category, id)] keeping the given order; missing ones dropped."""
+    by_cat: dict = {}
+    for cat, pid in refs:
+        by_cat.setdefault(cat, []).append(pid)
+    found = {}
+    for cat, ids in by_cat.items():
+        for obj in CATEGORY_PRODUCT_MODELS[cat].objects.filter(prodid__in=ids):
+            found[(cat, obj.prodid)] = obj
+    return [found[r] for r in refs if r in found]
+
+
+# Collection rules (PL-07). Plain words in tag_contains are OR-matched against
+# title + tags + highlight. Special tokens are AND-ed extra rules:
+#   tech:<slug>  type:<slug>  scale:<mini|major>  hours<=<N>  ptype:<slug>
+def _collection_rule_tokens(text):
+    words, special = [], []
+    for tok in (t.strip().lower() for t in (text or "").split(",")):
+        if not tok:
+            continue
+        if tok.startswith(("tech:", "type:", "scale:", "ptype:")) or tok.startswith("hours<="):
+            special.append(tok)
+        else:
+            words.append(tok)
+    return words, special
+
+
+def _matches_special(p, tok) -> bool:
+    if tok.startswith("hours<="):
+        try:
+            limit = int(tok[7:])
+        except ValueError:
+            return True
+        h = p.build_hours
+        return bool(h) and h[1] <= limit
+    key, _, val = tok.partition(":")
+    if key == "tech":
+        return val in p.technology_list
+    if key == "type":
+        return p.build_type_value == val
+    if key == "scale":
+        return p.scale_value == val
+    if key == "ptype":
+        return val in p.project_type_list
+    return True
+
+
+def collection_matches(c, p) -> bool:
+    import re
+    from .menu_card import haystack
+
+    if c.category and not (p.category_slug == c.category or c.category in p.also_in_slugs):
+        return False
+    if c.audience and c.audience not in p.audience_list:
+        return False
+    if c.level and c.level not in p.level_list:
+        return False
+    if c.branch and c.branch not in p.branch_list:
+        return False
+    if c.difficulty and (p.difficulty or "").lower() != c.difficulty.lower():
+        return False
+    if c.max_price is not None:
+        v = p.price_value
+        if v is None or v > c.max_price:
+            return False
+    words, special = _collection_rule_tokens(c.tag_contains)
+    if words:
+        text = haystack(p)
+        if not any(re.search(r"\b" + re.escape(w) + r"\b", text, re.I) for w in words):
+            return False
+    return all(_matches_special(p, t) for t in special)
+
+
+def _has_rules(c) -> bool:
+    return bool(c.category or c.audience or c.level or c.branch or c.difficulty
+                or c.max_price is not None or (c.tag_contains or "").strip())
+
+
+def collection_products(c, products=None) -> list:
+    """Explicit picks first, then rule matches (newest first), capped at c.limit (0 = all)."""
+    picks = products_by_refs(parse_refs(c.items, limit=100))
+    seen = {p.ref for p in picks}
+    out = list(picks)
+    if _has_rules(c):
+        pool = products if products is not None else list_products()
+        out += [p for p in pool if p.ref not in seen and collection_matches(c, p)]
+    return out[: c.limit] if c.limit else out
+
+
+def related_products(product, pool=None, n: int = 6) -> list:
+    """PD-10: same category + audience first, then shared technology / tags / branch."""
+    pool = pool if pool is not None else list_products()
+    me_tech = set(product.technology_list)
+    me_tags = {t.strip().lower() for t in (product.prodtags or "").split(",") if t.strip() and t.strip() != "*"}
+    me_aud, me_br = set(product.audience_list), set(product.branch_list)
+    scored = []
+    for p in pool:
+        if p.ref == product.ref:
+            continue
+        same_cat = p.category_slug == product.category_slug or product.category_slug in p.also_in_slugs
+        same_aud = bool(me_aud & set(p.audience_list))
+        tags = {t.strip().lower() for t in (p.prodtags or "").split(",") if t.strip()}
+        score = (4 if same_cat and same_aud else 0) + 2 * len(me_tech & set(p.technology_list)) \
+            + len(me_tags & tags) + len(me_br & set(p.branch_list)) * 0.5 + (1 if same_aud else 0)
+        if score > 1:
+            scored.append((score, p))
+    scored.sort(key=lambda sp: -sp[0])  # stable: newest first among equals
+    return [p for _, p in scored[:n]]

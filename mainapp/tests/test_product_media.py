@@ -65,7 +65,7 @@ class ProductMediaHelpersTests(TestCase):
         self.assertIn("Free guide", html)
         # Mentorship WhatsApp prefill includes project reference + URL
         self.assertIn("wa.me/", html)
-        self.assertIn("I%27m%20following%20this%20guide", html)
+        self.assertIn("I%27m%20interested%20in%20this%20project", html)  # Task 22: enquiry.py message
         self.assertIn("Carousel%20Demo%20Project", html)
         self.assertIn(f"productinfo/{product.category_slug}/{product.prodid}", html)
         # Share buttons

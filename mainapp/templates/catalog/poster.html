@@ -1,0 +1,60 @@
+{% load static image_tags seo_tags %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<title>{{ poster_title }} — QR poster | HandMadeProjects</title>
+<link rel="canonical" href="{{ poster_url }}">
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #e2e8f0; color: #0f172a; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 12px; }
+  .bar a, .bar button { font: inherit; font-size: 14px; font-weight: 600; padding: 10px 18px; border-radius: 999px; border: 0; cursor: pointer; text-decoration: none; }
+  .bar button { background: #2563eb; color: #fff; }
+  .bar a { background: #fff; color: #0f172a; }
+  .sheet { width: 210mm; max-width: 100%; min-height: 297mm; margin: 0 auto 24px; background: #fff; padding: 14mm; display: flex; flex-direction: column; gap: 6mm; }
+  .brand { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #2563eb; }
+  h1 { margin: 0; font-size: clamp(24px, 6vw, 40px); line-height: 1.1; }
+  .sub { margin: 0; font-size: 17px; color: #334155; }
+  .hero { width: 100%; max-height: 80mm; object-fit: cover; border-radius: 12px; background: #f1f5f9; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin: 0; }
+  .facts div { border: 1px solid #cbd5e1; border-radius: 10px; padding: 3mm; }
+  .facts dt { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: #64748b; }
+  .facts dd { margin: 2px 0 0; font-weight: 700; font-size: 15px; }
+  .qr { display: flex; gap: 8mm; align-items: center; margin-top: auto; }
+  .qr .qr-code { width: 70mm; max-width: 45vw; height: auto; flex: none; }
+  .qr p { margin: 0 0 3mm; font-size: 16px; }
+  .qr .big { font-size: 22px; font-weight: 800; }
+  .url { word-break: break-all; font-size: 12px; color: #475569; }
+  @media (max-width: 600px) { .sheet { padding: 16px; min-height: 0; } .facts { grid-template-columns: 1fr; } .qr { flex-direction: column; align-items: flex-start; } .qr .qr-code { width: 60vw; max-width: 60vw; } }
+  @media print { body { background: #fff; } .bar { display: none; } .sheet { margin: 0; width: 210mm; height: 297mm; } }
+</style>
+</head>
+<body>
+<div class="bar">
+  <button type="button" onclick="window.print()">Print poster (A4)</button>
+  <a href="{{ back_url }}">← Back</a>
+</div>
+<main class="sheet" data-poster>
+  <div class="brand">HandMadeProjects</div>
+  <h1>{{ poster_title|smart_title }}</h1>
+  {% if poster_subtitle %}<p class="sub">{{ poster_subtitle }}</p>{% endif %}
+  {% if poster_image and poster_image != '*' %}<img class="hero" src="{{ poster_image|img:960 }}" alt="{{ poster_title|smart_title }} — poster photo" onerror="this.style.display='none'">{% endif %}
+  {% if poster_facts %}
+  <dl class="facts">
+    {% for label, value in poster_facts %}<div><dt>{{ label }}</dt><dd>{{ value }}</dd></div>{% endfor %}
+  </dl>
+  {% endif %}
+  <div class="qr">
+    {{ qr_svg|safe }}
+    <div>
+      <p class="big">Scan for the full guide</p>
+      <p>WhatsApp: <strong>{{ contact_phone_display }}</strong></p>
+      <p class="url">{{ poster_url }}</p>
+    </div>
+  </div>
+</main>
+</body>
+</html>

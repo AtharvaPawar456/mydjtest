@@ -1,0 +1,18 @@
+{% extends "systemsetup/base.html" %}
+{% load static crumb_tags %}
+{% block robots %}noindex, follow{% endblock %}
+{% block title %}My shortlist | HandMadeProjects{% endblock %}
+{% block extra_head %}<style>.product-masonry{column-gap:1.5rem}.product-masonry>*{break-inside:avoid}</style>{% endblock %}
+{% block content %}
+{% breadcrumbs "Projects" "/productlist/" "My shortlist" %}
+<h1 class="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">My shortlist</h1>
+<p class="mt-2 mb-6 text-sm text-slate-500 dark:text-slate-400">Saved on this device only — no account needed. Tap the heart on any project to add or remove it (up to {{ max_shortlist }}).</p>
+<div id="shortlistCards" data-shortlist-page data-endpoint="{% url 'shortlist_cards' %}" aria-live="polite">
+  <noscript><p class="text-slate-500">Your shortlist needs JavaScript to read the projects saved in this browser.</p></noscript>
+</div>
+<div data-shortlist-empty hidden class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-8 text-center">
+  <p class="text-slate-600 dark:text-slate-300">Nothing saved yet.</p>
+  <a href="{% url 'productlist' %}" class="mt-4 inline-flex rounded-full bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700">Browse projects</a>
+</div>
+{% endblock %}
+{% block extra_js %}<script src="{% static 'mainapp/js/catalog-shortlist.js' %}" defer></script>{% endblock %}

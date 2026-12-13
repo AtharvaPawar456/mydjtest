@@ -1,0 +1,71 @@
+{% extends "systemsetup/base.html" %}
+{% load static image_tags crumb_tags nav_tags %}
+
+{% block title %}Model Craft: Paper &amp; Cardboard Model Ideas{% if page.number > 1 %} (Page {{ page.number }}){% endif %} | HandMadeProjects{% endblock %}
+{% block metaDescription %}Model Craft: {{ total }} concept renders of paper and cardboard models — cars, drones, robot arms, buildings and more — for craft and model-making inspiration.{% endblock %}
+{% block ogTitle %}Model Craft: paper and cardboard model ideas{% endblock %}
+{% block canonical %}{{ request.scheme }}://{{ request.get_host }}{{ request.path }}{% if page.number > 1 %}?page={{ page.number }}{% endif %}{% endblock %}
+{% block robots %}{% if page.number > 1 %}noindex, follow{% else %}index, follow, max-image-preview:large{% endif %}{% endblock %}
+
+{% block extra_head %}
+<style>
+  .gal-dialog { padding: 0; border: 0; background: transparent; max-width: min(96vw, 1100px); width: 100%; }
+  .gal-dialog::backdrop { background: rgba(2, 6, 23, .88); }
+  .gal-dialog img { max-height: 76vh; width: 100%; object-fit: contain; }
+</style>
+{% endblock %}
+
+{% block content %}
+{% breadcrumbs "Model Craft" "" %}
+
+{% category_strip "model-craft" %}
+
+<header class="mb-6">
+  <h1 class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">Model Craft</h1>
+  <p class="mt-2 max-w-2xl text-slate-600 dark:text-slate-300">Paper and cardboard model ideas — cars, drones, robot arms, buildings and gadgets. Tap an image to see it larger.</p>
+  <p class="mt-3 inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200" data-concept-note>{{ note }}</p>
+</header>
+
+{% if page.object_list %}
+<ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" data-gal-grid>
+  {% for it in page.object_list %}
+  <li data-gal-item>
+    <figure class="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+      <a href="{{ it.src|img:1280 }}" class="block aspect-square overflow-hidden bg-slate-100 dark:bg-slate-800" data-gal-open
+         data-full="{{ it.src|img:1280 }}" data-orig="{{ it.src }}" data-caption="{{ it.caption }}" data-alt="{{ it.alt }}" data-link="">
+        <img src="{{ it.src|img:480 }}" srcset="{{ it.src|img_srcset:'320,480,640' }}" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+             width="480" height="480" alt="{{ it.alt }}" decoding="async" onerror="{{ it.src|img_fallback }}"
+             {% if forloop.first and page.number == 1 %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}
+             class="h-full w-full object-contain transition duration-300 group-hover:scale-[1.02] motion-reduce:transition-none">
+      </a>
+    </figure>
+  </li>
+  {% endfor %}
+</ul>
+
+{% if page.paginator.num_pages > 1 %}
+<nav class="mt-8 flex flex-wrap items-center justify-center gap-2" aria-label="Pages" data-pagination>
+  {% if page.has_previous %}<a href="?page={{ page.previous_page_number }}" rel="prev" class="inline-flex min-h-[40px] items-center rounded-full border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 hover:border-brand-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">← Previous</a>{% endif %}
+  <span class="px-2 text-sm text-slate-600 dark:text-slate-300">Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+  {% if page.has_next %}<a href="?page={{ page.next_page_number }}" rel="next" class="inline-flex min-h-[40px] items-center rounded-full border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 hover:border-brand-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">Next →</a>{% endif %}
+</nav>
+{% endif %}
+
+<dialog class="gal-dialog" aria-label="Image viewer" data-gal-dialog>
+  <div class="relative rounded-2xl bg-slate-950 p-2 text-white sm:p-3">
+    <img src="" alt="" data-gal-img class="rounded-xl bg-slate-900">
+    <div class="mt-2 flex flex-wrap items-center gap-2 px-1">
+      <p class="min-w-0 flex-1 text-sm text-slate-200" data-gal-caption></p>
+      <a href="#" class="inline-flex min-h-[40px] items-center rounded-full bg-white px-4 text-sm font-semibold text-slate-900 hover:bg-brand-50" data-gal-link hidden>View item →</a>
+    </div>
+    <button type="button" class="absolute left-3 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-lg hover:bg-black/80" data-gal-prev aria-label="Previous image"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+    <button type="button" class="absolute right-3 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-lg hover:bg-black/80" data-gal-next aria-label="Next image"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+    <button type="button" class="absolute right-3 top-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-lg hover:bg-black/80" data-gal-close aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+  </div>
+</dialog>
+{% else %}
+<div class="rounded-2xl border border-dashed border-slate-200 bg-white py-16 text-center text-lg text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400">No images yet.</div>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}<script src="{% static 'mainapp/js/gallery.js' %}" defer></script>{% endblock %}

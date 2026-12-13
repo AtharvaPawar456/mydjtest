@@ -5,7 +5,7 @@ Re-exported here so `from . import views` + `views.<name>` (used by urls.py)
 keeps working exactly as it did when this was a single views.py file.
 """
 from .system import welcome, dashboard, gallery, contactus, aboutus, logoutView
-from .product import getQuickFilters, productlist, productinfo
+from .product import getQuickFilters, productlist, productinfo, productinfo_category_redirect
 from .search import global_search
 from .legal import privacy_policy, terms_of_service
 from .team import our_team, team_member_profile

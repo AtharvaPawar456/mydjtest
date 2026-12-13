@@ -1,0 +1,62 @@
+{% with i=data.inputs r=data.result %}
+<form method="get" action="" id="calc-form" class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+  <fieldset>
+    <legend class="text-sm font-semibold text-slate-900 dark:text-white">Number of bands</legend>
+    <div class="mt-2 flex gap-4 text-sm text-slate-700 dark:text-slate-300">
+      <label class="inline-flex min-h-[44px] items-center gap-2"><input type="radio" name="bands" value="4" {% if i.bands == 4 %}checked{% endif %}> 4 bands</label>
+      <label class="inline-flex min-h-[44px] items-center gap-2"><input type="radio" name="bands" value="5" {% if i.bands == 5 %}checked{% endif %}> 5 bands</label>
+    </div>
+  </fieldset>
+
+  <div class="mt-4 grid gap-4 sm:grid-cols-3">
+    <label class="block text-sm font-medium text-slate-700 dark:text-slate-300">1st digit
+      <select name="d1" class="mt-1 block min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3 text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white">
+        {% for c in data.digit_colours %}<option value="{{ c }}" {% if c == i.d1 %}selected{% endif %}>{{ c|capfirst }} ({{ forloop.counter0 }})</option>{% endfor %}
+      </select>
+    </label>
+    <label class="block text-sm font-medium text-slate-700 dark:text-slate-300">2nd digit
+      <select name="d2" class="mt-1 block min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3 text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white">
+        {% for c in data.digit_colours %}<option value="{{ c }}" {% if c == i.d2 %}selected{% endif %}>{{ c|capfirst }} ({{ forloop.counter0 }})</option>{% endfor %}
+      </select>
+    </label>
+    <label id="d3-wrap" class="block text-sm font-medium text-slate-700 dark:text-slate-300">3rd digit <span class="text-xs text-slate-500 dark:text-slate-400">(5-band only)</span>
+      <select name="d3" class="mt-1 block min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3 text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white">
+        {% for c in data.digit_colours %}<option value="{{ c }}" {% if c == i.d3 %}selected{% endif %}>{{ c|capfirst }} ({{ forloop.counter0 }})</option>{% endfor %}
+      </select>
+    </label>
+    <label class="block text-sm font-medium text-slate-700 dark:text-slate-300">Multiplier
+      <select name="m" class="mt-1 block min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3 text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white">
+        {% for c in data.mult_colours %}<option value="{{ c }}" {% if c == i.m %}selected{% endif %}>{{ c|capfirst }}</option>{% endfor %}
+      </select>
+    </label>
+    <label class="block text-sm font-medium text-slate-700 dark:text-slate-300">Tolerance
+      <select name="t" class="mt-1 block min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3 text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white">
+        {% for c, pct in data.tolerances.items %}<option value="{{ c }}" {% if c == i.t %}selected{% endif %}>{{ c|capfirst }} (±{{ pct }}%)</option>{% endfor %}
+      </select>
+    </label>
+  </div>
+  <button type="submit" class="mt-5 inline-flex min-h-[44px] items-center rounded-full bg-brand-600 px-6 text-sm font-semibold text-white hover:bg-brand-700">Calculate</button>
+
+  <div class="mt-6 rounded-xl bg-slate-50 p-4 dark:bg-slate-800/60" aria-live="polite">
+    <div class="mx-auto flex h-10 max-w-xs items-center justify-center rounded-full bg-amber-100 px-6 ring-1 ring-amber-300 dark:bg-amber-200" aria-hidden="true">
+      {% for s in data.swatches %}<span data-band class="mx-1.5 h-full w-3 ring-1 ring-black/10" style="background:{{ s }}"></span>{% endfor %}
+    </div>
+    <p class="mt-4 text-center text-sm text-slate-600 dark:text-slate-300">Resistance</p>
+    <p class="text-center text-3xl font-extrabold text-slate-900 dark:text-white"><output id="out-value" form="calc-form">{{ r.label }}</output></p>
+    <p class="mt-1 text-center text-sm text-slate-700 dark:text-slate-300">Tolerance ±<output id="out-tol">{{ r.tolerance }}</output>% · actual value between <output id="out-min">{{ r.min_label }}</output> and <output id="out-max">{{ r.max_label }}</output></p>
+  </div>
+</form>
+{% endwith %}
+
+<section class="mt-10 space-y-3 text-slate-700 dark:text-slate-300">
+  <h2 class="text-xl font-bold text-slate-900 dark:text-white">How to read the bands</h2>
+  <p>Hold the resistor so the tolerance band (often gold or silver, slightly apart from the others) is on the right. Read from the left:</p>
+  <ul class="list-disc space-y-1 pl-6">
+    <li><strong>4-band:</strong> digit, digit, multiplier, tolerance. Value = (two digits) × multiplier.</li>
+    <li><strong>5-band:</strong> digit, digit, digit, multiplier, tolerance — used for precision (±1% or better) resistors.</li>
+  </ul>
+  <p>Digits: black 0, brown 1, red 2, orange 3, yellow 4, green 5, blue 6, violet 7, grey 8, white 9. The multiplier is 10 to the power of the colour's digit; gold is ×0.1 and silver ×0.01.</p>
+  <h2 class="pt-4 text-xl font-bold text-slate-900 dark:text-white">Worked example</h2>
+  <p>Yellow, violet, red, gold → digits 4 and 7 = 47, multiplier red = ×100, so 47 × 100 = <strong>4,700 Ω = 4.7 kΩ</strong>, tolerance ±5%. The real value can be anywhere from 4.465 kΩ to 4.935 kΩ.</p>
+  <p>Not sure about the colours? Measure it with a <a href="/glossary/#multimeter" class="font-semibold text-brand-700 underline dark:text-brand-300">multimeter</a> on the resistance range, with the resistor out of the circuit.</p>
+</section>

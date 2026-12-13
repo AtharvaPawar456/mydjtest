@@ -160,7 +160,7 @@ class LandingPageTests(TestCase):
     def setUpTestData(cls):
         cls.elec = make(Project_Electrical, "Inverter", audience="college", levels="be", branches="electrical")
         cls.sci = make(Project_Science, "Volcano", audience="school", levels="class-5-7",
-                       project_types="science-experiment")
+                       project_types="working-model")
 
     def setUp(self):
         cache.clear()
@@ -183,7 +183,10 @@ class LandingPageTests(TestCase):
         r = self.client.get("/school/class-5-7/")
         self.assertEqual(r.status_code, 200)
         self.assertEqual(r.context["result_count"], 1)
-        self.assertEqual(self.client.get("/school/science-experiment/").status_code, 200)
+        self.assertEqual(self.client.get("/school/working-model/").status_code, 200)
+        # Task 25: the removed type now redirects to the school hub.
+        r = self.client.get("/school/science-experiment/")
+        self.assertEqual((r.status_code, r.url), (301, "/school/"))
 
     def test_unknown_or_wrong_audience_segment_404(self):
         self.assertEqual(self.client.get("/college/nope/").status_code, 404)
@@ -228,11 +231,12 @@ class LandingPageTests(TestCase):
     def test_sitemap_lists_hubs_and_nonempty_segments(self):
         body = self.client.get("/sitemap.xml").content.decode()
         for path in ("/college/", "/school/", "/college/electrical/", "/college/be/",
-                     "/school/class-5-7/", "/school/science-experiment/"):
+                     "/school/class-5-7/", "/school/working-model/"):
             self.assertIn(f"http://testserver{path}<", body, path)
         self.assertNotIn("/college/civil/", body)
         self.assertNotIn("/engineering-projects/", body)
         self.assertNotIn("/kids-projects/", body)
+        self.assertNotIn("/school/science-experiment/", body)
 
 
 class AdminAndFormTests(TestCase):

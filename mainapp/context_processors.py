@@ -70,3 +70,27 @@ def seo_context(request):
         "live_sections": SimpleLazyObject(live_sections),
         "site_stats": SimpleLazyObject(live_stats),
     }
+
+
+def task22_context(request):
+    """Task 22: site settings (policy numbers, office hours) + live announcements, lazily."""
+    from django.utils.functional import SimpleLazyObject
+
+    def _settings():
+        from .models import SiteSettings
+        try:
+            return SiteSettings.current()
+        except Exception:  # DB not ready (migrations) — use unsaved defaults
+            return SiteSettings()
+
+    def _announcements():
+        from .models import SiteAnnouncement
+        try:
+            return list(SiteAnnouncement.live()[:6])
+        except Exception:
+            return []
+
+    return {
+        "site_settings": SimpleLazyObject(_settings),
+        "site_announcements": SimpleLazyObject(_announcements),
+    }

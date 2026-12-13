@@ -49,7 +49,6 @@ BRANCHES = [
 ]
 
 SCHOOL_PROJECT_TYPES = [
-    {"slug": "science-experiment", "label": "Science experiment", "icon": "fa-solid fa-flask-vial"},
     {"slug": "working-model", "label": "Working model", "icon": "fa-solid fa-gear"},
     {"slug": "craft-art", "label": "Craft / Art", "icon": "fa-solid fa-palette"},
     {"slug": "simple-electronics", "label": "Simple electronics", "icon": "fa-solid fa-lightbulb"},
@@ -64,6 +63,10 @@ COLLEGE_LEVEL_SLUGS = {x["slug"] for x in COLLEGE_LEVELS}
 SCHOOL_LEVEL_SLUGS = {x["slug"] for x in SCHOOL_LEVELS}
 BRANCH_SLUGS = {x["slug"] for x in BRANCHES}
 PROJECT_TYPE_SLUGS = {x["slug"] for x in SCHOOL_PROJECT_TYPES}
+
+# Removed school segments -> where their old /school/<slug>/ URL now points
+# (Task 25: the owner removed "science-experiment" and its projects).
+RETIRED_SEGMENTS = {("school", "science-experiment"): "/school/"}
 
 _LABELS = {x["slug"]: x["label"] for x in AUDIENCES + LEVELS + BRANCHES + SCHOOL_PROJECT_TYPES}
 

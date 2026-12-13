@@ -1,0 +1,71 @@
+{% comment %}
+Task 22 HM-05 testimonials, HM-06 "Workshops held at", HM-07 founder video facade.
+All admin-driven; each block renders only when it has real data.
+{% endcomment %}
+{% if home_testimonials or held_at or founder_video %}
+<section id="trust" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-10" aria-label="What people say">
+  {% if home_testimonials %}
+  <div data-testimonials>
+    <h2 class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white"><span data-i18n="trust.testimonials">What students and teachers say</span></h2>
+    <div class="mt-5 grid gap-4 md:grid-cols-3">
+      {% for t in home_testimonials %}
+      <figure class="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+        <blockquote class="flex-1 text-sm leading-relaxed text-slate-700 dark:text-slate-300">“{{ t.quote }}”</blockquote>
+        <figcaption class="mt-4 flex items-center gap-3">
+          {% if t.photo_url %}<img src="{{ t.photo_url }}" width="40" height="40" loading="lazy" decoding="async" alt="" class="h-10 w-10 rounded-full object-cover">{% endif %}
+          <span class="min-w-0 text-sm">
+            <span class="block font-semibold text-slate-900 dark:text-white">{{ t.name }}</span>
+            {% if t.byline %}<span class="block text-xs text-slate-600 dark:text-slate-400">{{ t.byline }}</span>{% endif %}
+            {% if t.item_title %}<span class="block text-xs text-slate-500 dark:text-slate-400">{% if t.item_url %}<a href="{{ t.item_url }}" class="underline-offset-2 hover:underline">{{ t.item_title }}</a>{% else %}{{ t.item_title }}{% endif %}</span>{% endif %}
+          </span>
+        </figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  {% if held_at %}
+  <div class="mt-8" data-held-at>
+    <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-400"><span data-i18n="trust.held_at">Workshops held at</span></h2>
+    <ul class="mt-3 flex flex-wrap gap-2">
+      {% for h in held_at %}
+      <li class="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm font-semibold text-slate-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">{{ h.name }}{% if h.city %}<span class="font-normal text-slate-500 dark:text-slate-400"> · {{ h.city }}</span>{% endif %}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+  {% if founder_video %}
+  <div class="mt-8 grid items-center gap-6 md:grid-cols-2" data-founder-video>
+    <div>
+      <h2 class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white"><span data-i18n="trust.founder">Meet the maker</span></h2>
+      <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">A short video on who we are and how we help students build real projects.</p>
+    </div>
+    <div class="relative aspect-video overflow-hidden rounded-2xl bg-slate-900" data-yt-facade data-embed="{{ founder_video.embed }}">
+      <button type="button" class="group absolute inset-0 h-full w-full" aria-label="Play video">
+        <img src="{{ founder_video.thumb }}" width="480" height="360" loading="lazy" decoding="async" alt="" class="h-full w-full object-cover opacity-90 group-hover:opacity-100">
+        <span class="absolute left-1/2 top-1/2 inline-flex h-14 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-2xl bg-red-600 text-2xl text-white shadow-lg group-hover:bg-red-700"><i class="fa-brands fa-youtube" aria-hidden="true"></i></span>
+      </button>
+      <noscript><a href="{{ founder_video.watch }}" class="absolute inset-x-0 bottom-0 bg-black/70 p-2 text-center text-sm text-white">Watch on YouTube</a></noscript>
+    </div>
+  </div>
+  <script>
+  (function () {
+    document.querySelectorAll('[data-yt-facade]').forEach(function (box) {
+      box.querySelector('button').addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = box.getAttribute('data-embed');
+        f.title = 'HandMadeProjects video';
+        f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
+        f.allowFullscreen = true;
+        f.className = 'absolute inset-0 h-full w-full';
+        box.innerHTML = '';
+        box.appendChild(f);
+      }, { once: true });
+    });
+  })();
+  </script>
+  {% endif %}
+</section>
+{% endif %}

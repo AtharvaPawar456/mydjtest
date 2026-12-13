@@ -437,3 +437,74 @@ class WorkshopProgramAdmin(admin.ModelAdmin):
 
     def has_delete_permission(self, request, obj=None):
         return False
+
+
+
+# --------------------------------------------------------------------------
+# Task 22 models
+# --------------------------------------------------------------------------
+from .models import (  # noqa: E402
+    Collection, GlossaryTerm, Guide, LearningPath, SiteAnnouncement, SiteSettings,
+    Testimonial, WorkshopSession,
+)
+
+
+@admin.register(Testimonial)
+class TestimonialAdmin(admin.ModelAdmin):
+    list_display = ("name", "institution", "city", "item_title", "audience", "is_published", "sort_order")
+    list_editable = ("is_published", "sort_order")
+    list_filter = ("audience", "is_published")
+    search_fields = ("name", "institution", "quote", "item_title")
+
+
+@admin.register(WorkshopSession)
+class WorkshopSessionAdmin(admin.ModelAdmin):
+    list_display = ("date", "display_title", "institution", "city", "is_public", "show_institution", "is_published")
+    list_editable = ("is_public", "show_institution", "is_published")
+    list_filter = ("is_public", "is_published", "workshop")
+    search_fields = ("institution", "city", "title")
+    date_hierarchy = "date"
+    autocomplete_fields = ()
+
+
+@admin.register(SiteAnnouncement)
+class SiteAnnouncementAdmin(admin.ModelAdmin):
+    list_display = ("text", "url", "is_active", "starts_on", "ends_on", "sort_order")
+    list_editable = ("is_active", "sort_order")
+
+
+@admin.register(SiteSettings)
+class SiteSettingsAdmin(admin.ModelAdmin):
+    list_display = ("__str__", "delivery_time", "support_days", "office_hours", "updated_at")
+
+    def has_add_permission(self, request):
+        return not SiteSettings.objects.exists()
+
+
+@admin.register(Guide)
+class GuideAdmin(admin.ModelAdmin):
+    list_display = ("title", "audience", "reading_minutes", "is_published", "sort_order", "updated_at")
+    list_editable = ("is_published", "sort_order")
+    prepopulated_fields = {"slug": ("title",)}
+    search_fields = ("title", "summary")
+
+
+@admin.register(GlossaryTerm)
+class GlossaryTermAdmin(admin.ModelAdmin):
+    list_display = ("term", "short")
+    prepopulated_fields = {"slug": ("term",)}
+    search_fields = ("term", "short")
+
+
+@admin.register(Collection)
+class CollectionAdmin(admin.ModelAdmin):
+    list_display = ("title", "kind", "category", "audience", "level", "branch", "is_published", "sort_order")
+    list_editable = ("is_published", "sort_order")
+    prepopulated_fields = {"slug": ("title",)}
+
+
+@admin.register(LearningPath)
+class LearningPathAdmin(admin.ModelAdmin):
+    list_display = ("title", "audience", "is_published", "sort_order")
+    list_editable = ("is_published", "sort_order")
+    prepopulated_fields = {"slug": ("title",)}

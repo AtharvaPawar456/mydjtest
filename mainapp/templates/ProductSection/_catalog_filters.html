@@ -1,0 +1,35 @@
+{% comment %}
+Task 22 catalog chip rows (PL-01 sort, PL-03 type, PL-04 technology, PL-05 kit/guide, AU-06 mini/major).
+Context: catalog_facets {"type","tech","offering","scale"} (items: slug,label,icon,count,active,url), sort_options [{slug,label,url,active}].
+Plain links; ajax-filters.js swaps the results in place for same-page links.
+{% endcomment %}
+{% load audience_tags %}
+<div class="mb-4 space-y-2" data-catalog-filters>
+  {% for key, title in catalog_rows %}
+  {% with items=catalog_facets|get_item:key %}
+  <div class="flex items-center gap-2 min-w-0" data-chip-row="{{ key }}">
+    <p class="w-20 shrink-0 text-[11px] font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500">{{ title }}</p>
+    <div class="flex min-w-0 gap-2 overflow-x-auto no-scrollbar pb-1" role="group" aria-label="{{ title }}">
+      {% for item in items %}{% if item.count or item.active %}
+      <a href="{{ item.url }}" data-filter-chip aria-pressed="{% if item.active %}true{% else %}false{% endif %}"
+         class="shrink-0 inline-flex min-h-[36px] items-center gap-1.5 rounded-full border px-3 text-xs font-semibold whitespace-nowrap transition {% if item.active %}border-brand-600 bg-brand-600 text-white hover:bg-brand-700 dark:border-brand-500 dark:bg-brand-500{% else %}border-slate-200 bg-white text-slate-700 hover:border-brand-300 hover:text-brand-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-brand-500{% endif %}">
+        {% if item.icon %}<i class="{{ item.icon }} text-[11px] opacity-80" aria-hidden="true"></i>{% endif %}{{ item.label }}
+        <span class="rounded-full px-1.5 py-0.5 text-[10px] font-bold {% if item.active %}bg-white/20 text-white{% else %}bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400{% endif %}">{{ item.count }}</span>
+      </a>
+      {% endif %}{% endfor %}
+    </div>
+  </div>
+  {% endwith %}
+  {% endfor %}
+  {% if sort_options %}
+  <div class="flex items-center gap-2 min-w-0" data-chip-row="sort">
+    <p class="w-20 shrink-0 text-[11px] font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500">Sort</p>
+    <div class="flex min-w-0 gap-2 overflow-x-auto no-scrollbar pb-1" role="group" aria-label="Sort">
+      {% for s in sort_options %}
+      <a href="{{ s.url }}" data-filter-chip data-sort="{{ s.slug }}" aria-current="{% if s.active %}true{% else %}false{% endif %}"
+         class="shrink-0 inline-flex min-h-[36px] items-center rounded-full border px-3 text-xs font-semibold whitespace-nowrap {% if s.active %}border-slate-900 bg-slate-900 text-white dark:border-white dark:bg-white dark:text-slate-900{% else %}border-slate-200 bg-white text-slate-700 hover:border-brand-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200{% endif %}">{{ s.label }}</a>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+</div>

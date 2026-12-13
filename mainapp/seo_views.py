@@ -143,6 +143,48 @@ def sitemap_xml(request):
         add(w.get_absolute_url(), "0.7", "monthly", last, images=[w.image] if w.image else None)
     # --- end Workshops -----------------------------------------------------
 
+    # --- Task 22: content, catalog and audience pages ----------------------
+    # Compare, shortlist, posters and /offline/ are noindex and stay out.
+    from .models import Collection, Guide, GlossaryTerm, LearningPath
+    from .views.content import CALCULATORS
+
+    for path, pri, freq in (
+        ("/project-titles-2026-27/", "0.8", "monthly"),
+        ("/model-craft/", "0.6", "monthly"),
+        ("/science-exhibition-guide/", "0.7", "monthly"),
+        ("/for-teachers/", "0.7", "monthly"),
+        ("/tools/", "0.6", "monthly"),
+        ("/project-report-templates/", "0.6", "monthly"),
+        ("/challenges/", "0.6", "monthly"),
+        ("/policies/", "0.4", "yearly"),
+    ):
+        add(path, pri, freq)
+    for calc in CALCULATORS:
+        add(f"/tools/{calc['slug']}/", "0.5", "yearly")
+
+    _guides = list(Guide.objects.filter(is_published=True).only("slug", "updated_at"))
+    if _guides:
+        add("/guides/", "0.7", "weekly")
+    for g in _guides:
+        add(g.get_absolute_url(), "0.6", "monthly", g.updated_at.date().isoformat() if g.updated_at else None)
+
+    if GlossaryTerm.objects.exists():
+        add("/glossary/", "0.5", "monthly")
+
+    # "year" collections 301 to /project-titles-2026-27/ (listed above).
+    _collections = list(Collection.objects.filter(is_published=True).exclude(kind="year").only("slug"))
+    if _collections:
+        add("/collections/", "0.7", "weekly")
+    for col in _collections:
+        add(col.get_absolute_url(), "0.7", "weekly")
+
+    _paths = list(LearningPath.objects.filter(is_published=True).only("slug"))
+    if _paths:
+        add("/learning-paths/", "0.6", "monthly")
+    for lp in _paths:
+        add(lp.get_absolute_url(), "0.5", "monthly")
+    # --- end Task 22 ---------------------------------------------------------
+
     PRODUCT_CAP = 2000
     total_products = count_products()
     _warn_if_truncated("Products (all categories)", total_products, PRODUCT_CAP)

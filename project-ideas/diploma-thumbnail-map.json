@@ -1,0 +1,642 @@
+[
+ {
+  "prompt": 1,
+  "category": "software",
+  "id": 30,
+  "name": "Keyword Research using Genai",
+  "source": "49f943f0-2d25-4b11-a464-8a41efa60d9e.webp",
+  "folder": "software/Keyword_Research_Using_Genai",
+  "file": "file_2.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/software/Keyword_Research_Using_Genai/file_2.jpg"
+ },
+ {
+  "prompt": 2,
+  "category": "software",
+  "id": 25,
+  "name": "Resume Parser : AI Project",
+  "source": "dcf5e5f6-d339-49b3-9193-989ecf31a1cf.webp",
+  "folder": "software/AIResume_Parser",
+  "file": "file_2.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/software/AIResume_Parser/file_2.jpg"
+ },
+ {
+  "prompt": 3,
+  "category": "software",
+  "id": 5,
+  "name": "Password Manager with Two-Factor Authentication",
+  "source": "ecf5ee38-8dbc-4db8-b8e7-d376fd4604c4.webp",
+  "folder": "software/Password_Manager_with_Two_Factor_Authentication",
+  "file": "file_5.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/software/Password_Manager_with_Two_Factor_Authentication/file_5.jpg"
+ },
+ {
+  "prompt": 4,
+  "category": "hardware",
+  "id": 81,
+  "name": "Smart Drip Irrigation Control System based on Soil Moisture and Weather Forecast",
+  "source": "e8055334-734d-45ca-bda3-f57a97bc53f5.webp",
+  "folder": "hardware/_81_Smart_Drip_Irrigation_Control_System_based_on_Soil_Moisture_and_Weather_Forecast",
+  "file": "file_1.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/hardware/_81_Smart_Drip_Irrigation_Control_System_based_on_Soil_Moisture_and_Weather_Forecast/file_1.jpg"
+ },
+ {
+  "prompt": 5,
+  "category": "hardware",
+  "id": 80,
+  "name": "Automated Poultry Farm Climate and Feed Monitoring System",
+  "source": "5cd8f074-ead4-4a39-b24d-a023b6fcaf41.webp",
+  "folder": "hardware/_80_Automated_Poultry_Farm_Climate_and_Feed_Monitoring_System",
+  "file": "file_1.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/hardware/_80_Automated_Poultry_Farm_Climate_and_Feed_Monitoring_System/file_1.jpg"
+ },
+ {
+  "prompt": 6,
+  "category": "hardware",
+  "id": 75,
+  "name": "Smart RFID-Based Attendance and Access Management System",
+  "source": "5cca7d8f-6d30-4ca4-8d19-2c2ffbddee2c.webp",
+  "folder": "hardware/_75_Smart_RFID_Based_Attendance_and_Access_Management_System",
+  "file": "file_1.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/hardware/_75_Smart_RFID_Based_Attendance_and_Access_Management_System/file_1.jpg"
+ },
+ {
+  "prompt": 7,
+  "category": "hardware",
+  "id": 73,
+  "name": "IoT-Based Noise Pollution Monitoring System",
+  "source": "2e92779f-e899-4f81-b527-0401ada6db1a.webp",
+  "folder": "hardware/_73_IoT_Based_Noise_Pollution_Monitoring_System",
+  "file": "file_1.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/hardware/_73_IoT_Based_Noise_Pollution_Monitoring_System/file_1.jpg"
+ },
+ {
+  "prompt": 8,
+  "category": "hardware",
+  "id": 72,
+  "name": "Automated Inventory Management System using RFID and IoT",
+  "source": "5626f7c4-91b4-4766-b720-90b06f1fdd08.webp",
+  "folder": "hardware/_72_Automated_Inventory_Management_System_using_RFID_and_IoT",
+  "file": "file_1.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/hardware/_72_Automated_Inventory_Management_System_using_RFID_and_IoT/file_1.jpg"
+ },
+ {
+  "prompt": 9,
+  "category": "hardware",
+  "id": 66,
+  "name": "Smart Water Consumption Monitoring System for Homes",
+  "source": "d72f98b2-c3c8-4cd5-94f5-163a14bd257c.webp",
+  "folder": "hardware/_66_Smart_Water_Consumption_Monitoring_System_for_Homes",
+  "file": "file_1.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/hardware/_66_Smart_Water_Consumption_Monitoring_System_for_Homes/file_1.jpg"
+ },
+ {
+  "prompt": 10,
+  "category": "hardware",
+  "id": 64,
+  "name": "Smart Kitchen Safety Monitoring and Automation System",
+  "source": "16bd0cdd-947e-479a-960d-8777e818368f.webp",
+  "folder": "hardware/_64_Smart_Kitchen_Safety_Monitoring_and_Automation_System",
+  "file": "file_1.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/hardware/_64_Smart_Kitchen_Safety_Monitoring_and_Automation_System/file_1.jpg"
+ },
+ {
+  "prompt": 11,
+  "category": "hardware",
+  "id": 61,
+  "name": "IoT-Based Smart Greenhouse Monitoring and Climate Control System",
+  "source": "e7ed7cec-6377-4cdf-be23-14a045bc470e.webp",
+  "folder": "hardware/_61_Iot-Based Smart Greenhouse Monitoring And Climate Control System",
+  "file": "file_8.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/hardware/_61_Iot-Based%20Smart%20Greenhouse%20Monitoring%20And%20Climate%20Control%20System/file_8.jpg"
+ },
+ {
+  "prompt": 12,
+  "category": "hardware",
+  "id": 55,
+  "name": "BLE-Controlled Smart Car Using ESP32",
+  "source": "efcde022-e737-49bd-a4bd-1f2da451eacc.webp",
+  "folder": "hardware/_55_BLE_Controlled_Smart_Car_Using_ESP32",
+  "file": "file_1.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/hardware/_55_BLE_Controlled_Smart_Car_Using_ESP32/file_1.jpg"
+ },
+ {
+  "prompt": 13,
+  "category": "hardware",
+  "id": 54,
+  "name": "LiFi Audio Transmission Mini System",
+  "source": "0758cdbd-b512-4e1d-97a8-47767a21f4f7.webp",
+  "folder": "hardware/_54_LiFi_Audio_Transmission_Mini_System",
+  "file": "file_1.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/hardware/_54_LiFi_Audio_Transmission_Mini_System/file_1.jpg"
+ },
+ {
+  "prompt": 14,
+  "category": "hardware",
+  "id": 53,
+  "name": "Mini Wireless Power Transfer Module",
+  "source": "3d6f539d-6280-420d-92c4-471851baa8d5.webp",
+  "folder": "hardware/_53_Mini_Wireless_Power_Transfer_Module",
+  "file": "file_1.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/hardware/_53_Mini_Wireless_Power_Transfer_Module/file_1.jpg"
+ },
+ {
+  "prompt": 15,
+  "category": "hardware",
+  "id": 52,
+  "name": "Smart Staircase Lighting System",
+  "source": "a342c6b6-decd-4a1f-af85-0eaa9275bd45.webp",
+  "folder": "hardware/_52_Smart_Staircase_Lighting_System",
+  "file": "file_1.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/hardware/_52_Smart_Staircase_Lighting_System/file_1.jpg"
+ },
+ {
+  "prompt": 16,
+  "category": "hardware",
+  "id": 51,
+  "name": "Smart Rain-Activated Car Wiper",
+  "source": "d86f6c25-bba8-4388-84e4-08585e43ce91.webp",
+  "folder": "hardware/_51_Smart_Rain_Activated_Car_Wiper",
+  "file": "file_1.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/hardware/_51_Smart_Rain_Activated_Car_Wiper/file_1.jpg"
+ },
+ {
+  "prompt": 17,
+  "category": "hardware",
+  "id": 50,
+  "name": "Smart Water Level Indicator Using Arduino",
+  "source": "9440d055-f225-4375-a735-57141fb06e63.webp",
+  "folder": "hardware/_50_Smart_Water_Level_Indicator_Using_Arduino",
+  "file": "file_1.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/hardware/_50_Smart_Water_Level_Indicator_Using_Arduino/file_1.jpg"
+ },
+ {
+  "prompt": 18,
+  "category": "hardware",
+  "id": 49,
+  "name": "Smart Touchless Water Dispenser",
+  "source": "97034197-4276-487c-a796-59c5049c3934.webp",
+  "folder": "hardware/_49_Smart_Touchless_Water_Dispenser",
+  "file": "file_1.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/hardware/_49_Smart_Touchless_Water_Dispenser/file_1.jpg"
+ },
+ {
+  "prompt": 19,
+  "category": "hardware",
+  "id": 48,
+  "name": "Smart Dual-Axis Solar Tracker System",
+  "source": "85e6e2ef-ad4e-4e90-997f-f80267a6c2ed.webp",
+  "folder": "hardware/_48_Smart Dual-Axis Solar Tracker System",
+  "file": "file_1.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/hardware/_48_Smart%20Dual-Axis%20Solar%20Tracker%20System/file_1.jpg"
+ },
+ {
+  "prompt": 20,
+  "category": "hardware",
+  "id": 47,
+  "name": "Smart 1-Axis Solar Tracker System",
+  "source": "92416933-6d83-4dad-9d93-3ac2b8c91955.webp",
+  "folder": "hardware/_47_Smart_1_Axis_Solar_Tracker_System",
+  "file": "file_1.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/hardware/_47_Smart_1_Axis_Solar_Tracker_System/file_1.jpg"
+ },
+ {
+  "prompt": 21,
+  "category": "hardware",
+  "id": 46,
+  "name": "Smart Automatic Street Light System",
+  "source": "74315770-08ec-479a-92a8-d470a9035306.webp",
+  "folder": "hardware/_46_Smart_Automatic_Street_Light_System",
+  "file": "file_1.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/hardware/_46_Smart_Automatic_Street_Light_System/file_1.jpg"
+ },
+ {
+  "prompt": 22,
+  "category": "hardware",
+  "id": 45,
+  "name": "Smart Plant Irrigation and Humidity Control System",
+  "source": "5c87f5a8-2f81-4450-b196-5689fbea02ed.webp",
+  "folder": "hardware/_45_Smart Plant Irrigation And Humidity Control System",
+  "file": "file_1.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/hardware/_45_Smart%20Plant%20Irrigation%20And%20Humidity%20Control%20System/file_1.jpg"
+ },
+ {
+  "prompt": 23,
+  "category": "hardware",
+  "id": 44,
+  "name": "Smart Gas Leakage Detector with Safety Alert System",
+  "source": "ef2b0f48-3377-4331-abf0-e9e3cc1245a3.webp",
+  "folder": "hardware/_44_Smart Gas Leakage Detector With Safety Alert System",
+  "file": "file_1.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/hardware/_44_Smart%20Gas%20Leakage%20Detector%20With%20Safety%20Alert%20System/file_1.jpg"
+ },
+ {
+  "prompt": 24,
+  "category": "hardware",
+  "id": 43,
+  "name": "Smart Waste Segregation Bin",
+  "source": "6487348f-9694-4d76-9475-807a6868b5f9.webp",
+  "folder": "hardware/_43_Smart_Waste_Segregation_Bin",
+  "file": "file_5.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/hardware/_43_Smart_Waste_Segregation_Bin/file_5.jpg"
+ },
+ {
+  "prompt": 25,
+  "category": "hardware",
+  "id": 42,
+  "name": "Smart Auto Door System Using Motion Detection",
+  "source": "1853c447-0ce8-4718-8126-cd48ed64a729.webp",
+  "folder": "hardware/_42_Smart_Auto_Door_System_Using_Motion_Detection",
+  "file": "file_6.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/hardware/_42_Smart_Auto_Door_System_Using_Motion_Detection/file_6.jpg"
+ },
+ {
+  "prompt": 26,
+  "category": "hardware",
+  "id": 41,
+  "name": "Automatic Rain-Sensing Cloth Shade System",
+  "source": "d9a83118-7bb9-4b56-8f83-b416757e99c7.webp",
+  "folder": "hardware/_41_Automatic_Rain_Sensing_Cloth_Shade_System",
+  "file": "file_9.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/hardware/_41_Automatic_Rain_Sensing_Cloth_Shade_System/file_9.jpg"
+ },
+ {
+  "prompt": 27,
+  "category": "hardware",
+  "id": 40,
+  "name": "Autonomous Mini Car for Ultrasonic Collision Avoidance",
+  "source": "970db209-02ba-43cf-8af7-e38ab58fc235.webp",
+  "folder": "hardware/_40_Autonomous_Mini_Car_for_Ultrasonic_Collision_Avoidance",
+  "file": "file_2.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/hardware/_40_Autonomous_Mini_Car_for_Ultrasonic_Collision_Avoidance/file_2.jpg"
+ },
+ {
+  "prompt": 28,
+  "category": "hardware",
+  "id": 39,
+  "name": "Smart IoT-Based Automated Pet Feeder with Real-Time Monitoring",
+  "source": "bdc5f163-a05e-4085-b841-f7bac6a4c3ce.webp",
+  "folder": "hardware/_39_Smart_Iot_Based_Automated_Pet_Feeder_With_Real_Time_Monitoring",
+  "file": "file_2.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/hardware/_39_Smart_Iot_Based_Automated_Pet_Feeder_With_Real_Time_Monitoring/file_2.jpg"
+ },
+ {
+  "prompt": 29,
+  "category": "hardware",
+  "id": 36,
+  "name": "Smart IoT-Enabled Bluetooth Car with Remote Monitoring",
+  "source": "29b777be-2e78-4e71-8bbc-a57dadb1a773.webp",
+  "folder": "hardware/_36_Smart_Iot_Enabled_Bluetooth_Car_With_Remote_Monitoring",
+  "file": "file_3.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/hardware/_36_Smart_Iot_Enabled_Bluetooth_Car_With_Remote_Monitoring/file_3.jpg"
+ },
+ {
+  "prompt": 30,
+  "category": "hardware",
+  "id": 35,
+  "name": "Smart IoT-Based Door Access and Monitoring System",
+  "source": "bedad6f4-c27c-4643-9330-b75141e2b6b8.webp",
+  "folder": "hardware/_35_Smart_Iot_Based_Door_Access_And_Monitoring_System",
+  "file": "file_2.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/hardware/_35_Smart_Iot_Based_Door_Access_And_Monitoring_System/file_2.jpg"
+ },
+ {
+  "prompt": 31,
+  "category": "hardware",
+  "id": 34,
+  "name": "Smart Biometric Door Access System with IoT Integration",
+  "source": "4faae236-49a7-45e4-be6a-58c498b071c3.webp",
+  "folder": "hardware/_34_Smart_Biometric_Door_Access_System_With_Iot_Integration",
+  "file": "file_2.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/hardware/_34_Smart_Biometric_Door_Access_System_With_Iot_Integration/file_2.jpg"
+ },
+ {
+  "prompt": 32,
+  "category": "hardware",
+  "id": 33,
+  "name": "iBin: IoT-Based Smart Waste Sorting and Monitoring System",
+  "source": "5106baa0-4e13-405d-a41d-5653515c048f.webp",
+  "folder": "hardware/_33_Ibin_Iot_Based_Smart_Waste_Sorting_And_Monitoring_System",
+  "file": "file_2.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/hardware/_33_Ibin_Iot_Based_Smart_Waste_Sorting_And_Monitoring_System/file_2.jpg"
+ },
+ {
+  "prompt": 33,
+  "category": "hardware",
+  "id": 22,
+  "name": "Smart Attendence System",
+  "source": "68ca59fd-e9cd-46f7-8416-08d0665a65fc.webp",
+  "folder": "hardware/_22_Smart_Attendence_System",
+  "file": "file_5.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/hardware/_22_Smart_Attendence_System/file_5.jpg"
+ },
+ {
+  "prompt": 34,
+  "category": "hardware",
+  "id": 20,
+  "name": "Smart Irrigation System",
+  "source": "11a73bec-f38d-46b4-9509-27dc7658dd9c.webp",
+  "folder": "hardware/_20_Smart_Irrigation_System",
+  "file": "file_2.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/hardware/_20_Smart_Irrigation_System/file_2.jpg"
+ },
+ {
+  "prompt": 35,
+  "category": "hardware",
+  "id": 19,
+  "name": "Radar System",
+  "source": "8a2b8507-487c-4639-833e-abab31baef8b.webp",
+  "folder": "hardware/_19_Radar_System",
+  "file": "file_4.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/hardware/_19_Radar_System/file_4.jpg"
+ },
+ {
+  "prompt": 36,
+  "category": "hardware",
+  "id": 18,
+  "name": "Smart Home Controlling System",
+  "source": "6f7a2158-80c9-4915-be7e-54795ab04344.webp",
+  "folder": "hardware/_18_Smart_Home_Controlling_System",
+  "file": "file_2.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/hardware/_18_Smart_Home_Controlling_System/file_2.jpg"
+ },
+ {
+  "prompt": 37,
+  "category": "hardware",
+  "id": 17,
+  "name": "Weather Station",
+  "source": "587c36ee-edcb-40e6-a730-f27975b7d91d.webp",
+  "folder": "hardware/_17_Weather_Station",
+  "file": "file_4.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/hardware/_17_Weather_Station/file_4.jpg"
+ },
+ {
+  "prompt": 38,
+  "category": "hardware",
+  "id": 16,
+  "name": "EBike Speed Controller System",
+  "source": "d0e3ce66-e62b-449d-ba57-ac0f4f6db1f3.webp",
+  "folder": "hardware/_16_EBike_Speed_Controller_System",
+  "file": "file_5.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/hardware/_16_EBike_Speed_Controller_System/file_5.jpg"
+ },
+ {
+  "prompt": 39,
+  "category": "hardware",
+  "id": 12,
+  "name": "IoT Interactive Aquarium",
+  "source": "7410b05e-8913-4e94-9977-e3cb9e64d405.webp",
+  "folder": "hardware/_12_Iot_Interactive_Aquarium",
+  "file": "file_2.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/hardware/_12_Iot_Interactive_Aquarium/file_2.jpg"
+ },
+ {
+  "prompt": 40,
+  "category": "hardware",
+  "id": 11,
+  "name": "MIT Transform Smart Desk",
+  "source": "bf1b10a3-dd63-4624-af1d-b2c5222d00ec.webp",
+  "folder": "hardware/_11_MIT_Transform_Smart_Desk",
+  "file": "file_3.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/hardware/_11_MIT_Transform_Smart_Desk/file_3.jpg"
+ },
+ {
+  "prompt": 41,
+  "category": "hardware",
+  "id": 2,
+  "name": "Anti-theft Flooring System",
+  "source": "c2e0581f-136d-4850-bd89-7754926e3fef.webp",
+  "folder": "hardware/_2_Anti_theft_Flooring_Sys",
+  "file": "file_2.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/hardware/_2_Anti_theft_Flooring_Sys/file_2.jpg"
+ },
+ {
+  "prompt": 42,
+  "category": "electrical",
+  "id": 48,
+  "name": "Energy-Efficient Street Lighting",
+  "source": "dd92f784-2344-47f5-a4f2-9913924971e2.webp",
+  "folder": "electrical/_48_Energy_Efficient_Street_Lighting",
+  "file": "file_1.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/electrical/_48_Energy_Efficient_Street_Lighting/file_1.jpg"
+ },
+ {
+  "prompt": 43,
+  "category": "electrical",
+  "id": 47,
+  "name": "PWM vs MPPT Charge Controller Comparison",
+  "source": "4173650b-7a28-4962-8388-0ccbce202660.webp",
+  "folder": "electrical/_47_PWM_vs_MPPT_Charge_Controller_Comparison",
+  "file": "file_1.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/electrical/_47_PWM_vs_MPPT_Charge_Controller_Comparison/file_1.jpg"
+ },
+ {
+  "prompt": 44,
+  "category": "electrical",
+  "id": 37,
+  "name": "Solar Data Logger with Arduino",
+  "source": "cde9e089-5ea8-40b2-93f9-1779c65ff296.webp",
+  "folder": "electrical/_37_Solar_Data_Logger_with_Arduino",
+  "file": "file_1.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/electrical/_37_Solar_Data_Logger_with_Arduino/file_1.jpg"
+ },
+ {
+  "prompt": 45,
+  "category": "electrical",
+  "id": 17,
+  "name": "ZVS Royer Wireless Power Transmitter",
+  "source": "45652a7c-fce7-4282-b822-a5699df82cb5.webp",
+  "folder": "electrical/_17_ZVS_Royer_Wireless_Power_Transmitter",
+  "file": "file_1.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/electrical/_17_ZVS_Royer_Wireless_Power_Transmitter/file_1.jpg"
+ },
+ {
+  "prompt": 46,
+  "category": "electrical",
+  "id": 16,
+  "name": "DIY Qi Wireless Charging Pad",
+  "source": "6317780e-1f78-43a3-9435-dbfb6bc8f8e6.webp",
+  "folder": "electrical/_16_DIY_Qi_Wireless_Charging_Pad",
+  "file": "file_1.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/electrical/_16_DIY_Qi_Wireless_Charging_Pad/file_1.jpg"
+ },
+ {
+  "prompt": 47,
+  "category": "electrical",
+  "id": 5,
+  "name": "Automatic Solar Tracker",
+  "source": "971ace21-76db-4337-848c-bd1a8e760222.webp",
+  "folder": "electrical/_5_Automatic_Solar_Tracker",
+  "file": "file_1.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/electrical/_5_Automatic_Solar_Tracker/file_1.jpg"
+ },
+ {
+  "prompt": 48,
+  "category": "electrical",
+  "id": 2,
+  "name": "PZEM-004T MQTT Energy Meter with SMS Alerts",
+  "source": "e770e41a-953f-4ed8-bd0e-9e110fffe18d.webp",
+  "folder": "electrical/_2_PZEM_004T_MQTT_Energy_Meter_with_SMS_Alerts",
+  "file": "file_1.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/electrical/_2_PZEM_004T_MQTT_Energy_Meter_with_SMS_Alerts/file_1.jpg"
+ },
+ {
+  "prompt": 49,
+  "category": "electrical",
+  "id": 1,
+  "name": "IoT Smart Energy Meter with ESP32 and Blynk",
+  "source": "3ab82203-38cc-46dc-812a-9bc0c0e18de6.webp",
+  "folder": "electrical/_1_IoT_Smart_Energy_Meter_with_ESP32_and_Blynk",
+  "file": "file_1.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/electrical/_1_IoT_Smart_Energy_Meter_with_ESP32_and_Blynk/file_1.jpg"
+ },
+ {
+  "prompt": 50,
+  "category": "mechanical",
+  "id": 20,
+  "name": "Automatic Pipe Cutting Machine",
+  "source": "80d1a7b1-8858-4544-8c1b-4254e299a8b5.webp",
+  "folder": "mechanical/_20_Automatic_Pipe_Cutting_Machine",
+  "file": "file_1.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/mechanical/_20_Automatic_Pipe_Cutting_Machine/file_1.jpg"
+ },
+ {
+  "prompt": 51,
+  "category": "mechanical",
+  "id": 17,
+  "name": "Automatic Pneumatic Hacksaw Machine",
+  "source": "864939cc-0d21-482e-b61a-3980e8831931.webp",
+  "folder": "mechanical/_17_Automatic_Pneumatic_Hacksaw_Machine",
+  "file": "file_1.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/mechanical/_17_Automatic_Pneumatic_Hacksaw_Machine/file_1.jpg"
+ },
+ {
+  "prompt": 52,
+  "category": "mechanical",
+  "id": 15,
+  "name": "Mini Belt Conveyor with Loading Mechanism",
+  "source": "42acc3e6-3a95-4c45-8520-af575ba17c87.webp",
+  "folder": "mechanical/_15_Mini_Belt_Conveyor_with_Loading_Mechanism",
+  "file": "file_1.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/mechanical/_15_Mini_Belt_Conveyor_with_Loading_Mechanism/file_1.jpg"
+ },
+ {
+  "prompt": 53,
+  "category": "mechanical",
+  "id": 13,
+  "name": "Automatic Floor Cleaning Machine",
+  "source": "771da19c-97bf-432e-96a8-69f041ab7bfa.webp",
+  "folder": "mechanical/_13_Automatic_Floor_Cleaning_Machine",
+  "file": "file_1.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/mechanical/_13_Automatic_Floor_Cleaning_Machine/file_1.jpg"
+ },
+ {
+  "prompt": 54,
+  "category": "mechanical",
+  "id": 12,
+  "name": "Mini Hydraulic Press",
+  "source": "29d81a89-f171-4db3-a406-d51de2490c4f.webp",
+  "folder": "mechanical/_12_Mini_Hydraulic_Press",
+  "file": "file_1.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/mechanical/_12_Mini_Hydraulic_Press/file_1.jpg"
+ },
+ {
+  "prompt": 55,
+  "category": "mechanical",
+  "id": 11,
+  "name": "Automatic Sand Sieving Machine",
+  "source": "28f51728-139d-4ac9-9bbb-d46ceb3f8809.webp",
+  "folder": "mechanical/_11_Automatic_Sand_Sieving_Machine",
+  "file": "file_1.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/mechanical/_11_Automatic_Sand_Sieving_Machine/file_1.jpg"
+ },
+ {
+  "prompt": 56,
+  "category": "mechanical",
+  "id": 10,
+  "name": "Plastic Bottle Crushing Machine",
+  "source": "cd3f3df0-53c5-4188-8a67-c39e04648b08.webp",
+  "folder": "mechanical/_10_Plastic_Bottle_Crushing_Machine",
+  "file": "file_1.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/mechanical/_10_Plastic_Bottle_Crushing_Machine/file_1.jpg"
+ },
+ {
+  "prompt": 57,
+  "category": "mechanical",
+  "id": 8,
+  "name": "Pedal Operated Water Pump",
+  "source": "caae884d-299e-4bfc-9aca-ddb7635329d8.webp",
+  "folder": "mechanical/_8_Pedal_Operated_Water_Pump",
+  "file": "file_1.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/mechanical/_8_Pedal_Operated_Water_Pump/file_1.jpg"
+ },
+ {
+  "prompt": 58,
+  "category": "mechanical",
+  "id": 7,
+  "name": "Portable Manual Sheet Metal Bending Machine",
+  "source": "e2713247-593d-4762-ac0b-85adb0824d3e.webp",
+  "folder": "mechanical/_7_Portable_Manual_Sheet_Metal_Bending_Machine",
+  "file": "file_1.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/mechanical/_7_Portable_Manual_Sheet_Metal_Bending_Machine/file_1.jpg"
+ },
+ {
+  "prompt": 59,
+  "category": "mechanical",
+  "id": 6,
+  "name": "Automatic Conveyor Sorting System",
+  "source": "a8774f5a-f780-4407-bd3e-a96bc48e957c.webp",
+  "folder": "mechanical/_6_Automatic_Conveyor_Sorting_System",
+  "file": "file_1.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/mechanical/_6_Automatic_Conveyor_Sorting_System/file_1.jpg"
+ },
+ {
+  "prompt": 60,
+  "category": "mechanical",
+  "id": 5,
+  "name": "Gearless Power Transmission Using Elbow Mechanism",
+  "source": "73e3f7fb-4405-4303-9657-5787ec82a492.webp",
+  "folder": "mechanical/_5_Gearless_Power_Transmission_Using_Elbow_Mechanism",
+  "file": "file_1.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/mechanical/_5_Gearless_Power_Transmission_Using_Elbow_Mechanism/file_1.jpg"
+ },
+ {
+  "prompt": 61,
+  "category": "mechanical",
+  "id": 3,
+  "name": "Multi-Purpose Agricultural Seeder Machine",
+  "source": "48c4558e-8b06-41ae-91e9-4e0cc0d6a12b.webp",
+  "folder": "mechanical/_3_Multi_Purpose_Agricultural_Seeder_Machine",
+  "file": "file_1.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/mechanical/_3_Multi_Purpose_Agricultural_Seeder_Machine/file_1.jpg"
+ },
+ {
+  "prompt": 62,
+  "category": "mechanical",
+  "id": 2,
+  "name": "Automatic Pneumatic Can Crusher",
+  "source": "f9629b18-8f78-4433-a50d-96c3f40b4628.webp",
+  "folder": "mechanical/_2_Automatic_Pneumatic_Can_Crusher",
+  "file": "file_1.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/mechanical/_2_Automatic_Pneumatic_Can_Crusher/file_1.jpg"
+ },
+ {
+  "prompt": 63,
+  "category": "mechanical",
+  "id": 1,
+  "name": "Smart Solar-Powered Grass Cutting Machine",
+  "source": "1708b9f4-0dbb-4deb-b856-2544acfbc516.webp",
+  "folder": "mechanical/_1_Smart_Solar_Powered_Grass_Cutting_Machine",
+  "file": "file_1.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/mechanical/_1_Smart_Solar_Powered_Grass_Cutting_Machine/file_1.jpg"
+ },
+ {
+  "prompt": 64,
+  "category": "simulation",
+  "id": 56,
+  "name": "Automated Parking Gate Controller",
+  "source": "6db7bae5-20f7-49d3-927e-f09c726b703e.webp",
+  "folder": "simulation/_56_Automated_Parking_Gate_Controller",
+  "file": "file_1.jpg",
+  "url": "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/project_data/simulation/_56_Automated_Parking_Gate_Controller/file_1.jpg"
+ }
+]

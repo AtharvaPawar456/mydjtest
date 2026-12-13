@@ -1,0 +1,25 @@
+{% comment %}Task 22 HM-03 "Featured this month" (admin featured=True). Hidden when empty.{% endcomment %}
+{% load image_tags %}
+{% if featured_items %}
+<section id="featured-this-month" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10" aria-labelledby="featuredTitle" data-featured-month>
+  <h2 id="featuredTitle" class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white"><span data-i18n="featured.title">Featured this month</span></h2>
+  <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {% for f in featured_items %}
+    <a href="{{ f.url }}" class="group flex overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:border-brand-300 hover:shadow-md motion-reduce:transition-none dark:border-slate-800 dark:bg-slate-900 dark:hover:border-brand-500">
+      <span class="relative block aspect-square w-28 shrink-0 overflow-hidden bg-slate-100 dark:bg-slate-800">
+        {% if f.static_image %}
+        <img src="{{ f.static_image.src_sm }}" width="112" height="112" loading="lazy" decoding="async" alt="" class="h-full w-full object-cover">
+        {% elif f.image %}
+        <img src="{{ f.image|img:240 }}" width="112" height="112" loading="lazy" decoding="async" alt="" onerror="{{ f.image|img_fallback }}" class="h-full w-full object-cover">
+        {% endif %}
+      </span>
+      <span class="flex min-w-0 flex-col justify-center p-4">
+        <span class="text-[11px] font-semibold uppercase tracking-wide text-brand-700 dark:text-brand-300">{{ f.kind }} · {{ f.meta }}</span>
+        <span class="mt-1 line-clamp-2 font-bold leading-snug text-slate-900 group-hover:text-brand-700 dark:text-white dark:group-hover:text-brand-300">{{ f.title }}</span>
+        {% if f.badge %}<span class="mt-1 text-xs text-slate-600 dark:text-slate-400">{{ f.badge }}</span>{% endif %}
+      </span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}

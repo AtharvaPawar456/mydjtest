@@ -12,6 +12,7 @@
       if (saved === 'dark' || (!saved && prefersDark)) {
         document.documentElement.classList.add('dark');
       }
+      try { var lang = localStorage.getItem('hmp-lang'); if (lang) document.documentElement.lang = lang; } catch (e) {}
     })();
   </script>
   <meta charset="UTF-8">
@@ -71,9 +72,9 @@
   <link rel="preload" href="{% static 'mainapp/fonts/inter-latin-var.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{% asset 'mainapp/css/site.css' %}">
   {# Font Awesome is icons only — load it without blocking first paint. #}
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+  {# Font Awesome: self-hosted subset of only the icons we use (tools/build_icons.py, Task 22 PF-03). #}
+  <link rel="stylesheet" href="{% asset 'mainapp/css/fa-subset.css' %}" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="{% static 'mainapp/css/fa-subset.css' %}"></noscript>
 
   <script src="https://analytics.ahrefs.com/analytics.js" data-key="AgI+KjomtJ0Kk5bZO9c3/g" async></script>
 
@@ -147,6 +148,13 @@
       background-color: #0f172a;
       border-color: #334155;
     }
+    /* Task 22 shell: skip link, footer links, room for the mobile bottom bar */
+    .hmp-flink { border-radius: .25rem; }
+    .hmp-flink:hover { color: #fff; }
+    .hmp-flink:focus-visible { outline: 2px solid #a5b4fc; outline-offset: 2px; color: #fff; }
+    @media (max-width: 767.98px) {
+      body { padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px)); }
+    }
     html.dark input::placeholder,
     html.dark textarea::placeholder {
       color: #94a3b8;
@@ -156,14 +164,11 @@
 </head>
 
 <body class="bg-slate-50 text-slate-800 font-sans antialiased dark:bg-slate-950 dark:text-slate-200">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-brand-700 focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-brand-500 dark:focus:bg-slate-900 dark:focus:text-brand-300" data-i18n="skip">Skip to content</a>
   <div id="app">
-    {% block promo_bar %}
-    <div class="bg-brand-700 text-white text-center text-sm py-2 px-4">
-      Final-year ready kits · Free project ideas ·
-      <a href="{% url 'productlist' %}" class="underline font-medium">Browse catalog →</a>
-    </div>
-    {% endblock %}
+    {% block promo_bar %}{% include "systemsetup/_shell_announce.html" %}{% endblock %}
 
+    {% popular_searches as popular %}
     <header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-slate-200 dark:bg-slate-950/90 dark:border-slate-800">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         <a href="{% url 'welcome' %}" class="flex items-center gap-2 shrink-0">
@@ -177,65 +182,75 @@
           <span class="font-bold text-lg text-slate-900 dark:text-white tracking-tight">HandMade<span class="text-brand-600 dark:text-brand-400">Projects</span></span>
         </a>
 
-        <form action="{% url 'global_search' %}" method="get" class="hidden md:flex flex-1 max-w-xl mx-6">
+        <form action="{% url 'global_search' %}" method="get" class="hidden md:flex flex-1 max-w-xl mx-6" role="search">
           <label class="relative w-full">
-            <span class="sr-only">Search the site</span>
-            <input type="search" name="q" value="{{ request.GET.q|default:'' }}" placeholder="Search projects, interns, shops, team…"
+            <span class="sr-only" data-i18n="search.label">Search the site</span>
+            <input type="search" name="q" value="{{ request.GET.q|default:'' }}" placeholder="Search projects, workshops, guides…"
+              data-i18n-placeholder="search.ph" data-suggest="{% url 'search_suggest' %}" data-popular="{% for t in popular %}{{ t.label }}{% if not forloop.last %}|{% endif %}{% endfor %}"
               class="w-full rounded-full border border-slate-200 bg-slate-50 py-2.5 pl-11 pr-4 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:focus:bg-slate-900 dark:placeholder-slate-400" />
             <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400 dark:text-slate-500 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
           </label>
         </form>
 
         <nav class="hidden lg:flex items-center gap-1 text-sm font-medium text-slate-600 dark:text-slate-300">
-          <a href="{% url 'welcome' %}" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-brand-700 dark:hover:text-brand-300 dark:hover:bg-slate-800 {% nav_active 'welcome' %}">Home</a>
+          <a href="{% url 'welcome' %}" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-brand-700 dark:hover:text-brand-300 dark:hover:bg-slate-800 {% nav_active 'welcome' %}" data-i18n="nav.home">Home</a>
           {% include "systemsetup/_projects_mega_menu.html" with variant="desktop" %}
-          <a href="{% url 'workshop_list' %}" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-brand-700 dark:hover:text-brand-300 dark:hover:bg-slate-800 {% nav_active 'workshop_list' 'workshop_detail' %}">Workshops</a>
-          <a href="{% url 'viewallshop' %}" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-brand-700 dark:hover:text-brand-300 dark:hover:bg-slate-800 {% nav_active 'viewallshop' 'viewshop' %}">Shops</a>
-          <a href="{% url 'internship_listing' %}" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-brand-700 dark:hover:text-brand-300 dark:hover:bg-slate-800 {% nav_active 'internship_listing' 'intern_profile' 'internship_opportunities' %}">Internships</a>
-          <a href="{% url 'our_team' %}" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-brand-700 dark:hover:text-brand-300 dark:hover:bg-slate-800 {% nav_active 'our_team' 'team_member_profile' %}">Team</a>
-          <a href="{% url 'gallery' %}" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-brand-700 dark:hover:text-brand-300 dark:hover:bg-slate-800 {% nav_active 'gallery' %}">Gallery</a>
+          <a href="{% url 'workshop_list' %}" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-brand-700 dark:hover:text-brand-300 dark:hover:bg-slate-800 {% nav_active 'workshop_list' 'workshop_detail' %}" data-i18n="nav.workshops">Workshops</a>
+          <a href="{% url 'viewallshop' %}" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-brand-700 dark:hover:text-brand-300 dark:hover:bg-slate-800 {% nav_active 'viewallshop' 'viewshop' %}" data-i18n="nav.shops">Shops</a>
+          <a href="{% url 'internship_listing' %}" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-brand-700 dark:hover:text-brand-300 dark:hover:bg-slate-800 {% nav_active 'internship_listing' 'intern_profile' 'internship_opportunities' %}" data-i18n="nav.internships">Internships</a>
+          <a href="{% url 'our_team' %}" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-brand-700 dark:hover:text-brand-300 dark:hover:bg-slate-800 {% nav_active 'our_team' 'team_member_profile' %}" data-i18n="nav.team">Team</a>
+          <a href="{% url 'gallery' %}" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-brand-700 dark:hover:text-brand-300 dark:hover:bg-slate-800 {% nav_active 'gallery' %}" data-i18n="nav.gallery">Gallery</a>
           {% if is_site_admin %}
           <a href="{% url 'addproduct' %}" class="px-3 py-2 rounded-lg hover:bg-emerald-50 text-emerald-700 dark:text-emerald-300 dark:hover:bg-emerald-900/30">Add product</a>
           {% endif %}
         </nav>
 
         <div class="flex items-center gap-2">
-          <button type="button" id="themeToggleBtn" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300" aria-label="Toggle dark mode">
+          {% include "systemsetup/_shell_lang_toggle.html" with extra_class="hidden sm:inline-flex" %}
+          <button type="button" id="themeToggleBtn" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500" aria-label="Toggle dark mode" data-i18n-aria="theme.toggle">
             <svg id="themeIconSun" class="h-5 w-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
             <svg id="themeIconMoon" class="h-5 w-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 1020.354 15.354z"/></svg>
           </button>
           {% if user.is_authenticated %}
             <span class="hidden sm:inline-flex text-sm font-medium text-slate-600 dark:text-slate-300 px-3 py-2">{{ user.username }}</span>
-            <a href="{% url 'logout' %}" class="inline-flex items-center rounded-full border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-sm font-semibold px-4 py-2 hover:border-brand-300 dark:hover:border-brand-500 hover:text-brand-700 dark:hover:text-brand-300 transition">Log out</a>
+            <a href="{% url 'logout' %}" class="inline-flex items-center rounded-full border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-sm font-semibold px-4 py-2 hover:border-brand-300 dark:hover:border-brand-500 hover:text-brand-700 dark:hover:text-brand-300 transition" data-i18n="nav.logout">Log out</a>
           {% endif %}
-          <button type="button" id="menuBtn" class="lg:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-700" aria-label="Open menu" aria-expanded="false">
+          <button type="button" id="menuBtn" class="lg:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500" aria-label="Open menu" data-i18n-aria="menu.open" aria-expanded="false">
             <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
           </button>
         </div>
       </div>
 
       <div id="mobileNav" class="hidden lg:hidden border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-3 space-y-1 text-slate-700 dark:text-slate-200">
-        <form action="{% url 'global_search' %}" method="get" class="pb-2 md:hidden">
-          <input type="search" name="q" value="{{ request.GET.q|default:'' }}" placeholder="Search projects, interns, shops…"
+        <form action="{% url 'global_search' %}" method="get" class="pb-2 md:hidden" role="search">
+          <div class="relative">
+          <label for="mobileSearchInput" class="sr-only" data-i18n="search.label">Search the site</label>
+          <input type="search" id="mobileSearchInput" name="q" value="{{ request.GET.q|default:'' }}" placeholder="Search projects, workshops, guides…"
+            data-i18n-placeholder="search.ph" data-suggest="{% url 'search_suggest' %}" data-popular="{% for t in popular %}{{ t.label }}{% if not forloop.last %}|{% endif %}{% endfor %}"
             class="w-full rounded-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 dark:text-slate-100 py-2.5 px-4 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+          </div>
         </form>
-        <a href="{% url 'welcome' %}" class="block py-2 text-sm font-medium {% nav_active 'welcome' %}">Home</a>
+        <div class="flex items-center justify-between py-2 sm:hidden">
+          <span class="text-xs font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500" data-i18n="lang.label">Language</span>
+          {% include "systemsetup/_shell_lang_toggle.html" %}
+        </div>
+        <a href="{% url 'welcome' %}" class="block py-2 text-sm font-medium {% nav_active 'welcome' %}" data-i18n="nav.home">Home</a>
         {% include "systemsetup/_projects_mega_menu.html" with variant="mobile" %}
-        <a href="{% url 'workshop_list' %}" class="block py-2 text-sm font-medium {% nav_active 'workshop_list' 'workshop_detail' %}">Workshops</a>
-        <a href="{% url 'productlist' %}" class="block py-2 text-sm font-medium {% nav_active 'productlist' 'productinfo' %}">All products</a>
-        <a href="{% url 'viewallshop' %}" class="block py-2 text-sm font-medium {% nav_active 'viewallshop' 'viewshop' %}">Shops</a>
-        <a href="{% url 'internship_listing' %}" class="block py-2 text-sm font-medium {% nav_active 'internship_listing' 'intern_profile' 'internship_opportunities' %}">Internships</a>
-        <a href="{% url 'our_team' %}" class="block py-2 text-sm font-medium {% nav_active 'our_team' 'team_member_profile' %}">Team</a>
-        <a href="{% url 'gallery' %}" class="block py-2 text-sm font-medium {% nav_active 'gallery' %}">Gallery</a>
-        <a href="{% url 'aboutus' %}" class="block py-2 text-sm font-medium {% nav_active 'aboutus' %}">About</a>
-        <a href="{% url 'contactus' %}" class="block py-2 text-sm font-medium {% nav_active 'contactus' %}">Contact</a>
+        <a href="{% url 'workshop_list' %}" class="block py-2 text-sm font-medium {% nav_active 'workshop_list' 'workshop_detail' %}" data-i18n="nav.workshops">Workshops</a>
+        <a href="{% url 'productlist' %}" class="block py-2 text-sm font-medium {% nav_active 'productlist' 'productinfo' %}" data-i18n="nav.all_products">All products</a>
+        <a href="{% url 'viewallshop' %}" class="block py-2 text-sm font-medium {% nav_active 'viewallshop' 'viewshop' %}" data-i18n="nav.shops">Shops</a>
+        <a href="{% url 'internship_listing' %}" class="block py-2 text-sm font-medium {% nav_active 'internship_listing' 'intern_profile' 'internship_opportunities' %}" data-i18n="nav.internships">Internships</a>
+        <a href="{% url 'our_team' %}" class="block py-2 text-sm font-medium {% nav_active 'our_team' 'team_member_profile' %}" data-i18n="nav.team">Team</a>
+        <a href="{% url 'gallery' %}" class="block py-2 text-sm font-medium {% nav_active 'gallery' %}" data-i18n="nav.gallery">Gallery</a>
+        <a href="{% url 'aboutus' %}" class="block py-2 text-sm font-medium {% nav_active 'aboutus' %}" data-i18n="nav.about">About</a>
+        <a href="{% url 'contactus' %}" class="block py-2 text-sm font-medium {% nav_active 'contactus' %}" data-i18n="nav.contact">Contact</a>
         {% if is_site_admin %}
         <a href="{% url 'addproduct' %}" class="block py-2 text-sm font-medium text-emerald-700 dark:text-emerald-300">Add product</a>
         {% endif %}
         <div class="border-t border-slate-100 dark:border-slate-800 pt-2 mt-2">
           {% if user.is_authenticated %}
             <span class="block py-2 text-sm font-medium text-slate-600 dark:text-slate-300">{{ user.username }}</span>
-            <a href="{% url 'logout' %}" class="block py-2 text-sm font-medium text-red-600 dark:text-red-400">Log out</a>
+            <a href="{% url 'logout' %}" class="block py-2 text-sm font-medium text-red-600 dark:text-red-400" data-i18n="nav.logout">Log out</a>
           {% endif %}
         </div>
       </div>
@@ -254,7 +269,7 @@
     </div>
     {% endif %}
 
-    <main class="{% block main_class %}flex-1{% endblock %}">
+    <main id="main" tabindex="-1" class="{% block main_class %}flex-1{% endblock %} focus:outline-none">
       {% block content_wrapper %}
       <div class="{% block content_container_class %}max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-8{% endblock %}">
         {% block content %}{% endblock %}
@@ -262,94 +277,66 @@
       {% endblock %}
     </main>
 
-    <footer class="bg-slate-900 text-slate-300 py-12 mt-auto">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
-        <div>
-          <p class="text-white font-bold text-lg">HandMadeProjects</p>
-          <p class="mt-2 text-slate-400">Engineering, IoT, AI &amp; maker project kits for students.</p>
-          <p class="mt-3 text-slate-500 text-xs">© 2022–{% now "Y" %}. All rights reserved.</p>
-        </div>
-        <div>
-          <p class="text-white font-semibold mb-3">Catalog</p>
-          <ul class="space-y-2">
-            <li><a href="{% url 'college_hub' %}" class="hover:text-white">College projects</a></li>
-            <li><a href="{% url 'school_hub' %}" class="hover:text-white">School projects</a></li>
-            <li><a href="{% url 'workshop_list' %}" class="hover:text-white">Workshops</a></li>
-            <li><a href="/productlist/?productcat=software" class="hover:text-white">Software</a></li>
-            <li><a href="/productlist/?productcat=hardware" class="hover:text-white">Hardware</a></li>
-            <li><a href="{% url 'gallery' %}" class="hover:text-white">Gallery</a></li>
-          </ul>
-        </div>
-        <div>
-          <p class="text-white font-semibold mb-3">Company</p>
-          <ul class="space-y-2">
-            <li><a href="{% url 'aboutus' %}" class="hover:text-white">About</a></li>
-            <li><a href="{% url 'our_team' %}" class="hover:text-white">Team</a></li>
-            <li><a href="{% url 'internship_listing' %}" class="hover:text-white">Internships</a></li>
-            <li><a href="{% url 'viewallshop' %}" class="hover:text-white">Shops</a></li>
-            <li><a href="{% url 'contactus' %}" class="hover:text-white">Contact</a></li>
-            <li><a href="{% url 'privacy_policy' %}" class="hover:text-white">Privacy Policy</a></li>
-            <li><a href="{% url 'terms_of_service' %}" class="hover:text-white">Terms of Service</a></li>
-          </ul>
-        </div>
-        <div>
-          <p class="text-white font-semibold mb-3">Contact</p>
-          <p class="font-medium text-slate-200">Mr. Atharva Pawar (Founder)</p>
-          <p class="text-slate-400 dark:text-slate-500">
-            <a href="tel:{{ contact_phone_tel }}" class="hover:text-white">{{ contact_phone_display }}</a>
-            ·
-            <a href="{{ contact_whatsapp_url }}" target="_blank" rel="noopener" class="hover:text-white">WhatsApp</a>
-          </p>
-          <p class="text-slate-400 dark:text-slate-500 mt-1">
-            <a href="tel:{{ contact_phone_alt_tel }}" class="hover:text-white">{{ contact_phone_alt_display }}</a>
-            ·
-            <a href="{{ contact_whatsapp_alt_url }}" target="_blank" rel="noopener" class="hover:text-white">WhatsApp</a>
-            <span class="text-slate-500 dark:text-slate-400 text-xs">(alt)</span>
-          </p>
-          <p class="mt-2 font-medium text-slate-200">Mr. Sahil Baikar (Co-Founder)</p>
-          <p class="text-slate-400 dark:text-slate-500 text-xs">Master's in SoC Design</p>
-          <p class="mt-3 text-slate-400 dark:text-slate-500 text-xs">handmadeprojects2022@gmail.com</p>
-        </div>
-      </div>
-    </footer>
+    {% include "systemsetup/_shell_footer.html" %}
   </div>
 
-  <!-- Floating persistent Call / WhatsApp CTA (primary + alternate) -->
-  <div class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2">
+  <!-- Floating persistent Call / WhatsApp CTA (primary + alternate); md+ only — phones get the bottom bar -->
+  <div class="fixed bottom-20 md:bottom-5 right-5 z-40 flex flex-col items-end gap-2">
     <a href="{{ contact_whatsapp_url }}" target="_blank" rel="noopener" aria-label="WhatsApp {{ contact_phone_display }}"
        title="WhatsApp {{ contact_phone_display }}"
-       class="h-11 w-11 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-lg shadow-emerald-600/30 hover:bg-emerald-700 transition">
+       class="hidden md:flex h-11 w-11 rounded-full bg-emerald-600 text-white items-center justify-center shadow-lg shadow-emerald-600/30 hover:bg-emerald-700 transition">
       <i class="fab fa-whatsapp text-xl"></i>
     </a>
     <a href="{{ contact_whatsapp_alt_url }}" target="_blank" rel="noopener" aria-label="WhatsApp {{ contact_phone_alt_display }}"
        title="WhatsApp alt {{ contact_phone_alt_display }}"
-       class="h-11 w-11 rounded-full bg-emerald-700 text-white flex items-center justify-center shadow-lg shadow-emerald-700/30 hover:bg-emerald-800 transition ring-2 ring-white/40">
+       class="hidden md:flex h-11 w-11 rounded-full bg-emerald-700 text-white items-center justify-center shadow-lg shadow-emerald-700/30 hover:bg-emerald-800 transition ring-2 ring-white/40">
       <i class="fab fa-whatsapp text-xl"></i>
     </a>
     <a href="tel:{{ contact_phone_tel }}" aria-label="Call {{ contact_phone_display }}"
        title="Call {{ contact_phone_display }}"
-       class="h-11 w-11 rounded-full bg-brand-600 text-white flex items-center justify-center shadow-lg shadow-brand-600/30 hover:bg-brand-700 transition">
+       class="hidden md:flex h-11 w-11 rounded-full bg-brand-600 text-white items-center justify-center shadow-lg shadow-brand-600/30 hover:bg-brand-700 transition">
       <i class="fas fa-phone-alt text-base"></i>
     </a>
     <a href="tel:{{ contact_phone_alt_tel }}" aria-label="Call {{ contact_phone_alt_display }}"
        title="Call alt {{ contact_phone_alt_display }}"
-       class="h-11 w-11 rounded-full bg-brand-700 text-white flex items-center justify-center shadow-lg shadow-brand-700/30 hover:bg-brand-800 transition ring-2 ring-white/40">
+       class="hidden md:flex h-11 w-11 rounded-full bg-brand-700 text-white items-center justify-center shadow-lg shadow-brand-700/30 hover:bg-brand-800 transition ring-2 ring-white/40">
       <i class="fas fa-phone-alt text-base"></i>
     </a>
-    <button type="button" id="backToTopBtn" aria-label="Back to top"
+    <button type="button" id="backToTopBtn" aria-label="Back to top" data-i18n-aria="top"
        class="hidden h-10 w-10 rounded-full bg-slate-800 text-white flex items-center justify-center shadow-lg hover:bg-slate-700 transition">
       <i class="fas fa-arrow-up"></i>
     </button>
   </div>
 
+  {% wa_general_i18n as wa_bar %}
+  <!-- Task 22 (GS-04): sticky mobile bottom bar (below md) -->
+  <nav aria-label="Quick actions" data-mobile-bar
+       class="md:hidden fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 backdrop-blur pb-[env(safe-area-inset-bottom)] dark:border-slate-800 dark:bg-slate-950/95">
+    <div class="grid h-16 grid-cols-3 gap-2 px-3 py-2 text-sm font-semibold">
+      <a href="{% block mobile_whatsapp_url %}{{ contact_whatsapp_url }}{% endblock %}" target="_blank" rel="noopener"
+         data-wa-en="{{ wa_bar.en }}" data-wa-hi="{{ wa_bar.hi }}" data-wa-mr="{{ wa_bar.mr }}"
+         class="flex items-center justify-center gap-2 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950">
+        <i class="fab fa-whatsapp text-lg" aria-hidden="true"></i><span data-i18n="bar.whatsapp">WhatsApp</span>
+      </a>
+      <a href="tel:{{ contact_phone_tel }}"
+         class="flex items-center justify-center gap-2 rounded-xl bg-brand-600 text-white hover:bg-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950">
+        <i class="fas fa-phone-alt" aria-hidden="true"></i><span data-i18n="bar.call">Call</span>
+      </a>
+      <a href="{% url 'productlist' %}"
+         class="flex items-center justify-center gap-2 rounded-xl border border-slate-200 text-slate-800 hover:border-brand-300 hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 dark:border-slate-700 dark:text-slate-100 dark:hover:text-brand-300">
+        <i class="fas fa-th-large" aria-hidden="true"></i><span data-i18n="bar.browse">Browse</span>
+      </a>
+    </div>
+  </nav>
+
   <!-- Cookie consent -->
   <div id="cookieConsent" class="hidden fixed inset-x-0 bottom-0 z-50 bg-slate-900 text-slate-200 px-4 py-4 sm:px-6">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center gap-4 justify-between text-sm">
       <p>
-        We use cookies and analytics to improve your experience. By continuing, you agree to our
-        <a href="{% url 'privacy_policy' %}" class="underline hover:text-white">Privacy Policy</a>.
+        <span data-i18n="cookie.text">We use cookies and analytics to improve your experience. By continuing, you agree to our</span>
+        <a href="{% url 'privacy_policy' %}" class="underline hover:text-white" data-i18n="f.privacy">Privacy Policy</a>.
       </p>
-      <button type="button" id="cookieAcceptBtn" class="shrink-0 rounded-full bg-brand-600 text-white text-sm font-semibold px-5 py-2 hover:bg-brand-700 transition">Got it</button>
+      <button type="button" id="cookieAcceptBtn" data-i18n="cookie.ok" class="shrink-0 rounded-full bg-brand-600 text-white text-sm font-semibold px-5 py-2 hover:bg-brand-700 transition">Got it</button>
     </div>
   </div>
 
@@ -405,6 +392,14 @@
       });
     })();
   </script>
+  <script src="{% asset 'mainapp/js/search-suggest.js' %}" defer></script>
+  <script src="{% asset 'mainapp/js/i18n.js' %}" data-dict="{% asset 'mainapp/i18n/labels.json' %}" defer></script>
   {% block extra_js %}{% endblock %}
+  <script>
+    // Task 22 (PF-06): tiny service worker for fast repeat visits + offline page.
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+      window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
+    }
+  </script>
 </body>
 </html>

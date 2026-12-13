@@ -1,0 +1,71 @@
+{% extends "systemsetup/base.html" %}
+{% load crumb_tags %}
+
+{% block title %}Monthly Build Challenge for Students | HandMadeProjects{% endblock %}
+{% block metaDescription %}Join the HandMadeProjects monthly build challenge: one theme each month, build something useful, share photos or a video on WhatsApp. Open to school and college students.{% endblock %}
+{% block ogTitle %}Monthly build challenge for students{% endblock %}
+
+{% block content %}
+{% breadcrumbs "Build challenge" %}
+
+<div class="mx-auto max-w-4xl">
+  <header class="mb-8">
+    <span class="inline-flex items-center gap-2 rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-800 ring-1 ring-amber-200 dark:bg-amber-900/30 dark:text-amber-200 dark:ring-amber-800"><i class="fa-solid fa-trophy" aria-hidden="true"></i> Monthly challenge</span>
+    <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">Build something. Show us. Learn by doing.</h1>
+    <p class="mt-3 text-base text-slate-600 sm:text-lg dark:text-slate-300">Every month we set one simple theme. You build a project around it — at home, in your lab or with friends — and share it with us on WhatsApp. It's free, and it's for school and college students.</p>
+  </header>
+
+  <section class="rounded-3xl bg-slate-900 p-6 text-white sm:p-8 dark:ring-1 dark:ring-slate-800">
+    <p class="text-xs font-semibold uppercase tracking-wide text-brand-300">Example theme</p>
+    <h2 class="mt-2 text-2xl font-extrabold">December 2026: build a useful gadget under ₹500</h2>
+    <p class="mt-3 text-slate-300">Make something that solves a small, real problem at home, school or college — a reminder, an alarm, a sorter, a helper — and keep the total cost of parts under ₹500. Reused and recycled parts are welcome.</p>
+  </section>
+
+  <section class="mt-10">
+    <h2 class="text-2xl font-bold text-slate-900 dark:text-white">How it works</h2>
+    <ol class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <li class="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"><span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-600 text-sm font-bold text-white">1</span><p class="mt-3 font-semibold text-slate-900 dark:text-white">Read the theme</p><p class="mt-1 text-sm text-slate-600 dark:text-slate-300">A new theme is announced at the start of each month.</p></li>
+      <li class="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"><span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-600 text-sm font-bold text-white">2</span><p class="mt-3 font-semibold text-slate-900 dark:text-white">Build it</p><p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Alone or in a team of up to 3. Any technology — electronics, code, mechanical or craft.</p></li>
+      <li class="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"><span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-600 text-sm font-bold text-white">3</span><p class="mt-3 font-semibold text-slate-900 dark:text-white">Record it</p><p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Take 2–4 photos and a short video (up to 1 minute) showing it working.</p></li>
+      <li class="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"><span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-600 text-sm font-bold text-white">4</span><p class="mt-3 font-semibold text-slate-900 dark:text-white">Send on WhatsApp</p><p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Before the last day of the month, with a 2–3 line description.</p></li>
+    </ol>
+  </section>
+
+  <div class="mt-10 grid gap-6 md:grid-cols-2">
+    <section class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+      <h2 class="text-xl font-bold text-slate-900 dark:text-white">Rules</h2>
+      <ul class="mt-3 list-disc space-y-1.5 pl-5 text-sm text-slate-700 dark:text-slate-300">
+        <li>Open to school and college students. School students should build with a parent or teacher nearby.</li>
+        <li>The entry must be your own (or your team's) work, built for this month's theme.</li>
+        <li>You may use open-source code and tutorials — say which ones you used.</li>
+        <li>Stay safe: no mains (230 V) wiring without adult or lab supervision, and no dangerous chemicals or flames.</li>
+        <li>One entry per person or team each month.</li>
+        <li>By submitting, you agree we may share your photos, video and first name on our website and social media. Tell us if you'd rather we didn't.</li>
+      </ul>
+    </section>
+    <section class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+      <h2 class="text-xl font-bold text-slate-900 dark:text-white">How entries are judged</h2>
+      <ul class="mt-3 space-y-2 text-sm text-slate-700 dark:text-slate-300">
+        <li><strong class="text-slate-900 dark:text-white">Usefulness</strong> — does it solve a real problem?</li>
+        <li><strong class="text-slate-900 dark:text-white">It works</strong> — the video shows it doing the job.</li>
+        <li><strong class="text-slate-900 dark:text-white">Creativity</strong> — a fresh idea or a clever use of simple parts.</li>
+        <li><strong class="text-slate-900 dark:text-white">Explanation</strong> — you can say clearly how it works.</li>
+        <li><strong class="text-slate-900 dark:text-white">Theme fit</strong> — it follows this month's theme (and budget, if there is one).</li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="mt-10 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+    <h2 class="text-xl font-bold text-slate-900 dark:text-white">What to include in your WhatsApp message</h2>
+    <ul class="mt-3 list-disc space-y-1.5 pl-5 text-sm text-slate-700 dark:text-slate-300">
+      <li>Your name (and team members), class or college, and city.</li>
+      <li>Project name and 2–3 lines on what it does and how.</li>
+      <li>Photos and a short video, or a link to them.</li>
+      <li>Parts used and approximate cost, if the theme has a budget.</li>
+    </ul>
+    <p class="mt-3 text-sm text-slate-600 dark:text-slate-400">Need ideas? Browse <a href="/school/" class="font-semibold text-brand-700 underline dark:text-brand-300">school projects</a>, <a href="/college/" class="font-semibold text-brand-700 underline dark:text-brand-300">college projects</a> or a <a href="/learning-paths/" class="font-semibold text-brand-700 underline dark:text-brand-300">learning path</a>.</p>
+  </section>
+
+  {% include "content/_whatsapp_cta.html" with cta_title="Ready to submit?" cta_text="Tap below — the message is pre-filled with what we need. Attach your photos and video in the chat." cta_button="Submit on WhatsApp" %}
+</div>
+{% endblock %}

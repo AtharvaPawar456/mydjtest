@@ -23,30 +23,41 @@ load) never shifts the page. The inactive panel is invisible + inert + aria-hidd
          id="audiencePanel-{{ seg.slug }}"
          {% if not forloop.first %}aria-hidden="true" inert{% endif %}>
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
-        {# Featured tile #}
-        <a href="{{ seg.url }}"
-           class="group relative col-span-2 row-span-2 flex min-h-[240px] flex-col justify-end overflow-hidden rounded-3xl bg-slate-900 p-6 text-white shadow-sm ring-1 ring-slate-200 dark:ring-slate-800">
-          {% with t=seg.thumbs.0 %}
+        {# Featured tile (Task 24: image rotates every 5 s; caption links to that project).
+           A full-size invisible link covers the tile; the caption and CTA sit above it. #}
+        <div class="group relative col-span-2 row-span-2 flex min-h-[240px] flex-col justify-end overflow-hidden rounded-3xl bg-slate-900 p-6 text-white shadow-sm ring-1 ring-slate-200 dark:ring-slate-800" data-aud-rotator>
+          <div class="absolute inset-0" data-rot-stage aria-hidden="true">
+          {% with t=seg.cover %}
           {% if t %}
           <img src="{{ t.src|img:640 }}" srcset="{{ t.src|img_srcset:'320,640,960' }}" sizes="(min-width: 1024px) 50vw, 100vw"
-               alt="" loading="lazy" decoding="async" onerror="{{ t.src|img_fallback }}"
-               class="absolute inset-0 h-full w-full object-cover opacity-60 transition duration-500 group-hover:scale-105 group-hover:opacity-70 motion-reduce:transition-none">
+               alt="" loading="lazy" decoding="async" onerror="{{ t.src|img_fallback }}" data-rot-img
+               class="absolute inset-0 h-full w-full object-cover opacity-60 transition duration-700 group-hover:scale-105 group-hover:opacity-70 motion-reduce:transition-none">
           {% endif %}
           {% endwith %}
+          </div>
           <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent" aria-hidden="true"></div>
-          <div class="relative">
+          <a href="{{ seg.url }}" class="absolute inset-0 z-[1]" tabindex="-1" aria-hidden="true"></a>
+          <div class="pointer-events-none relative z-[2]">
             <span class="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold backdrop-blur">
               <i class="{{ seg.icon }}" aria-hidden="true"></i>{{ seg.label }}
             </span>
             <p class="mt-3 text-3xl font-extrabold">{{ seg.count }} project{{ seg.count|pluralize }}</p>
             <p class="mt-1 text-sm text-slate-200">
-              {% if seg.slug == "school" %}Science experiments, working models, crafts and simple circuits — sorted by class.{% else %}Diploma to final year, sorted by level and branch.{% endif %}
+              {% if seg.slug == "school" %}Working models, crafts, simple circuits and coding — sorted by class.{% else %}Diploma to final year, sorted by level and branch.{% endif %}
             </p>
-            <span class="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-slate-900 group-hover:bg-brand-50">
-              Browse {{ seg.short|lower }} projects <span aria-hidden="true">→</span>
-            </span>
+            {% with first=seg.slides.0 %}{% if first %}
+            <a href="{{ first.url }}" class="pointer-events-auto mt-3 inline-flex max-w-full items-center gap-1.5 rounded-full bg-slate-950/50 px-3 py-1 text-xs font-medium text-white ring-1 ring-white/20 backdrop-blur hover:bg-slate-950/70" data-rot-caption>
+              <i class="fa-solid fa-image text-[10px] opacity-80" aria-hidden="true"></i><span class="truncate" data-rot-name>{{ first.name }}</span>
+            </a>
+            {% endif %}{% endwith %}
+            <div>
+              <a href="{{ seg.url }}" class="pointer-events-auto mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-slate-900 group-hover:bg-brand-50">
+                Browse {{ seg.short|lower }} projects <span aria-hidden="true">→</span>
+              </a>
+            </div>
           </div>
-        </a>
+          {% if seg.slides|length > 1 %}{% with sid="aud-slides-"|add:seg.slug %}{{ seg.slides|json_script:sid }}{% endwith %}{% endif %}
+        </div>
 
         {# Level / class-band cards #}
         {% for lv in seg.levels %}

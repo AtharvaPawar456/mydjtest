@@ -15,9 +15,9 @@ from urllib.parse import quote
 from django.conf import settings
 from django.db import Error as DjangoDbError
 from django.http import Http404
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 
-from ..audience_data import AUDIENCES, label_for
+from ..audience_data import AUDIENCES, RETIRED_SEGMENTS, label_for
 from ..audience_query import (
     P_AUD,
     apply_audience_filter,
@@ -27,7 +27,9 @@ from ..audience_query import (
     resolve_segment,
     build_segment_summary,
 )
+from .. import audience_content
 from ..product_catalog import list_products
+from ._sections import wa_cta
 from ._shared import isAjaxRequest, paginate
 
 logger = logging.getLogger(__name__)
@@ -47,10 +49,10 @@ HUB_COPY = {
     "school": {
         "title": "School science projects, working models and crafts",
         "h1": "Projects for school students",
-        "lede": "Science experiments, working models, crafts and simple electronics — sorted by class.",
+        "lede": "Working models, crafts, simple electronics and coding — sorted by class.",
         "meta": (
-            "School project ideas for Class 1–12: science experiments, exhibition working models, "
-            "craft and simple electronics, with step-by-step guides."
+            "School project ideas for Class 1–12: exhibition working models, craft, "
+            "simple electronics and coding for kids, with step-by-step guides."
         ),
     },
 }
@@ -88,6 +90,9 @@ def _hub_facets(facets, audience, seg=None):
 def _audience_page(request, audience, slug=None):
     seg = None
     if slug is not None:
+        retired = RETIRED_SEGMENTS.get((audience, slug))
+        if retired:
+            return redirect(retired, permanent=True)
         seg = resolve_segment(audience, slug)
         if seg is None:
             raise Http404("Unknown segment")
@@ -131,6 +136,7 @@ def _audience_page(request, audience, slug=None):
 
     content = {
         "audience": audience,
+        "audience_url": f"/{audience}/",
         "audience_info": next(a for a in AUDIENCES if a["slug"] == audience),
         "other_audience": next(a for a in AUDIENCES if a["slug"] != audience),
         "copy": HUB_COPY[audience],
@@ -155,8 +161,90 @@ def _audience_page(request, audience, slug=None):
     }
     if isAjaxRequest(request):
         return render(request, "ProductSection/_product_results.html", content)
+    content.update(_segment_extras(request, audience, seg, filtered))
     template = "audience/segment.html" if seg else "audience/hub.html"
     return render(request, template, content)
+
+
+def _top_projects(products, limit=10):
+    """Featured first, then projects with a real photo, then newest (list is newest-first)."""
+    ranked = sorted(enumerate(products), key=lambda ip: (not ip[1].featured, ip[1].is_placeholder_image, ip[0]))
+    return [p for _, p in ranked[:limit]]
+
+
+def _segment_extras(request, audience, seg, filtered):
+    """Task 22: branch intros (AU-01), grade-band notes (AU-02), mini/major split (AU-06)."""
+    extra = {}
+    if seg is None:
+        if audience == "college":
+            extra["scale_entries"] = [
+                {"label": "Mini project", "icon": "fa-solid fa-screwdriver-wrench",
+                 "line": "Smaller builds for 2nd / 3rd year — one clear function you can finish in a few weeks.",
+                 "url": "/productlist/?aud=college&scale=mini"},
+                {"label": "Major / final-year project", "icon": "fa-solid fa-trophy",
+                 "line": "Bigger final-year builds — several modules, testing and a full report.",
+                 "url": "/productlist/?aud=college&scale=major"},
+            ]
+        else:
+            extra["band_notes"] = [
+                {"slug": slug, "label": label_for(slug), **note}
+                for slug, note in audience_content.SCHOOL_BAND_NOTES.items()
+            ]
+            extra["curriculum_note"] = audience_content.CURRICULUM_NOTE
+        return extra
+
+    if audience == "college" and seg["group"] == "branch":
+        content = audience_content.BRANCH_CONTENT.get(seg["slug"])
+        if content:
+            extra["branch_intro"] = [p for p in content["intro"].split("\n\n") if p.strip()]
+            extra["branch_faqs"] = [{"q": q, "a": a} for q, a in content["faqs"]]
+        extra["top_projects"] = _top_projects(filtered)
+    if audience == "school" and seg["group"] == "level":
+        note = audience_content.SCHOOL_BAND_NOTES.get(seg["slug"])
+        if note:
+            extra["band_note"] = note
+            extra["curriculum_note"] = audience_content.CURRICULUM_NOTE
+        extra["syllabus_projects"] = [p for p in filtered if p.curriculum_list][:12]
+    return extra
+
+
+def _school_projects(limit=8):
+    """School projects for the exhibition / teachers pages: real photos first."""
+    items = [p for p in list_products() if "school" in p.audience_list]
+    items.sort(key=lambda p: (not p.featured, p.is_placeholder_image))
+    return items[:limit]
+
+
+def science_exhibition_guide(request):
+    page = request.build_absolute_uri(request.path)
+    return render(request, "sections/science_exhibition_guide.html", {
+        "steps": audience_content.EXHIBITION_STEPS,
+        "school_projects": _school_projects(),
+        "band_links": [{"slug": s, "label": label_for(s), "url": f"/school/{s}/"}
+                       for s in audience_content.SCHOOL_BAND_NOTES],
+        "help_cta": wa_cta(kind="service", title="Science exhibition project help", url=page,
+                           audience="School", source="exhibition-guide"),
+    })
+
+
+def for_teachers(request):
+    page = request.build_absolute_uri(request.path)
+    offerings = []
+    for o in audience_content.TEACHER_OFFERINGS:
+        offerings.append({**o, "cta": wa_cta(kind="service", title=o["wa_title"], url=page,
+                                             audience="School / teacher", source="for-teachers")})
+    packages = []
+    for t in audience_content.SCHOOL_PACKAGES:
+        packages.append({**t, "cta": wa_cta(kind="service", title=f"{t['name']} school package — request a quote",
+                                            url=page + "#packages", audience="School",
+                                            source="for-teachers-packages")})
+    return render(request, "sections/for_teachers.html", {
+        "offerings": offerings,
+        "packages": packages,
+        "school_projects": _school_projects(6),
+        "general_cta": wa_cta(kind="service", title="School / teacher enquiry", url=page,
+                              audience="School / teacher", source="for-teachers"),
+    })
 
 
 def college_hub(request):

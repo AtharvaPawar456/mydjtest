@@ -26,7 +26,7 @@
     "@type": "Offer",
     "url": "{{ request.scheme }}://{{ request.get_host }}{{ accessProd.get_absolute_url }}",
     "priceCurrency": "INR",
-    "availability": "https://schema.org/InStock"
+    "availability": "{{ stock.schema|default:'https://schema.org/BackOrder' }}"
     {% if accessProd.apsale and accessProd.apsale != '*' %},"price": "{{ accessProd.apsale|escapejs }}"{% endif %}
   }
 }
@@ -70,8 +70,17 @@
     </div>
     {% endif %}
 
-    <div class="mt-6 flex flex-wrap gap-3">
-      {% include "systemsetup/_call_whatsapp_buttons.html" %}
+    <div class="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm dark:border-slate-700 dark:bg-slate-800/60" data-stock-label>
+      <p class="flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-bold {% if stock.status == 'in-stock' %}bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300{% elif stock.status == 'out' %}bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-300{% else %}bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200{% endif %}"><span class="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true"></span>{{ stock.label }}</span>
+        {% if stock.ships %}<span class="text-slate-600 dark:text-slate-300">{{ stock.ships }}</span>{% endif %}
+      </p>
+      <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Order on WhatsApp — we confirm availability before you pay. <a href="/policies/" class="font-semibold underline-offset-2 hover:underline">Policies</a></p>
+    </div>
+
+    <div class="mt-4 flex flex-wrap gap-3">
+      <a href="{{ wa.url }}" {% include "sections/_wa_data.html" with c=wa %} target="_blank" rel="noopener" class="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-emerald-600 px-5 text-sm font-semibold text-white hover:bg-emerald-700"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span data-i18n="cta.order_whatsapp">Order on WhatsApp</span></a>
+      <a href="tel:{{ contact_phone_tel }}" class="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-slate-200 px-5 text-sm font-semibold text-slate-800 hover:border-brand-300 dark:border-slate-700 dark:text-slate-100"><i class="fa-solid fa-phone-alt" aria-hidden="true"></i>{{ contact_phone_display }}</a>
     </div>
   </div>
 </div>
@@ -81,6 +90,20 @@
   <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Description</h2>
   <p class="text-slate-600 dark:text-slate-300 leading-relaxed">{{ accessProd.apdesc }}</p>
 </div>
+{% endif %}
+
+{% if used_in %}
+<section class="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900" aria-labelledby="usedInTitle" data-used-in>
+  <h2 id="usedInTitle" class="text-xl font-bold text-slate-900 dark:text-white">Used in these projects</h2>
+  <ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    {% for p in used_in %}
+    <li><a href="{{ p.get_absolute_url }}" class="group flex items-center gap-3 rounded-xl border border-slate-200 p-2.5 hover:border-brand-300 dark:border-slate-700 dark:hover:border-brand-500">
+      <span class="block h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-slate-100 dark:bg-slate-800">{% with src=p.display_image %}{% if src and src != '*' %}<img src="{{ src|img:120 }}" width="48" height="48" loading="lazy" decoding="async" alt="" onerror="{{ src|img_fallback }}" class="h-full w-full object-cover">{% endif %}{% endwith %}</span>
+      <span class="line-clamp-2 text-sm font-semibold text-slate-900 group-hover:text-brand-700 dark:text-white dark:group-hover:text-brand-300">{{ p.productname }}</span>
+    </a></li>
+    {% endfor %}
+  </ul>
+</section>
 {% endif %}
 
 <div class="mt-8">

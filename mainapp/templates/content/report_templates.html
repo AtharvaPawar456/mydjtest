@@ -1,0 +1,59 @@
+{% extends "systemsetup/base.html" %}
+{% load crumb_tags %}
+
+{% block title %}Free Project Report &amp; PPT Templates (DOCX, PPTX) | HandMadeProjects{% endblock %}
+{% block metaDescription %}Download a free engineering project report template (Word) with all chapters and guidance text, and a 12-slide project presentation template (PowerPoint). No sign-up.{% endblock %}
+{% block ogTitle %}Free project report and PPT templates{% endblock %}
+
+{% block content %}
+{% breadcrumbs "Report & PPT templates" %}
+
+<div class="mx-auto max-w-4xl">
+  <header class="mb-8">
+    <h1 class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">Free project report &amp; PPT templates</h1>
+    <p class="mt-3 text-base text-slate-600 sm:text-lg dark:text-slate-300">Plain, editable templates that follow the structure most Indian universities use. Every section has short guidance text telling you what to write — replace it with your own work. Free, no sign-up.</p>
+  </header>
+
+  <div class="grid gap-6 md:grid-cols-2">
+    {% for f in files %}
+    <article class="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+      <span class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-xl text-brand-700 dark:bg-brand-900/40 dark:text-brand-300"><i class="{{ f.icon }}" aria-hidden="true"></i></span>
+      <h2 class="mt-4 text-lg font-bold text-slate-900 dark:text-white">{{ f.title }}</h2>
+      <ul class="mt-3 flex-1 space-y-1.5 text-sm text-slate-700 dark:text-slate-300">
+        {% for c in f.contents %}<li class="flex gap-2"><i class="fa-solid fa-circle-check mt-0.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true"></i><span>{{ c }}</span></li>{% endfor %}
+      </ul>
+      {% if f.exists %}
+      <a href="{{ f.url }}" download class="mt-5 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-brand-600 px-5 text-sm font-semibold text-white hover:bg-brand-700">
+        <i class="fa-solid fa-download" aria-hidden="true"></i> Download ({{ f.size_kb }} KB)
+      </a>
+      {% else %}
+      <p class="mt-5 text-sm text-slate-500 dark:text-slate-400">Download coming soon.</p>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+
+  <section class="mt-10 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+    <h2 class="text-xl font-bold text-slate-900 dark:text-white">How to use them</h2>
+    <ol class="mt-3 list-decimal space-y-2 pl-6 text-slate-700 dark:text-slate-300">
+      <li>Check your department's format rules first (font, margins, spacing, page limits, certificate wording) and adjust the template to match.</li>
+      <li>Fill in the cover page and certificate with your exact approved title, names, roll numbers and guide.</li>
+      <li>Replace the grey guidance text in each chapter with your own writing, diagrams and results.</li>
+      <li>Update the table of contents at the end (in Word: right-click it → Update field).</li>
+      <li>Build your slides from the report: one idea per slide, diagrams instead of paragraphs.</li>
+    </ol>
+    <p class="mt-4 text-sm text-slate-600 dark:text-slate-400">These templates give structure only. The content — your design, results and conclusions — must be your own work.</p>
+  </section>
+
+  <section class="mt-10 grid gap-4 sm:grid-cols-2">
+    <a href="/guides/how-to-write-a-project-report/" class="rounded-2xl border border-slate-200 bg-white p-5 hover:border-brand-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-brand-700">
+      <p class="font-semibold text-slate-900 dark:text-white">Guide: How to write a project report</p>
+      <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">What goes in every chapter, with tips examiners look for.</p>
+    </a>
+    <a href="/guides/how-to-prepare-for-your-project-viva/" class="rounded-2xl border border-slate-200 bg-white p-5 hover:border-brand-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-brand-700">
+      <p class="font-semibold text-slate-900 dark:text-white">Guide: How to prepare for your viva</p>
+      <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Common questions, demo tips and how to answer.</p>
+    </a>
+  </section>
+</div>
+{% endblock %}

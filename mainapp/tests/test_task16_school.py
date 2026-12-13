@@ -27,7 +27,7 @@ def _school_rows():
 class SchoolIdeasJsonTests(TestCase):
     def test_json_is_valid_against_taxonomy(self):
         ideas = _ideas()
-        self.assertGreaterEqual(len(ideas), 35)
+        self.assertGreaterEqual(len(ideas), 30)  # 40 minus the 10 removed in Task 25
         names = [i["product_name"] for i in ideas]
         self.assertEqual(len(names), len(set(names)), "duplicate product names")
         for idea in ideas:
@@ -76,7 +76,7 @@ class LoadSchoolIdeasCommandTests(TestCase):
         for slug in ("science", "craft", "software"):
             expected = sum(1 for i in ideas if i["category_slug"] == slug)
             self.assertEqual(len(rows[slug]), expected, slug)
-        row = get_product_model("science").objects.get(productname="Lemon Battery Lighting an LED")
+        row = get_product_model("science").objects.get(productname="Electric Circuit Quiz Board")
         self.assertEqual(row.audience, "school")
         self.assertEqual(row.branches, "")
         self.assertTrue(row.level_list)
@@ -101,7 +101,7 @@ class LoadSchoolIdeasCommandTests(TestCase):
 
     def test_school_project_page_renders(self):
         self._run()
-        row = get_product_model("science").objects.get(productname="Lemon Battery Lighting an LED")
+        row = get_product_model("science").objects.get(productname="Electric Circuit Quiz Board")
         response = self.client.get(row.get_absolute_url())
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "The Science Behind It")

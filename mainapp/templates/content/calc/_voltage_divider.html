@@ -1,0 +1,34 @@
+{% with i=data.inputs r=data.result %}
+<form method="get" action="" id="calc-form" class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+  <div class="grid gap-4 sm:grid-cols-3">
+    <label class="block text-sm font-medium text-slate-700 dark:text-slate-300">Input voltage V<sub>in</sub> (V)
+      <input type="number" name="vin" value="{{ i.vin }}" step="any" min="0" inputmode="decimal" class="mt-1 block min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3 text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white">
+    </label>
+    <label class="block text-sm font-medium text-slate-700 dark:text-slate-300">R1, top (kΩ)
+      <input type="number" name="r1" value="{{ i.r1 }}" step="any" min="0" inputmode="decimal" class="mt-1 block min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3 text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white">
+    </label>
+    <label class="block text-sm font-medium text-slate-700 dark:text-slate-300">R2, bottom (kΩ)
+      <input type="number" name="r2" value="{{ i.r2 }}" step="any" min="0" inputmode="decimal" class="mt-1 block min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3 text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white">
+    </label>
+  </div>
+  <button type="submit" class="mt-5 inline-flex min-h-[44px] items-center rounded-full bg-brand-600 px-6 text-sm font-semibold text-white hover:bg-brand-700">Calculate</button>
+
+  <div class="mt-6 rounded-xl bg-slate-50 p-4 dark:bg-slate-800/60" aria-live="polite">
+    <p id="out-error" class="text-sm font-semibold text-red-700 dark:text-red-400"{% if not data.error %} hidden{% endif %}>{{ data.error }}</p>
+    <div id="out-ok"{% if not r %} hidden{% endif %}><dl class="grid gap-4 sm:grid-cols-3">
+      <div><dt class="text-xs text-slate-500 dark:text-slate-400">Output voltage V<sub>out</sub></dt><dd class="text-2xl font-extrabold text-slate-900 dark:text-white"><output id="out-vout">{{ data.shown.vout }}</output> V</dd></div>
+      <div><dt class="text-xs text-slate-500 dark:text-slate-400">Ratio R2 ÷ (R1 + R2)</dt><dd class="text-lg font-bold text-slate-900 dark:text-white"><output id="out-ratio">{{ data.shown.ratio }}</output></dd></div>
+      <div><dt class="text-xs text-slate-500 dark:text-slate-400">Current through divider</dt><dd class="text-lg font-bold text-slate-900 dark:text-white"><output id="out-ma">{{ data.shown.ma }}</output> mA</dd><dd class="text-xs text-slate-500 dark:text-slate-400"><output id="out-mw">{{ data.shown.mw }}</output> mW total</dd></div>
+    </dl></div>
+  </div>
+</form>
+{% endwith %}
+
+<section class="mt-10 space-y-3 text-slate-700 dark:text-slate-300">
+  <h2 class="text-xl font-bold text-slate-900 dark:text-white">The formula</h2>
+  <p class="rounded-lg bg-slate-100 px-4 py-3 font-mono text-sm text-slate-900 dark:bg-slate-800 dark:text-slate-100">V<sub>out</sub> = V<sub>in</sub> × R2 ÷ (R1 + R2)</p>
+  <p>R1 connects from V<sub>in</sub> to the output; R2 connects from the output to ground. The same current flows through both, so the voltage splits in proportion to the resistances. This is how you scale a battery or sensor voltage down into the range of an <a href="/glossary/#adc" class="font-semibold text-brand-700 underline dark:text-brand-300">ADC</a> pin.</p>
+  <h2 class="pt-4 text-xl font-bold text-slate-900 dark:text-white">Worked example</h2>
+  <p>To read a 12 V battery on an <a href="/glossary/#esp32" class="font-semibold text-brand-700 underline dark:text-brand-300">ESP32</a> (whose ADC pins must stay below 3.3 V), use R1 = 30 kΩ and R2 = 10 kΩ: V<sub>out</sub> = 12 × 10 ÷ 40 = <strong>3 V</strong>. The divider draws 12 V ÷ 40 kΩ = 0.3 mA. A fully charged "12 V" lead-acid battery can reach about 13–14.4 V while charging, which gives 3.3–3.6 V here — so for that case pick a larger R1 (for example 39 kΩ) to keep a safety margin.</p>
+  <p class="text-sm text-slate-500 dark:text-slate-400">A divider is for measuring, not for powering things: any load on the output changes the voltage. Use a regulator to power a circuit.</p>
+</section>

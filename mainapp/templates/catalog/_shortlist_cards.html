@@ -1,0 +1,9 @@
+{% if productList %}
+<div class="mb-6 flex flex-wrap gap-3" data-shortlist-actions>
+  {% if compare_url %}<a href="{{ compare_url }}" data-compare-link class="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-brand-600 px-5 text-sm font-semibold text-white hover:bg-brand-700"><i class="fa-solid fa-table-columns" aria-hidden="true"></i> Compare selected{% if productList|length > 3 %} (first 3){% endif %}</a>{% endif %}
+  <a href="{{ share_url }}" target="_blank" rel="noopener" data-share-shortlist class="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-emerald-600 px-5 text-sm font-semibold text-white hover:bg-emerald-700"><i class="fab fa-whatsapp" aria-hidden="true"></i> Share on WhatsApp</a>
+</div>
+<div class="product-masonry columns-1 sm:columns-2 lg:columns-3 gap-6">
+  {% for product in productList %}{% include "ProductSection/_product_card.html" with heading="h2" %}{% endfor %}
+</div>
+{% endif %}

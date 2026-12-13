@@ -1,4 +1,4 @@
-from django.urls import path
+from django.urls import include, path
 from django.views.generic import RedirectView
 from . import views
 from . import seo_views
@@ -83,6 +83,13 @@ urlpatterns = [
     ),
     # Legacy: /productinfo/<id>/ -> 301 to the canonical URL
     path('productinfo/<int:prod_id>/', views.productinfo, name='productinfo_legacy'),
+    # Must stay after the legacy int route: a bare number is also a valid slug.
+    # /productinfo/<category>/ (no id) -> that category's list
+    path(
+        'productinfo/<slug:category_slug>/',
+        views.productinfo_category_redirect,
+        name='productinfo_category',
+    ),
     path(
         'edit-product/<slug:category_slug>/<int:prod_id>/',
         views.edit_product,
@@ -109,4 +116,10 @@ urlpatterns = [
     path('add-intern/', views.add_intern, name='add_intern'),
     path('edit-developer/<int:member_id>/', views.edit_developer, name='edit_developer'),
     # path('getproductdetails/', views.getproductdetails, name='getproductdetails'),
+
+    # Task 22 feature modules (one per area so parallel work doesn't collide)
+    path('', include('mainapp.urls_shell')),
+    path('', include('mainapp.urls_catalog')),
+    path('', include('mainapp.urls_sections')),
+    path('', include('mainapp.urls_content')),
 ]

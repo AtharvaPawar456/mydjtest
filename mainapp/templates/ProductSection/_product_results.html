@@ -1,52 +1,35 @@
-{% load seo_tags %}
-{% load image_tags %}
-{% load price_filters %}
 {% if facets %}
 {# College / School filter bar (Task 16) lives inside the results partial so one XHR refreshes chips, counts and results together. #}
 {% include "systemsetup/_audience_filter_bar.html" with bar_in_results=True %}
 {% endif %}
-<p class="text-sm text-slate-500 dark:text-slate-400 mt-1" aria-live="polite">
-  {% if productListcount is not None %}{{ productListcount }} result{{ productListcount|pluralize }}{% else %}Browse projects{% endif %}
-  {% if searchQuery %} for “{{ searchQuery }}”{% endif %}
-</p>
+{% if catalog_facets %}{% include "ProductSection/_catalog_filters.html" %}{% endif %}
+<div class="mt-1 mb-4 flex flex-wrap items-center justify-between gap-3">
+  <p class="text-sm text-slate-500 dark:text-slate-400" aria-live="polite" data-result-summary>
+    {% if productListcount is not None %}<strong class="text-slate-900 dark:text-white">{{ productListcount }}</strong> project{{ productListcount|pluralize }}{% else %}Browse projects{% endif %}
+    {% if searchQuery %} for “{{ searchQuery }}”{% endif %}
+    {% if active_filters %} · {% for chip in active_filters %}{{ chip.label }}{% if not forloop.last %} · {% endif %}{% endfor %}{% endif %}
+    {% if sort_label and active_sort != "new" %} · sorted by {{ sort_label|lower }}{% endif %}
+  </p>
+  {% if share_list_url and productListcount %}
+  <div class="flex flex-wrap items-center gap-2">
+    <a href="{% url 'shortlist' %}" class="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-slate-200 dark:border-slate-700 px-4 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-rose-300 hover:text-rose-600">
+      <i class="fa-regular fa-heart" aria-hidden="true"></i> My shortlist <span data-shortlist-count class="rounded-full bg-slate-100 dark:bg-slate-800 px-1.5 text-[10px]">0</span>
+    </a>
+    <a href="{{ share_list_url }}" target="_blank" rel="noopener" data-share-list class="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-emerald-600 px-4 text-xs font-semibold text-white hover:bg-emerald-700">
+      <i class="fab fa-whatsapp" aria-hidden="true"></i> Share this list on WhatsApp
+    </a>
+  </div>
+  {% endif %}
+</div>
 
 <!-- Products Grid -->
 <section class="pb-8">
   {% if productList %}
   <div class="product-masonry columns-1 sm:columns-2 lg:columns-3 gap-6">
     {% for product in productList %}
-    <div class="break-inside-avoid mb-6 bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition">
-      <a href="{{ product.get_absolute_url }}" class="block group">
-        <div class="relative bg-slate-100 dark:bg-slate-800">
-          <img
-            src="{{ product.display_image|img:640 }}" srcset="{{ product.display_image|img_srcset }}" sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-            alt="{{ product.productname }}"
-            {% if forloop.first %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}
-            decoding="async"
-            class="group-hover:scale-[1.02] transition duration-300"
-            onerror="{{ product.display_image|img_onerror:'https://placehold.co/400x300/e2e8f0/64748b?text=Project' }}"
-          />
-          {% if product.category_label %}
-          <span class="absolute top-3 left-3 rounded-full bg-white/90 dark:bg-slate-900/90 text-slate-800 dark:text-slate-100 text-[10px] font-bold px-2 py-1">{{ product.category_label }}</span>
-          {% endif %}
-        </div>
-        <div class="p-5">
-          <h2 class="text-lg font-semibold text-slate-900 dark:text-white group-hover:text-brand-600 mb-1">{{ product.productname |smart_title }}</h2>
-          <p class="text-sm text-slate-500 dark:text-slate-400 line-clamp-2">{{ product.highlighttitle |smart_title }}</p>
-          <div class="mt-3">{% include "ProductSection/_audience_badges.html" with badge_size="sm" %}</div>
-          <div class="mt-4 flex items-center justify-between">
-            {% if product.prodcost and product.prodcost != '*' %}
-            <span class="text-sm font-bold text-slate-900 dark:text-white">₹{{ product.prodcost|price }}</span>
-            {% else %}
-            <span class="text-sm text-slate-400 dark:text-slate-500">View details</span>
-            {% endif %}
-            <span class="text-sm font-semibold text-brand-600 dark:text-brand-400">Learn more →</span>
-          </div>
-        </div>
-        </a>
-      </div>
-      {% endfor %}
-    </div>
+    {% include "ProductSection/_product_card.html" with eager=forloop.first %}
+    {% endfor %}
+  </div>
   {% include "systemsetup/_pagination.html" %}
   {% else %}
   <div class="text-center py-12 px-6 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">

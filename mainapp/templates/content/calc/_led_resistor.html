@@ -1,0 +1,40 @@
+{% with i=data.inputs r=data.result %}
+<form method="get" action="" id="calc-form" class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+  <div class="grid gap-4 sm:grid-cols-2">
+    <label class="block text-sm font-medium text-slate-700 dark:text-slate-300">Supply voltage (V)
+      <input type="number" name="vs" value="{{ i.vs }}" step="any" min="0" inputmode="decimal" class="mt-1 block min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3 text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white">
+    </label>
+    <label class="block text-sm font-medium text-slate-700 dark:text-slate-300">LED forward voltage (V)
+      <input type="number" name="vf" value="{{ i.vf }}" step="any" min="0" inputmode="decimal" class="mt-1 block min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3 text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white">
+      <span class="mt-1 block text-xs text-slate-500 dark:text-slate-400">Red ≈ 2 V · green/yellow ≈ 2.1 V · blue/white ≈ 3 V</span>
+    </label>
+    <label class="block text-sm font-medium text-slate-700 dark:text-slate-300">LED current (mA)
+      <input type="number" name="ma" value="{{ i.ma }}" step="any" min="0" inputmode="decimal" class="mt-1 block min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3 text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white">
+      <span class="mt-1 block text-xs text-slate-500 dark:text-slate-400">Most 5 mm LEDs: 10–20 mA</span>
+    </label>
+    <label class="block text-sm font-medium text-slate-700 dark:text-slate-300">LEDs in series
+      <input type="number" name="n" value="{{ i.n }}" step="1" min="1" inputmode="numeric" class="mt-1 block min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3 text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white">
+    </label>
+  </div>
+  <button type="submit" class="mt-5 inline-flex min-h-[44px] items-center rounded-full bg-brand-600 px-6 text-sm font-semibold text-white hover:bg-brand-700">Calculate</button>
+
+  <div class="mt-6 rounded-xl bg-slate-50 p-4 dark:bg-slate-800/60" aria-live="polite">
+    <p id="out-error" class="text-sm font-semibold text-red-700 dark:text-red-400"{% if not data.error %} hidden{% endif %}>{{ data.error }}</p>
+    <div id="out-ok"{% if not r %} hidden{% endif %}><dl class="grid gap-4 sm:grid-cols-3">
+      <div><dt class="text-xs text-slate-500 dark:text-slate-400">Exact resistor</dt><dd class="text-2xl font-extrabold text-slate-900 dark:text-white"><output id="out-r">{{ r.label }}</output></dd></div>
+      <div><dt class="text-xs text-slate-500 dark:text-slate-400">Use standard (E12)</dt><dd class="text-2xl font-extrabold text-brand-700 dark:text-brand-300"><output id="out-std">{{ r.standard_label }}</output></dd><dd class="text-xs text-slate-500 dark:text-slate-400">gives <output id="out-ma">{{ data.shown.actual_ma }}</output> mA</dd></div>
+      <div><dt class="text-xs text-slate-500 dark:text-slate-400">Resistor power</dt><dd class="text-lg font-bold text-slate-900 dark:text-white"><output id="out-w">{{ data.shown.watts }}</output> W</dd><dd class="text-xs text-slate-500 dark:text-slate-400">use <output id="out-rating">{{ r.rating }}</output> or higher</dd></div>
+    </dl></div>
+  </div>
+</form>
+{% endwith %}
+
+<section class="mt-10 space-y-3 text-slate-700 dark:text-slate-300">
+  <h2 class="text-xl font-bold text-slate-900 dark:text-white">The formula</h2>
+  <p class="rounded-lg bg-slate-100 px-4 py-3 font-mono text-sm text-slate-900 dark:bg-slate-800 dark:text-slate-100">R = (V<sub>supply</sub> − n × V<sub>forward</sub>) ÷ I</p>
+  <p>An LED drops a roughly fixed voltage (its forward voltage). The resistor takes the rest of the supply voltage and, by <a href="/glossary/#ohms-law" class="font-semibold text-brand-700 underline dark:text-brand-300">Ohm's law</a>, sets the current. Without it, the LED draws too much current and burns out. Power in the resistor is P = V × I.</p>
+  <p>We round <em>up</em> to the next standard E12 value (1.0, 1.2, 1.5, 1.8, 2.2, 2.7, 3.3, 3.9, 4.7, 5.6, 6.8, 8.2 × 10ⁿ), which keeps the current at or below your target.</p>
+  <h2 class="pt-4 text-xl font-bold text-slate-900 dark:text-white">Worked example</h2>
+  <p>A red LED (2 V) on an Arduino 5 V pin at 15 mA: R = (5 − 2) ÷ 0.015 = <strong>200 Ω</strong>. The next standard value is 220 Ω, giving (5 − 2) ÷ 220 ≈ 13.6 mA. Power = 3 V × 0.0136 A ≈ 0.04 W, so an ordinary ¼ W resistor is fine.</p>
+  <p class="text-sm text-slate-500 dark:text-slate-400">Microcontroller pins have a current limit (check the datasheet, and stay well below it). For many LEDs or high-power LEDs, use a transistor or a dedicated LED driver.</p>
+</section>

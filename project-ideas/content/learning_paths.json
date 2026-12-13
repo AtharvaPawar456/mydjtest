@@ -1,0 +1,56 @@
+[
+  {
+    "slug": "electronics-arduino-iot",
+    "title": "Electronics basics → Arduino → IoT",
+    "audience": "college",
+    "sort_order": 10,
+    "intro": "Start from Ohm's law and finish with a connected IoT project that sends data to your phone. Each step builds on the one before; do them in order and build something at every stage.",
+    "steps": [
+      {"title": "Learn the basics: voltage, current and Ohm's law", "url": "/glossary/#ohms-law", "note": "Read the glossary entries for Ohm's law, LED, breadboard and multimeter."},
+      {"title": "Workshop: Use a Multimeter the Right Way", "url": "/workshops/use-a-multimeter-the-right-way/", "note": "Measure voltage, current and continuity safely."},
+      {"title": "Calculate your first LED resistor", "url": "/tools/led-resistor/", "note": "Practise V = I × R with a real component."},
+      {"title": "Workshop: Arduino in 45 Minutes — Blink, Button, Buzzer", "url": "/workshops/arduino-in-45-minutes-blink-button-buzzer/", "note": "Your first program on a microcontroller."},
+      {"title": "Workshop: Read Any Sensor — Temperature, Distance and Light", "url": "/workshops/read-any-sensor-temperature-distance-and-light/", "note": "Digital and analog inputs, ADC values and the Serial Monitor."},
+      {"title": "Project: Smart Water Level Indicator Using Arduino", "url": "/productinfo/hardware/50-smart-water-level-indicator-using-arduino/", "note": "A complete small Arduino build using sensors and outputs."},
+      {"title": "Workshop: How to Make Your First IoT Project", "url": "/workshops/how-to-make-your-first-iot-project/", "note": "Move from Arduino to ESP32 and Wi-Fi."},
+      {"title": "Workshop: Send Sensor Data to a Free Cloud Dashboard", "url": "/workshops/send-sensor-data-to-a-free-cloud-dashboard/", "note": "See your readings live from anywhere."},
+      {"title": "Project: IoT Smart Energy Meter with ESP32 and Blynk", "url": "/productinfo/electrical/1-iot-smart-energy-meter-with-esp32-and-blynk/", "note": "Measure power and view it in a phone app."},
+      {"title": "Project: IoT-Based Smart Greenhouse Monitoring and Climate Control", "url": "/productinfo/hardware/61-iot-based-smart-greenhouse-monitoring-and-climate-control-sy/", "note": "A final-year-sized system combining several sensors, actuators and the cloud."}
+    ]
+  },
+  {
+    "slug": "school-first-science-models",
+    "title": "School: first science models",
+    "audience": "school",
+    "sort_order": 20,
+    "intro": "A gentle path for school students: learn how circuits work, and end with a small automatic model for the science exhibition. Ask a teacher or parent to help with tools and batteries.",
+    "steps": [
+      {"title": "Workshop: Electricity Basics — Build Simple Circuits", "url": "/workshops/electricity-basics-build-simple-circuits/", "note": "Cells, switches, bulbs, series and parallel."},
+      {"title": "Project: Electric Circuit Quiz Board", "url": "/productinfo/science/9-electric-circuit-quiz-board/", "note": "Use a simple circuit to make a fun quiz game."},
+      {"title": "Project: Electromagnet Crane Model", "url": "/productinfo/science/10-electromagnet-crane-model/", "note": "Turn electricity into magnetism."},
+      {"title": "Workshop: Breadboard Fun — LEDs, Switches and Buzzers", "url": "/workshops/breadboard-fun-leds-switches-and-buzzers/", "note": "Build circuits without soldering."},
+      {"title": "Project: Automatic Street Light Using LDR and Transistor", "url": "/productinfo/science/15-automatic-street-light-using-ldr-and-transistor/", "note": "Your first circuit that reacts to its surroundings."},
+      {"title": "Workshop: Block Coding with Arduino", "url": "/workshops/block-coding-with-arduino/", "note": "Program a board by dragging blocks — no typing needed."},
+      {"title": "Project: Smart Dustbin with Arduino and Ultrasonic Sensor", "url": "/productinfo/science/20-smart-dustbin-with-arduino-and-ultrasonic-sensor/", "note": "A popular exhibition model that opens its lid automatically."},
+      {"title": "Workshop: Make a Working Model for the Science Exhibition", "url": "/workshops/make-a-working-model-for-the-science-exhibition/", "note": "How to present your model and explain the science."}
+    ]
+  },
+  {
+    "slug": "ai-ml-beginner",
+    "title": "AI / ML for beginners",
+    "audience": "college",
+    "sort_order": 30,
+    "intro": "Understand what AI models do, run one yourself, and build up to a project that answers questions from your own documents. Basic Python is enough to start.",
+    "steps": [
+      {"title": "Learn the key terms: ML, dataset, overfitting, LLM, RAG", "url": "/glossary/#ml", "note": "Five one-line definitions that the rest of the path uses."},
+      {"title": "Workshop: Prompt Writing Basics for Engineers", "url": "/workshops/prompt-writing-basics-for-engineers/", "note": "Get useful, checkable answers from AI tools."},
+      {"title": "Workshop: Detect Faces and Objects with Python", "url": "/workshops/detect-faces-and-objects-with-python/", "note": "Your first computer-vision program with OpenCV."},
+      {"title": "Project: Resume Parser — AI Project", "url": "/productinfo/software/25-resume-parser-ai-project/", "note": "Extract structured information from text documents."},
+      {"title": "Workshop: Run an AI Model on Your Own Laptop (No Internet)", "url": "/workshops/run-an-ai-model-on-your-own-laptop-no-internet/", "note": "See how a language model runs locally."},
+      {"title": "Workshop: Chat with Your Own PDF Notes Using AI", "url": "/workshops/chat-with-your-own-pdf-notes-using-ai/", "note": "Retrieval-augmented generation in practice."},
+      {"title": "Project: Question and Answering System using RAG", "url": "/productinfo/software/28-question-and-answering-system-using-rag-ai/", "note": "A complete RAG project you can extend for your final year."},
+      {"title": "Workshop: Build a Simple AI Agent in Python", "url": "/workshops/build-a-simple-ai-agent-in-python/", "note": "Let a model call tools to complete a task."},
+      {"title": "Project: AI-Powered Recommendation System", "url": "/productinfo/software/27-ai-powered-recommendation-system/", "note": "Classic machine learning on user data — a strong final-year option."}
+    ]
+  }
+]

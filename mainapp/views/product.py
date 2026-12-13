@@ -22,7 +22,14 @@ from ..product_media import (
     find_block_diagram_url,
     parse_media_list,
 )
-from ..audience_query import filter_context
+from ..audience_query import (
+    P_OFFERING, P_SCALE, P_TECH, P_TYPE,
+    catalog_facets,
+    filter_context,
+    parse_audience_params,
+)
+from ..product_catalog import SORTS, SORT_LABELS, parse_sort, sort_products
+from .. import enquiry
 from ._shared import isAjaxRequest, paginate, redirect_to_canonical
 
 logger = logging.getLogger(__name__)
@@ -99,6 +106,10 @@ def productlist(request):
     try:
         category_raw = request.GET.get("productcat", "").strip()
         searchQuery = request.GET.get("q", "").strip()
+        if category_raw.lower() == "model-craft":
+            # Model Craft is an image-only category (Task 23), not a product table.
+            from django.shortcuts import redirect
+            return redirect("model_craft", permanent=True)
 
         active_category = resolve_category(category_raw)
         category = (
@@ -118,7 +129,11 @@ def productlist(request):
 
         # College / School audience filter (Task 16): facets are computed on the
         # category/search-scoped list, then the list is narrowed.
-        products, audience_ctx = filter_context(request, products)
+        f = parse_audience_params(request.GET)
+        scoped = products
+        products, audience_ctx = filter_context(request, scoped, f)
+        active_sort = parse_sort(request.GET.get("sort"))
+        products = sort_products(products, active_sort)
 
         productListcount = len(products)
         page_obj, base_qs = paginate(request, products, PRODUCTS_PER_PAGE)
@@ -137,6 +152,16 @@ def productlist(request):
             ),
             "catalog_categories": ProductCategory.objects.filter(is_active=True),
             **audience_ctx,
+            # Task 22: type / technology / kit-guide / size chips, sort, share list
+            "catalog_facets": catalog_facets(scoped, f, request),
+            "catalog_rows": CATALOG_ROWS,
+            "sort_options": sort_options(request, active_sort),
+            "active_sort": active_sort,
+            "sort_label": SORT_LABELS[active_sort],
+            "share_list_url": share_list_url(
+                request, productListcount, audience_ctx.get("active_filters"),
+                searchQuery, active_category.name if active_category else category,
+            ),
         }
 
         template = (
@@ -154,6 +179,53 @@ def productlist(request):
             {"error": "The catalog is temporarily unavailable. Please try again shortly."},
             status=500,
         )
+
+
+CATALOG_ROWS = [(P_TYPE, "Type"), (P_TECH, "Tech"), (P_OFFERING, "Offering"), (P_SCALE, "Size")]
+
+
+def sort_options(request, active_sort: str) -> list[dict]:
+    """PL-01 sort links: other params kept, page dropped; 'new' is the default (no param)."""
+    out = []
+    for slug, label in SORTS:
+        qd = request.GET.copy()
+        qd.pop("page", None)
+        qd.pop("sort", None)
+        if slug != "new":
+            qd["sort"] = slug
+        qs = qd.urlencode()
+        out.append({"slug": slug, "label": label, "active": slug == active_sort,
+                    "url": f"{request.path}?{qs}" if qs else request.path})
+    return out
+
+
+def share_list_url(request, count, chips, search_query="", category_name="") -> str:
+    """PL-11: WhatsApp link sharing the current filtered list URL (page dropped)."""
+    qd = request.GET.copy()
+    qd.pop("page", None)
+    qs = qd.urlencode()
+    url = request.build_absolute_uri(request.path + (f"?{qs}" if qs else ""))
+    bits = [c["label"] for c in (chips or [])]
+    if category_name:
+        bits.insert(0, category_name)
+    if search_query:
+        bits.append(f"“{search_query}”")
+    title = f"{' · '.join(bits) + ' projects' if bits else 'Project list'} ({count})"
+    return enquiry.whatsapp_url(kind="list", title=title, url=url, source="project-list")
+
+
+def productinfo_category_redirect(request, category_slug):
+    """/productinfo/<category>/ has no page of its own: send people to that category's list.
+    Unknown categories stay a 404."""
+    from django.shortcuts import redirect
+    from django.urls import reverse
+
+    slug = canonical_slug(category_slug)
+    if slug == "model-craft":
+        return redirect("model_craft", permanent=True)
+    if not ProductCategory.objects.filter(slug=slug).exists():
+        raise Http404("Unknown category")
+    return redirect(f"{reverse('productlist')}?productcat={quote(slug)}", permanent=True)
 
 
 def productinfo(request, prod_id, category_slug=None, slug=None):
@@ -200,10 +272,7 @@ def productinfo(request, prod_id, category_slug=None, slug=None):
         )
         # Absolute URL for About .txt branding, share, and WhatsApp CTA prefill
         projectAbsoluteUrl = request.build_absolute_uri(product.get_absolute_url())
-        productCtaContactNumbers = build_product_cta_contact_numbers(
-            product.productname or "this project",
-            projectAbsoluteUrl,
-        )
+        productCtaContactNumbers = project_contact_numbers(product, projectAbsoluteUrl)
 
         seoKeywords.update(extractKeywords(product.productname))
         seoKeywords.update(extractKeywords(product.highlighttitle))
@@ -225,6 +294,8 @@ def productinfo(request, prod_id, category_slug=None, slug=None):
         )
 
         content = {
+            **detail_context(request, product, projectAbsoluteUrl, componentItems,
+                             galleryItems, productDocuments, blockDiagramUrl, carouselImages),
             "product": product,
             "galleryItems": galleryItems,
             "componentItems": componentItems,
@@ -251,3 +322,172 @@ def productinfo(request, prod_id, category_slug=None, slug=None):
             },
             status=500,
         )
+
+
+# ---------------------------------------------------------------- Task 22 detail page ("menu card")
+
+def project_audience_text(product) -> str:
+    labels = product.level_labels[:2]
+    if labels:
+        return ", ".join(labels)
+    return "School" if product.is_school else "College"
+
+
+def project_contact_numbers(product, abs_url: str) -> list[dict]:
+    """Primary + alternate WhatsApp CTAs (enquiry.py) with EN/HI/MR wa.me URLs for the language toggle."""
+    kw = dict(kind="project", title=product.productname or "this project", url=abs_url,
+              audience=project_audience_text(product), source="project-page")
+    links = enquiry.whatsapp_links(**kw)
+    texts = enquiry.whatsapp_messages_i18n(**kw)
+    numbers = (settings.CONTACT_WHATSAPP_NUMBER, settings.CONTACT_WHATSAPP_ALT_NUMBER)
+    for link, number in zip(links, numbers):
+        for lang, text in texts.items():
+            link[f"wa_{lang}"] = f"https://wa.me/{number}?text={quote(text)}"
+    return links
+
+
+_ABSTRACT_RE = re.compile(r"<h[1-6][^>]*>\s*(?:abstract|summary|overview|introduction)\s*:?\s*</h[1-6]>(.*?)(?=<h[1-6]|$)", re.I | re.S)
+_PARA_RE = re.compile(r"<p[^>]*>(.*?)</p>", re.I | re.S)
+
+
+def derived_abstract(html, limit: int = 300) -> str:
+    """PD-02 fallback: the prodinfo 'Abstract' section, else its first real paragraph, else its start."""
+    html = html or ""
+    m = _ABSTRACT_RE.search(html)
+    if m and plain_excerpt(m.group(1), limit):
+        return plain_excerpt(m.group(1), limit)
+    for para in _PARA_RE.findall(html):
+        text = plain_excerpt(para, limit)
+        if len(text) >= 80:
+            return text
+    return plain_excerpt(html, limit)
+
+
+def plain_excerpt(html, limit: int = 300) -> str:
+    text = re.sub(r"\s+", " ", unescape(strip_tags(html or ""))).strip()
+    if text in ("", "*"):
+        return ""
+    if len(text) <= limit:
+        return text
+    cut = text[:limit].rsplit(" ", 1)[0].rstrip(",.;:—-")
+    return cut + "…"
+
+
+def _abs(request, url: str) -> str:
+    if not url or url.startswith(("http://", "https://", "data:")):
+        return url
+    return request.build_absolute_uri(url)
+
+
+def product_jsonld(request, product, abs_url: str, abstract: str) -> str:
+    """TechArticle JSON-LD (SE-02). offers only when a real fixed price exists; free guides
+    say isAccessibleForFree instead of inventing a price."""
+    import json
+
+    data = {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": (product.productname or "")[:110],
+        "description": abstract or (product.highlighttitle if product.highlighttitle != "*" else product.productname),
+        "image": _abs(request, product.display_image),
+        "author": {"@type": "Organization", "name": "HandMadeProjects"},
+        "publisher": {"@type": "Organization", "name": "HandMadeProjects"},
+        "mainEntityOfPage": abs_url,
+        "about": product.category_label or "Engineering guide",
+        "proficiencyLevel": product.get_difficulty_display(),
+    }
+    if product.timestamp:
+        data["datePublished"] = product.timestamp.date().isoformat()
+    if product.last_updated:
+        data["dateModified"] = product.last_updated.date().isoformat()
+    if product.price_value is not None:
+        data["offers"] = {
+            "@type": "Offer",
+            "url": abs_url,
+            "price": product.price_value,
+            "priceCurrency": "INR",
+            "availability": "https://schema.org/InStock",
+            "seller": {"@type": "Organization", "name": "HandMadeProjects"},
+        }
+    elif not product.is_premium and product.offering != "kit":
+        data["isAccessibleForFree"] = True
+    return json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
+
+
+def detail_context(request, product, abs_url, componentItems, galleryItems, documents,
+                   block_diagram_url, carousel) -> dict:
+    from ..content_defaults import default_faq, default_viva
+    from ..models import AccessoriesProd, SiteSettings
+    from ..product_catalog import related_products
+
+    try:
+        site = SiteSettings.current()
+    except DjangoDbError:
+        site = SiteSettings()
+
+    abstract = (product.abstract or "").strip()
+    abstract_is_derived = not abstract
+    if not abstract:
+        abstract = derived_abstract(product.prodinfo) or plain_excerpt(product.highlighttitle)
+
+    bom = product.bom_rows
+    acc_ids = [r["accessory_id"] for r in bom if r["accessory_id"]]
+    accessories = AccessoriesProd.objects.in_bulk(acc_ids) if acc_ids else {}
+    for r in bom:
+        acc = accessories.get(r["accessory_id"])
+        r["accessory_url"] = acc.get_absolute_url() if acc else ""
+
+    faq = product.faq_list or default_faq(product, site)
+    viva = product.viva_list or default_viva(product)
+    applications = product.application_list
+    related = related_products(product)
+    circuit = (product.circuit_diagram or "").strip()
+    in_use = (product.in_use_photo or "").strip()
+
+    show = {
+        "summary": bool(abstract),
+        "included": bool(product.included_list),
+        "diagrams": bool(block_diagram_url or circuit or in_use or product.simulation_url),
+        "components": bool(bom or componentItems),
+        "applications": bool(applications),
+        "documents": bool(documents),
+        "gallery": bool(galleryItems),
+        "details": bool(product.prodinfo and product.prodinfo != "*"),
+        "viva": bool(viva),
+        "faq": bool(faq),
+        "delivery": True,
+        "related": bool(related),
+    }
+    labels = [
+        ("summary", "Quick answer"), ("included", "What's included"), ("diagrams", "Diagrams"),
+        ("components", "Components"), ("applications", "Applications"), ("documents", "Documents"),
+        ("gallery", "Gallery"), ("details", "About this project"), ("viva", "Viva questions"),
+        ("faq", "FAQ"), ("delivery", "Delivery & support"), ("related", "Related projects"),
+    ]
+    toc = [{"id": k, "label": v} for k, v in labels if show[k]]
+
+    hero = carousel[0]["display_src"] if carousel else product.display_image
+    customise_url = enquiry.whatsapp_url(
+        kind="customise", title=product.productname, url=abs_url,
+        audience=project_audience_text(product), source="project-page",
+    )
+    from django.urls import reverse
+    return {
+        "show": show,
+        "toc": toc,
+        "abstract_text": abstract,
+        "abstract_is_derived": abstract_is_derived,
+        "bom": bom,
+        "faq_items": faq,
+        "viva_items": viva,
+        "applications": applications,
+        "related_products": related,
+        "circuit_diagram": circuit,
+        "in_use_photo": in_use,
+        "hero_image": hero,
+        "customise_url": customise_url,
+        "site_policy": site,
+        "product_jsonld": product_jsonld(request, product, abs_url, abstract),
+        "markdown_url": reverse("project_markdown", args=[product.category_slug, product.prodid]),
+        "poster_url": reverse("project_poster", args=[product.category_slug, product.prodid]),
+    }

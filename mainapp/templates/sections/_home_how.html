@@ -1,0 +1,24 @@
+{% comment %}Task 22 HM-04 "How it works" strip. i18n keys how.title, how.step1..4.{% endcomment %}
+<section id="how-it-works" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10" aria-labelledby="howTitle" data-how-it-works>
+  <div class="rounded-3xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+    <h2 id="howTitle" class="text-lg font-bold text-slate-900 dark:text-white"><span data-i18n="how.title">How it works</span></h2>
+    <ol class="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
+      <li class="flex items-start gap-3">
+        <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-600 text-sm font-bold text-white" aria-hidden="true">1</span>
+        <span class="min-w-0"><span class="block text-sm font-semibold text-slate-900 dark:text-white" data-i18n="how.step1">Pick</span><span class="block text-xs text-slate-600 dark:text-slate-400">a project, workshop or service</span></span>
+      </li>
+      <li class="flex items-start gap-3">
+        <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-sm font-bold text-white" aria-hidden="true">2</span>
+        <span class="min-w-0"><span class="block text-sm font-semibold text-slate-900 dark:text-white" data-i18n="how.step2">Message on WhatsApp</span><span class="block text-xs text-slate-600 dark:text-slate-400">the button fills in the details</span></span>
+      </li>
+      <li class="flex items-start gap-3">
+        <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-violet-600 text-sm font-bold text-white" aria-hidden="true">3</span>
+        <span class="min-w-0"><span class="block text-sm font-semibold text-slate-900 dark:text-white" data-i18n="how.step3">We confirm</span><span class="block text-xs text-slate-600 dark:text-slate-400">scope, date and what's included</span></span>
+      </li>
+      <li class="flex items-start gap-3">
+        <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-amber-600 text-sm font-bold text-white" aria-hidden="true">4</span>
+        <span class="min-w-0"><span class="block text-sm font-semibold text-slate-900 dark:text-white" data-i18n="how.step4">Build or attend</span><span class="block text-xs text-slate-600 dark:text-slate-400">with {{ site_settings.support_days }} days of WhatsApp support</span></span>
+      </li>
+    </ol>
+  </div>
+</section>

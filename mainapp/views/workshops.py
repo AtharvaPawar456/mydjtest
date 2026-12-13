@@ -9,8 +9,9 @@ from django.templatetags.static import static
 from django.utils.safestring import mark_safe
 
 from ..audience_data import AUDIENCES, label_for
-from ..models import Workshop, WorkshopProgram
+from ..models import Workshop, WorkshopProgram, WorkshopSession
 from ..product_catalog import ALL_PRODUCT_MODELS
+from ._sections import abs_url, public_base, wa_cta
 
 # Topic groups shown as filter chips (topic_tags are too granular to show raw).
 TOPIC_GROUPS = [
@@ -203,6 +204,135 @@ def follow_on_links(titles) -> list:
     return out
 
 
+# ---------------------------------------------------------------- Task 22: sessions, brochure, events
+
+BROCHURE_DIR = "mainapp/brochures"
+RECENT_SESSIONS = 6
+
+
+def brochure_link(w: Workshop) -> dict:
+    """Static PDF when it was generated (manage.py build_brochures), else the print page."""
+    from django.contrib.staticfiles import finders
+    from django.urls import reverse
+
+    path = f"{BROCHURE_DIR}/{w.slug}.pdf"
+    if w.slug and finders.find(path):
+        try:
+            url = static(path)
+        except ValueError:  # manifest storage without an entry for a new file
+            url = "/" + settings.STATIC_URL.strip("/") + "/" + path
+        return {"url": url, "is_pdf": True}
+    return {"url": reverse("workshop_brochure", kwargs={"slug": w.slug}), "is_pdf": False}
+
+
+def _published_sessions():
+    return WorkshopSession.objects.filter(is_published=True).select_related("workshop")
+
+
+def recent_sessions(workshop: Workshop | None = None, limit: int = RECENT_SESSIONS) -> list:
+    """Delivered sessions (date in the past or today), newest first."""
+    from django.utils import timezone
+    qs = _published_sessions().filter(date__lte=timezone.localdate())
+    if workshop is not None:
+        qs = qs.filter(workshop=workshop)
+    return list(qs.order_by("-date")[:limit])
+
+
+def upcoming_public_sessions(workshop: Workshop | None = None, limit: int = 6) -> list:
+    from django.utils import timezone
+    qs = _published_sessions().filter(is_public=True, date__gte=timezone.localdate())
+    if workshop is not None:
+        qs = qs.filter(workshop=workshop)
+    return list(qs.order_by("date", "start_time")[:limit])
+
+
+def session_event(request, s: WorkshopSession, w: Workshop | None) -> dict | None:
+    """schema.org Event for an eligible session only (public, upcoming, in person, booking URL)."""
+    if not s.is_event_eligible:
+        return None
+    if s.start_time:
+        start = f"{s.date.isoformat()}T{s.start_time.strftime('%H:%M:%S')}+05:30"
+    else:
+        start = s.date.isoformat()
+    address = {"@type": "PostalAddress", "addressCountry": "IN"}
+    if s.venue_address:
+        address["streetAddress"] = s.venue_address
+    if s.city:
+        address["addressLocality"] = s.city
+    place_name = s.institution if (s.show_institution and s.institution) else (s.city or "Venue")
+    event = {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "name": s.display_title,
+        "startDate": start,
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "location": {"@type": "Place", "name": place_name, "address": address},
+        "organizer": {"@type": "Organization", "name": SITE, "url": request.build_absolute_uri("/")},
+        "offers": {"@type": "Offer", "url": s.booking_url, "availability": "https://schema.org/InStock"},
+    }
+    if w is not None:
+        event["description"] = w.tagline or w.overview[:200]
+        event["url"] = request.build_absolute_uri(w.get_absolute_url())
+        thumb = w.thumb
+        if w.image or thumb:
+            event["image"] = [og_image_url(request, w)]
+    return event
+
+
+def _qr_svg(url: str) -> str:
+    try:
+        import segno
+    except ImportError:  # pragma: no cover - optional dependency
+        return ""
+    qr = segno.make(url, error="m")
+    return qr.svg_inline(scale=3, border=1, dark="#0f172a", light="#ffffff", omitsize=False)
+
+
+def _thumb_jpeg_data_uri(w: Workshop, width: int = 560) -> str:
+    """Small JPEG of the static thumb, so Chromium embeds it as-is and the PDF stays light."""
+    import base64
+    import io
+
+    from django.contrib.staticfiles import finders
+    try:
+        from PIL import Image
+    except ImportError:  # pragma: no cover
+        return ""
+    path = finders.find(f"{Workshop.THUMB_DIR}/{w.slug}-640.webp") or finders.find(f"{Workshop.THUMB_DIR}/{w.slug}.webp")
+    if not path:
+        return ""
+    try:
+        with Image.open(path) as im:
+            im = im.convert("RGB")
+            im.thumbnail((width, width))
+            buf = io.BytesIO()
+            im.save(buf, "JPEG", quality=72, optimize=True, progressive=True)
+    except (OSError, ValueError):
+        return ""
+    return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+
+
+def workshop_brochure(request, slug):
+    """WS-03: 1-page A4 print-ready brochure (also the source of the static PDFs)."""
+    w = Workshop.objects.filter(slug=slug, is_published=True).first()
+    if w is None:
+        raise Http404("Workshop not found")
+    w.topic = primary_topic(w)
+    base = public_base(request)
+    page_url = base + w.get_absolute_url()
+    modules = [m for m in (w.modules or []) if m.get("topics")]
+    return render(request, "sections/workshop_brochure.html", {
+        "w": w,
+        "modules": modules,
+        "page_url": page_url,
+        "site_url": base,
+        "qr_svg": mark_safe(_qr_svg(page_url)),
+        "thumb_url": _thumb_jpeg_data_uri(w) or (abs_url(request, w.thumb["src_sm"]) if w.thumb else ""),
+        **program_context(),
+    })
+
+
 # ---------------------------------------------------------------- listing
 
 def _qs_url(base_params: dict, **changes) -> str:
@@ -310,6 +440,10 @@ def workshop_list(request):
         "og_image": og_image_url(request),
         "schema": schema,
         "booking": whatsapp_booking(None, page_url),
+        "wa": wa_cta(kind="workshop", title="A workshop for our institution", url=page_url,
+                     source="workshops-list"),
+        "recent_sessions": recent_sessions(),
+        "upcoming_sessions": upcoming_public_sessions(),
         **prog,
     }
     return render(request, "workshops/list.html", ctx)
@@ -381,6 +515,12 @@ def workshop_detail(request, slug):
         ],
     })
 
+    upcoming = upcoming_public_sessions(w)
+    for sess in upcoming:
+        ev = session_event(request, sess, w)
+        if ev:
+            blocks.append(ev)
+
     my_aud = set(w.audience_list)
     related = [x for x in Workshop.objects.filter(is_published=True).exclude(pk=w.pk)
                if my_aud & set(x.audience_list)]
@@ -398,6 +538,12 @@ def workshop_detail(request, slug):
         "og_image": image,
         "schema": mark_safe("".join(_json_ld(b) for b in blocks)),
         "booking": whatsapp_booking(w, page_url),
+        "wa": wa_cta(kind="workshop", title=w.title, url=page_url, audience=w.audience_label,
+                     source="workshop-page"),
+        "brochure": brochure_link(w),
+        "poster_url": f"/poster/workshop/{w.slug}/",
+        "recent_sessions": recent_sessions(w),
+        "upcoming_sessions": upcoming,
         "follow_on": follow_on_links(w.follow_on_projects),
         "related": related[:3],
         **prog,
