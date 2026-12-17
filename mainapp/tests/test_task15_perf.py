@@ -19,7 +19,8 @@ class PrebuiltAssetsTests(TestCase):
         self.assertNotIn("tailwind.config", self.html)
 
     def test_prebuilt_css_is_linked(self):
-        self.assertIn('href="/static/mainapp/css/site.css"', self.html)
+        # ?v=<content hash> when collectstatic didn't run (Task 27).
+        self.assertRegex(self.html, r'href="/static/mainapp/css/site\.css\?v=[0-9a-f]{12}"')
         css = BASE_DIR / "mainapp/static/mainapp/css/site.css"
         self.assertTrue(css.exists())
         content = css.read_text(encoding="utf-8")
@@ -32,14 +33,17 @@ class PrebuiltAssetsTests(TestCase):
         self.assertNotIn("fonts.googleapis.com", self.html)
         self.assertIn("mainapp/fonts/inter-latin-var.woff2", self.html)
         self.assertTrue((BASE_DIR / "mainapp/static/mainapp/fonts/inter-latin-var.woff2").exists())
-        self.assertIn('fa-subset.css" media="print" onload="this.media=\'all\'"', self.html)
+        self.assertRegex(self.html, r'fa-subset\.css\?v=[0-9a-f]{12}" media="print" onload="this.media=\'all\'"')
 
-    def test_logo_and_favicon_are_local(self):
+    def test_logo_and_favicon_are_on_github(self):
+        # Task 27: served from hmp_assets on GitHub, not from Render.
+        site = "https://raw.githubusercontent.com/AtharvaPawar456/hmp_assets/refs/heads/main/assets/site/"
         self.assertNotIn("atharvapawar456.github.io/HandMadeProjects/static/your-logo.png", self.html)
-        self.assertIn("/static/mainapp/img/favicon.ico", self.html)
-        self.assertIn("/static/mainapp/img/logo-96.webp", self.html)
+        self.assertIn(site + "mainapp/img/favicon.ico", self.html)
+        self.assertIn(site + "mainapp/img/logo-96.webp", self.html)
+        self.assertNotIn("/static/mainapp/img/", self.html)
         # OG image must be an absolute URL.
-        self.assertIn('content="http://testserver/static/mainapp/img/logo-512.png"', self.html)
+        self.assertIn(f'content="{site}mainapp/img/logo-512.png"', self.html)
 
 
 class GzipTests(TestCase):
@@ -87,12 +91,13 @@ class EnvSettingsTests(TestCase):
         self.assertIn("a.com", hosts)
         self.assertIn("b.com", hosts)
 
-    def test_gzip_middleware_installed_after_whitenoise(self):
+    def test_gzip_middleware_wraps_whitenoise(self):
+        # Task 27: above WhiteNoise, so static files are gzipped when collectstatic didn't run.
         mw = settings.MIDDLEWARE
         self.assertIn("django.middleware.gzip.GZipMiddleware", mw)
         self.assertLess(
-            mw.index("whitenoise.middleware.WhiteNoiseMiddleware"),
             mw.index("django.middleware.gzip.GZipMiddleware"),
+            mw.index("whitenoise.middleware.WhiteNoiseMiddleware"),
         )
 
 

@@ -39,7 +39,14 @@ class CoverFilesTests(TestCase):
     def test_covers_are_small_webp_at_cover_size(self):
         from PIL import Image
 
-        files = list((Path(settings.BASE_DIR) / "mainapp/static/mainapp/covers").rglob("*.webp"))
+        # Task 27: covers live in the hmp_assets checkout (served from GitHub).
+        from ..remote_assets import site_dir, uploaded
+
+        self.assertTrue(any(p.startswith("mainapp/covers/") for p in uploaded()))
+        root = site_dir() / "mainapp/covers"
+        if not root.is_dir():
+            self.skipTest("hmp_assets checkout not available")
+        files = list(root.rglob("*.webp"))
         self.assertGreater(len(files), 0)
         for f in files:
             self.assertLessEqual(f.stat().st_size, 45 * 1024, f)
@@ -58,12 +65,13 @@ class DisplayImageTests(TestCase):
         self.assertFalse(p.is_placeholder_image)
         self.assertEqual(p.display_image, REAL)
 
-    def test_placeholder_with_cover_uses_static_cover(self):
+    def test_placeholder_with_cover_uses_github_cover(self):
         cat, pid = COVER_PROD
         p = make_product(category_slug=cat, prodid=pid, mainimgbasetxt=PLACEHOLDER)
         self.assertTrue(p.is_placeholder_image)
         self.assertTrue(p.display_image.endswith(f"mainapp/covers/{cat}/{pid}.webp"))
-        self.assertTrue(p.display_image.startswith("/"))
+        # Task 27: hosted on GitHub, not served by Render.
+        self.assertTrue(p.display_image.startswith("https://raw.githubusercontent.com/"))
         self.assertNotIn("promoimg", p.display_image)
 
     def test_placeholder_without_cover_falls_back_to_placeholder(self):
@@ -96,7 +104,7 @@ class CoverPagesTests(TestCase):
         self.assertNotIn("promoimg", html)
         og = _og_image(html)
         self.assertIsNotNone(og)
-        self.assertTrue(og.startswith("http://testserver/"), og)
+        self.assertTrue(og.startswith("https://raw.githubusercontent.com/"), og)
         self.assertTrue(og.endswith("mainapp/covers/electrical/1.webp"), og)
         self.assertIn(f'"image": "{og}"', html.replace("\\u002D", "-").replace("\\/", "/"))
 

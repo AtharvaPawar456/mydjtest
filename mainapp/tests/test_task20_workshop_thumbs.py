@@ -1,4 +1,5 @@
-"""Task 20: workshop thumbnails — static <slug>.webp used when present, gradient fallback otherwise."""
+"""Task 20: workshop thumbnails — <slug>.webp used when present, gradient fallback otherwise.
+Since Task 27 the files are hosted on GitHub (hmp_assets) and listed in remote_assets.json."""
 import io
 import json
 import re
@@ -11,7 +12,7 @@ from django.test import TestCase
 
 from mainapp.models import Workshop
 
-THUMB_DIR = Path(settings.BASE_DIR) / "mainapp" / "static" / "mainapp" / "img" / "workshops"
+from mainapp.remote_assets import uploaded  # noqa: E402
 ROWS = json.loads((Path(settings.BASE_DIR) / "project-ideas" / "workshop-ideas.json").read_text(encoding="utf-8"))
 
 
@@ -19,25 +20,23 @@ def _load():
     call_command("load_workshops", stdout=io.StringIO())
 
 
-def _no_thumbs(path, *a, **k):
-    return None if path.startswith(Workshop.THUMB_DIR) else _real_find(path, *a, **k)
-
-
-from django.contrib.staticfiles import finders as _finders  # noqa: E402
-_real_find = _finders.find
+def _no_thumbs():
+    return frozenset(p for p in uploaded() if not p.startswith(Workshop.THUMB_DIR))
 
 
 class ThumbFileTests(TestCase):
     def test_every_workshop_has_both_sizes(self):
         for r in ROWS:
             with self.subTest(r["slug"]):
-                self.assertTrue((THUMB_DIR / f"{r['slug']}.webp").is_file())
-                self.assertTrue((THUMB_DIR / f"{r['slug']}-640.webp").is_file())
+                self.assertIn(f"{Workshop.THUMB_DIR}/{r['slug']}.webp", uploaded())
+                self.assertIn(f"{Workshop.THUMB_DIR}/{r['slug']}-640.webp", uploaded())
 
     def test_no_orphan_files(self):
         slugs = {r["slug"] for r in ROWS}
-        for f in THUMB_DIR.glob("*.webp"):
-            self.assertIn(f.stem.removesuffix("-640"), slugs, f.name)
+        for p in uploaded():
+            if p.startswith(Workshop.THUMB_DIR + "/"):
+                stem = Path(p).stem.removesuffix("-640")
+                self.assertIn(stem, slugs, p)
 
 
 class ThumbRenderTests(TestCase):
@@ -55,7 +54,7 @@ class ThumbRenderTests(TestCase):
         self.assertIn(f"{self.w.slug}-640.webp 640w", html)
         html = self.client.get(self.w.get_absolute_url()).content.decode()
         self.assertRegex(html, rf'<img src="[^"]*{self.w.slug}\.webp"')
-        self.assertRegex(html, rf'property="og:image" content="http://testserver/[^"]*{self.w.slug}\.webp"')
+        self.assertRegex(html, rf'property="og:image" content="https://raw\.githubusercontent\.com/[^"]*{self.w.slug}\.webp"')
         course = [json.loads(b) for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)]
         course = next(b for b in course if b.get("@type") == "Course")
         self.assertTrue(course["image"].endswith(f"{self.w.slug}.webp"))
@@ -73,7 +72,7 @@ class ThumbRenderTests(TestCase):
         self.assertIn('content="https://example.com/x.jpg"', html)
 
     def test_fallback_when_file_missing(self):
-        with mock.patch("django.contrib.staticfiles.finders.find", side_effect=_no_thumbs):
+        with mock.patch("mainapp.remote_assets.uploaded", side_effect=_no_thumbs):
             self.assertIsNone(Workshop.objects.get(pk=self.w.pk).thumb)
             html = self.client.get("/workshops/").content.decode()
             self.assertNotIn("img/workshops/", html)

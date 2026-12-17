@@ -534,22 +534,13 @@ class ProductBase(models.Model):
     def display_image(self) -> str:
         """
         The image to show for this project: the real main image when there is
-        one, else its generated branded cover (static, hashed URL), else the
-        original value (placeholder) when no cover file exists yet.
+        one, else its generated branded cover (hosted on GitHub, Task 27), else
+        the original value (placeholder) when no cover exists yet.
         """
         if not self.is_placeholder_image:
             return self.mainimgbasetxt
-        from django.templatetags.static import static
-        from .covers import cover_file, cover_static_path
-        if cover_file(self.category_slug, self.prodid).exists():
-            try:
-                return static(cover_static_path(self.category_slug, self.prodid))
-            except ValueError:
-                # Manifest storage without a collected manifest entry (e.g. a
-                # cover generated after the last collectstatic): plain URL.
-                from django.conf import settings
-                return "/" + settings.STATIC_URL.strip("/") + "/" + cover_static_path(self.category_slug, self.prodid)
-        return self.mainimgbasetxt
+        from .covers import cover_url
+        return cover_url(self.category_slug, self.prodid) or self.mainimgbasetxt
 
 
 class Project_Software(ProductBase):
@@ -891,18 +882,17 @@ class Workshop(models.Model):
 
     @property
     def thumb(self) -> dict | None:
-        """Static thumbnail (Task 20): mainapp/img/workshops/<slug>.webp (1200×675)
+        """Thumbnail (Task 20, on GitHub since Task 27): mainapp/img/workshops/<slug>.webp (1200×675)
         + <slug>-640.webp. None when the file isn't there, so templates fall back
         to the gradient + icon header."""
-        from django.contrib.staticfiles import finders
-        from django.templatetags.static import static
+        from .remote_assets import remote_url
 
         large = f"{self.THUMB_DIR}/{self.slug}.webp"
-        if not self.slug or not finders.find(large):
+        large_url = remote_url(large) if self.slug else None
+        if not large_url:
             return None
-        small = f"{self.THUMB_DIR}/{self.slug}-640.webp"
-        small_url = static(small) if finders.find(small) else static(large)
-        return {"src": static(large), "src_sm": small_url, "path": large}
+        small_url = remote_url(f"{self.THUMB_DIR}/{self.slug}-640.webp") or large_url
+        return {"src": large_url, "src_sm": small_url, "path": large}
 
     @property
     def step_count(self) -> int:

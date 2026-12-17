@@ -98,11 +98,29 @@ def main() -> int:
         sub.subset(font)
         subset.save_font(font, str(OUT_FONTS / name), opts)
 
+    version_font_urls()
     size = OUT_CSS.stat().st_size + sum((OUT_FONTS / n).stat().st_size for n in FONTS)
     missing = sorted(n for n in used if n not in icon_names)
     print(f"icons kept: {len(icon_names)}  total bytes: {size:,}")
     print("unmatched fa-* tokens (utility classes or typos):", " ".join(missing))
     return 0
+
+
+def version_font_urls() -> None:
+    """Add ?v=<content hash> to each font url() in the CSS (Task 27).
+
+    Fonts are cached for a year, so a re-subset font must get a new URL or
+    returning visitors would keep the old glyphs and new icons would be blank.
+    """
+    import hashlib
+
+    def repl(m):
+        path = OUT_FONTS / f"{m.group(1)}.woff2"
+        v = hashlib.md5(path.read_bytes()).hexdigest()[:10]
+        return f"url(../fonts/fa/{m.group(1)}.woff2?v={v})"
+
+    css = OUT_CSS.read_text(encoding="utf-8")
+    OUT_CSS.write_text(re.sub(r"url\(\.\./fonts/fa/([\w-]+)\.woff2(?:\?v=\w+)?\)", repl, css), encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -180,10 +180,13 @@ class BrochureTests(TestCase):
         self.assertIn('/poster/workshop/brochure-ws/', r.content.decode())
 
     def test_brochure_link_uses_pdf_when_present(self):
-        with mock.patch("django.contrib.staticfiles.finders.find", return_value="/x/brochure-ws.pdf"):
+        # Task 27: generated PDFs are hosted on GitHub and listed in remote_assets.json.
+        listed = frozenset({f"mainapp/brochures/{self.w.slug}.pdf"})
+        with mock.patch("mainapp.remote_assets.uploaded", return_value=listed):
             r = self.client.get(self.w.get_absolute_url())
         self.assertTrue(r.context["brochure"]["is_pdf"])
         self.assertTrue(r.context["brochure"]["url"].endswith(".pdf"))
+        self.assertTrue(r.context["brochure"]["url"].startswith("https://raw.githubusercontent.com/"))
         self.assertIn("Download brochure (PDF)", r.content.decode())
 
 

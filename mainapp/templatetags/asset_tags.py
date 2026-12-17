@@ -17,8 +17,15 @@ register = template.Library()
 @register.simple_tag
 def asset(path):
     url = static(path)
-    if settings.DEBUG:
+    if settings.DEBUG and "?" not in url:  # the fallback storage already adds ?v=
         found = finders.find(path)
         if found:
             url += "?v=%d" % int(os.path.getmtime(found))
     return url
+
+
+@register.simple_tag
+def site_image(path):
+    """{% site_image 'mainapp/img/logo-96.webp' %} -> GitHub URL (Task 27), else the static URL."""
+    from mainapp.remote_assets import site_image as _site_image
+    return _site_image(path)

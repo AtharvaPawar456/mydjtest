@@ -28,3 +28,4 @@
 | 24 | [Rotating audience cards + visible Model Craft category button](archive-task/task-24.md) | done |
 | 25 | [Remove the Science experiment school category and its projects](archive-task/task-25.md) | done |
 | 26 | [Label, organise and publish the 64 AI thumbnails for diploma projects](archive-task/task-26.md) | done |
+| 27 | [Keep the site inside Render's free 5 GB/month bandwidth](archive-task/task-27.md) | done |

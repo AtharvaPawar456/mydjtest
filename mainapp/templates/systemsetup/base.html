@@ -57,16 +57,16 @@
   <meta property="og:locale" content="en_IN">
   <meta property="og:title" content="{% filter seo_title %}{% block ogTitle %}HandMadeProjects | Build. Learn. Grow.{% endblock %}{% endfilter %}">
   <meta property="og:description" content="{% filter seo_desc %}{% block ogDescription %}Engineering, IoT, AI & maker projects for students and local businesses.{% endblock %}{% endfilter %}">
-  <meta property="og:image" content="{% block ogImage %}{{ request.scheme }}://{{ request.get_host }}{% static 'mainapp/img/logo-512.png' %}{% endblock %}">
+  <meta property="og:image" content="{% block ogImage %}{% site_image 'mainapp/img/logo-512.png' %}{% endblock %}">
   <meta property="og:type" content="{% block ogType %}website{% endblock %}">
   <meta property="og:url" content="{% block ogUrl %}{{ request.scheme }}://{{ request.get_host }}{{ request.path }}{% endblock %}">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="{% block twitterImage %}{{ request.scheme }}://{{ request.get_host }}{% static 'mainapp/img/logo-512.png' %}{% endblock %}">
+  <meta name="twitter:image" content="{% block twitterImage %}{% site_image 'mainapp/img/logo-512.png' %}{% endblock %}">
 
-  <link rel="icon" href="{% static 'mainapp/img/favicon.ico' %}" sizes="any">
-  <link rel="icon" href="{% static 'mainapp/img/favicon-32.png' %}" type="image/png" sizes="32x32">
-  <link rel="apple-touch-icon" href="{% static 'mainapp/img/logo-192.png' %}">
+  <link rel="icon" href="{% site_image 'mainapp/img/favicon.ico' %}" sizes="any">
+  <link rel="icon" href="{% site_image 'mainapp/img/favicon-32.png' %}" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="{% site_image 'mainapp/img/logo-192.png' %}">
 
   {# Prebuilt Tailwind CSS (tools/build_css.sh) — replaces the in-browser CDN compiler. #}
   <link rel="preload" href="{% static 'mainapp/fonts/inter-latin-var.woff2' %}" as="font" type="font/woff2" crossorigin>
@@ -87,7 +87,7 @@
         "@id": "{{ request.scheme }}://{{ request.get_host }}/#organization",
         "name": "HandMadeProjects",
         "url": "{{ request.scheme }}://{{ request.get_host }}/",
-        "logo": "{{ request.scheme }}://{{ request.get_host }}{% static 'mainapp/img/logo-512.png' %}",
+        "logo": "{% site_image 'mainapp/img/logo-512.png' %}",
         "email": "handmadeprojects2022@gmail.com",
         "telephone": ["{{ contact_phone_tel }}", "{{ contact_phone_alt_tel }}"],
         "sameAs": [
@@ -173,7 +173,7 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         <a href="{% url 'welcome' %}" class="flex items-center gap-2 shrink-0">
           <img
-            src="{% static 'mainapp/img/logo-96.webp' %}"
+            src="{% site_image 'mainapp/img/logo-96.webp' %}"
             width="36" height="36"
             alt="HandMadeProjects logo"
             class="h-9 w-9 rounded-full object-cover bg-gradient-to-br from-brand-500 to-violet-600"

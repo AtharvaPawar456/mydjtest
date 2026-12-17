@@ -23,6 +23,7 @@ from django.views.decorators.cache import cache_control
 
 from ..enquiry import whatsapp_links
 from ..models import GlossaryTerm, Guide, LearningPath, SiteSettings, Workshop
+from ..remote_assets import site_image
 
 BRAND = "HandMadeProjects"
 DOWNLOADS_DIR = Path(__file__).resolve().parent.parent / "static" / "mainapp" / "downloads"
@@ -48,7 +49,7 @@ def _publisher(request) -> dict:
         "@type": "Organization",
         "name": BRAND,
         "url": _abs(request, "/"),
-        "logo": {"@type": "ImageObject", "url": _abs(request, static("mainapp/img/logo-512.png"))},
+        "logo": {"@type": "ImageObject", "url": _abs(request, site_image("mainapp/img/logo-512.png"))},
     }
 
 
@@ -90,7 +91,7 @@ def guide_detail(request, slug):
         "dateModified": guide.updated_at.isoformat(),
         "author": {"@type": "Organization", "name": BRAND, "url": _abs(request, "/")},
         "publisher": _publisher(request),
-        "image": _abs(request, static("mainapp/img/logo-512.png")),
+        "image": _abs(request, site_image("mainapp/img/logo-512.png")),
         "mainEntityOfPage": {"@type": "WebPage", "@id": url},
         "wordCount": len(re.sub(r"<[^>]+>", " ", guide.body).split()),
         "inLanguage": "en-IN",

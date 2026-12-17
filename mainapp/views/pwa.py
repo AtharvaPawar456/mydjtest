@@ -63,7 +63,7 @@ self.addEventListener('fetch', (e) => {
 @cache_control(no_cache=True, max_age=0)
 def service_worker(request):
     precache = ["/offline/", static("mainapp/css/site.css"), static("mainapp/css/fa-subset.css"),
-                static("mainapp/fonts/inter-latin-var.woff2"), static("mainapp/img/logo-192.png")]
+                static("mainapp/fonts/inter-latin-var.woff2")]
     body = SW_TEMPLATE % {
         "version": _cache_version(),
         "precache": ", ".join(f"'{u}'" for u in precache),

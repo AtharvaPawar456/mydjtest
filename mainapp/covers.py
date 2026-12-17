@@ -32,7 +32,16 @@ def cover_static_path(category_slug: str, prodid) -> str:
 
 
 def cover_file(category_slug: str, prodid) -> Path:
-    return Path(settings.BASE_DIR) / "mainapp" / "static" / cover_static_path(category_slug, prodid)
+    """Where the generator writes a cover: the hmp_assets checkout (Task 27).
+    Run `manage.py sync_remote_assets` and push hmp_assets afterwards."""
+    from .remote_assets import site_dir
+    return site_dir() / cover_static_path(category_slug, prodid)
+
+
+def cover_url(category_slug: str, prodid) -> str | None:
+    """GitHub URL of the uploaded cover, or None when there is none."""
+    from .remote_assets import remote_url
+    return remote_url(cover_static_path(category_slug, prodid))
 
 
 # ---------------------------------------------------------------- text helpers

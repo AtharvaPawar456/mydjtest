@@ -16,7 +16,10 @@ from django.core.management.base import BaseCommand, CommandError
 
 from mainapp.models import Workshop
 
-OUT_DIR = Path(settings.BASE_DIR) / "mainapp" / "static" / "mainapp" / "brochures"
+# Written into the hmp_assets checkout (Task 27): then run sync_remote_assets and push hmp_assets.
+from mainapp.remote_assets import site_dir  # noqa: E402
+
+OUT_DIR = site_dir() / "mainapp" / "brochures"
 
 
 class Command(BaseCommand):

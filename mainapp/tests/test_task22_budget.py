@@ -118,6 +118,8 @@ class IconFontTests(TestCase):
         urls = re.findall(r"@font-face\{[^}]*?src:url\(([^)]+)\)", css)
         self.assertEqual(len(urls), 3)
         for url in urls:
-            self.assertTrue(url.endswith(".woff2"), url)
+            # ?v=<content hash> so the year-long font cache is safe (Task 27).
+            self.assertRegex(url, r"\.woff2\?v=[0-9a-f]{10}$")
+            url = url.split("?", 1)[0]
             asset = posixpath.normpath(posixpath.join("mainapp/css", url))
             self.assertIsNotNone(finders.find(asset), f"missing font {asset}")

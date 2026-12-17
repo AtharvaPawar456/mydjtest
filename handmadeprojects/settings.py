@@ -98,9 +98,11 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
-    'whitenoise.middleware.WhiteNoiseMiddleware',
-    # Compress HTML/JSON responses (static files are pre-compressed by WhiteNoise).
+    # Above WhiteNoise (Task 27) so static files are gzipped too when collectstatic
+    # didn't run; pre-compressed (.br/.gz) files already carry Content-Encoding
+    # and are left alone. Also compresses HTML/JSON responses.
     'django.middleware.gzip.GZipMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -233,17 +235,36 @@ STATIC_MANIFEST_MISSING = not os.path.exists(os.path.join(STATIC_ROOT, "staticfi
 # Applies in DEBUG too: tests run with DEBUG forced off, and a missing manifest
 # must never turn every page into a 500 there either.
 if STATIC_MANIFEST_MISSING and "collectstatic" not in sys.argv:
-    STATICFILES_STORAGE = "django.contrib.staticfiles.storage.StaticFilesStorage"
+    # Plain files, but every URL carries ?v=<content hash> (mainapp/storage.py),
+    # so they can still be cached for a year (Task 27).
+    STATICFILES_STORAGE = "mainapp.storage.VersionedStaticFilesStorage"
     WHITENOISE_USE_FINDERS = True
     if ON_RENDER:
         logging.getLogger(__name__).warning(
             "staticfiles/staticfiles.json not found — collectstatic did not run in the "
-            "build. Serving unhashed static files. Set the Render build command to "
-            "include `python manage.py collectstatic --noinput`."
+            "build. Serving static files with ?v= content versions instead. Set the "
+            "Render build command to include `python manage.py collectstatic --noinput` "
+            "for brotli-compressed files."
         )
 # Hashed filenames (site.css -> site.<hash>.css) are cached for a year by
 # WhiteNoise automatically; unhashed files get this max-age.
 WHITENOISE_MAX_AGE = 60 * 60 * 24 * 7 if not DEBUG else 0
+
+# Task 27 (Render free plan = 5 GB/month): CSS, JS and fonts are cached for a
+# year in every mode. Their URLs change whenever the content does: hashed names
+# (collectstatic), ?v=<content hash> (fallback storage), and ?v= on the Font
+# Awesome fonts (tools/build_icons.py). The Inter font file never changes.
+LONG_CACHE_EXTENSIONS = (".css", ".js", ".woff2", ".woff")
+
+
+def static_cache_headers(headers, path, url):
+    from django.conf import settings as live  # read at request time (tests flip DEBUG)
+
+    if not live.DEBUG and url.lower().endswith(LONG_CACHE_EXTENSIONS):
+        headers["Cache-Control"] = "public, max-age=31536000, immutable"
+
+
+WHITENOISE_ADD_HEADERS_FUNCTION = static_cache_headers
 
 
 # --- Search engines & analytics (Task 18). All empty by default = nothing rendered.

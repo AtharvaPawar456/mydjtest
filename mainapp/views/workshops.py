@@ -11,6 +11,7 @@ from django.utils.safestring import mark_safe
 from ..audience_data import AUDIENCES, label_for
 from ..models import Workshop, WorkshopProgram, WorkshopSession
 from ..product_catalog import ALL_PRODUCT_MODELS
+from ..remote_assets import site_image
 from ._sections import abs_url, public_base, wa_cta
 
 # Topic groups shown as filter chips (topic_tags are too granular to show raw).
@@ -183,7 +184,7 @@ def og_image_url(request, w: Workshop | None = None) -> str:
     thumb = w.thumb if w is not None else None
     if thumb:
         return _abs(request, thumb["src"])
-    return _abs(request, static("mainapp/img/workshop-og.webp"))
+    return _abs(request, site_image("mainapp/img/workshop-og.webp"))
 
 
 def follow_on_links(titles) -> list:
@@ -212,15 +213,12 @@ RECENT_SESSIONS = 6
 
 def brochure_link(w: Workshop) -> dict:
     """Static PDF when it was generated (manage.py build_brochures), else the print page."""
-    from django.contrib.staticfiles import finders
     from django.urls import reverse
 
-    path = f"{BROCHURE_DIR}/{w.slug}.pdf"
-    if w.slug and finders.find(path):
-        try:
-            url = static(path)
-        except ValueError:  # manifest storage without an entry for a new file
-            url = "/" + settings.STATIC_URL.strip("/") + "/" + path
+    from ..remote_assets import remote_url
+
+    url = remote_url(f"{BROCHURE_DIR}/{w.slug}.pdf") if w.slug else None
+    if url:  # generated PDF, hosted on GitHub (Task 27)
         return {"url": url, "is_pdf": True}
     return {"url": reverse("workshop_brochure", kwargs={"slug": w.slug}), "is_pdf": False}
 
